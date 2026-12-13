@@ -134,11 +134,16 @@ nearViewport('#experience', async () => {
   animate(document.querySelector('.perception'), draw);
 });
 nearViewport('.mo-mq', async root => {
-  if (motion.matches || innerWidth < 640) return;
   const { default: mount } = await import(new URL(scripts.marquee, document.baseURI));
-  mount(root, { speed: 38 }, {
-    reduced: () => motion.matches,
-    clamp: (v, min, max) => Math.min(max, Math.max(min, v)),
-    fontsReady: () => document.fonts.ready,
-  });
+  let banner;
+  function updateBanner() {
+    if (motion.matches) {
+      banner?.destroy();
+      banner = undefined;
+    } else {
+      banner = mount(root, { speed: 38 });
+    }
+  }
+  updateBanner();
+  motion.addEventListener('change', updateBanner);
 });

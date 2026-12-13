@@ -8,15 +8,11 @@
       <ul class="mo-mq__track"><li>Studios</li><li>Agencies</li>…</ul>      6 to 14 items; logos as <img>
     </div>
 
-  opts: speed px/s (36, 16-80), gap px between items (64).
+  opts: speed in px/s. Spacing is controlled by --mo-gap.
 */
-export default function (root, opts, lib) {
-  const track = root.querySelector('.mo-mq__track') || root.firstElementChild;
-  if (!track) return {};
-  root.classList.add('mo-mq');
-  root.style.setProperty('--mo-gap', `${Math.max(24, +opts.gap || 64)}px`);
-  if (lib.reduced() || track.children.length < 2) { root.classList.add('is-still'); return {}; }
-  const speed = lib.clamp(+opts.speed || 36, 16, 80);
+export default function mount(root, { speed = 36 } = {}) {
+  const track = root.querySelector('.mo-mq__track');
+  if (!track || track.children.length < 2) return;
   const clone = track.cloneNode(true);
   clone.setAttribute('aria-hidden', 'true');
   clone.classList.add('mo-mq__clone');
@@ -33,9 +29,11 @@ export default function (root, opts, lib) {
   pause.addEventListener('click', () => setPaused(!root.classList.contains('is-paused')));
   root.append(pause);
   root.classList.add('is-live');
-  const fit = () => { const w = track.scrollWidth; root.style.setProperty('--mo-w', `${w}px`); root.style.setProperty('--mo-dur', `${(w / speed).toFixed(2)}s`); };
+  const fit = () => {
+    const distance = track.getBoundingClientRect().width + parseFloat(getComputedStyle(rail).columnGap);
+    root.style.setProperty('--mo-dur', `${distance / speed}s`);
+  };
   fit();
-  lib.fontsReady().then(fit);
   const ro = new ResizeObserver(fit);
   ro.observe(track);
   const io = new IntersectionObserver(es => root.classList.toggle('is-on', es[es.length - 1].isIntersecting));

@@ -133,7 +133,6 @@ function renderPage(lang, page) {
         ${siteNavigation}
       </nav>
       <nav class="language-switch" aria-label="${escape(page.languageLabel)}">
-        ${icon('globe')}
         ${languageLinks(lang, root)}
       </nav>
       <button type="button" class="menu" aria-label="${page.menu}" aria-expanded="false" aria-controls="navigation">${icon('menu')}</button>

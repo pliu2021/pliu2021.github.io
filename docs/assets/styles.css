@@ -78,21 +78,20 @@ main:focus-visible { outline-offset: -3px }
 }
 .site-nav a:hover::after, .site-nav [aria-current]::after { transform: scaleX(1) }
 .language-switch {
+  --inset: 4px;
   border: 1px solid #ffffff50;
-  border-radius: 30px;
-  padding-inline: 4px;
+  border-radius: 999px;
   background: #080c12cf;
   font-size: 14px;
   font-weight: 600;
   white-space: nowrap;
 }
-.language-switch .icon { width: 18px; height: 18px; margin: 0 8px 0 10px }
 .language-switch a {
   justify-content: center;
-  min-width: 46px;
-  padding: 0 13px;
-  border-block: 4px solid transparent;
-  border-radius: 24px;
+  min-width: 50px;
+  padding: 0 10px;
+  border: var(--inset) solid transparent;
+  border-radius: inherit;
   background-clip: padding-box;
   transition: background-color .18s, color .18s;
 }
@@ -337,7 +336,7 @@ html:has(.wechat[open]) { overflow: hidden }
 @media (max-width: 940px) {
   .site-nav { gap: 16px; font-size: 13px; left: 46% }
   .language-switch { font-size: 13px }
-  .language-switch a { padding-inline: 10px }
+  .language-switch a { padding-inline: 7px }
   .split { grid-template-columns: 1fr; gap: 40px }
   .work-head { position: static }
   .perception { width: min(100%,540px); margin: -26px auto -28px; justify-self: center }
@@ -374,9 +373,6 @@ html:has(.wechat[open]) { overflow: hidden }
 @media (min-width: 761px) and (max-width: 860px), (max-width: 374px) {
   .language-switch .full { display: none }
   .language-switch .short { display: inline }
-}
-@media (max-width: 440px) {
-  .language-switch .icon { display: none }
 }
 @media (max-width: 760px) {
   :root { --nav: 64px; --gut: clamp(20px,6.1vw,36px) }
@@ -417,6 +413,7 @@ html:has(.wechat[open]) { overflow: hidden }
   .strengths-section { padding-bottom: 0 }
   .strengths { margin-top: 36px; gap: 48px }
   .mo-mq { margin-top: 54px; --s-4: 20px; --t-lead: 36px }
+  .mo-mq .loop-pause { width: 44px; height: 44px; margin-right: 8px }
   .mo-mq:not(.is-live) ul { --t-lead: 20px; --mo-gap: 16px }
   .closing { padding-bottom: 20px }
   .contact-inner p { font-size: 16px }
