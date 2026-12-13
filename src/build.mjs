@@ -230,16 +230,18 @@ function renderPage(lang, page) {
           <p>${escape(page.contact.body)}</p>
         </div>
         <div class="actions">
-          <a class="btn primary" href="mailto:${email}">${icon('mail')}${escape(page.contact.email)}</a>
+          <a class="btn primary" href="mailto:${email}">${icon('mail')}${escape(page.contact.email)}</a>${zh ? `
+          <button type="button" class="btn secondary" commandfor="wechat" command="show-modal" aria-haspopup="dialog" aria-controls="wechat">${icon('chat')}微信</button>` : ''}
           <a class="btn secondary" href="${github}">GitHub ${icon('out')}</a>
         </div>${zh ? `
-        <figure class="wechat">
-          <img src="${asset('wechat.png')}" width="180" height="180" alt="刘鹏飞的微信二维码" loading="lazy">
-          <figcaption>
-            微信扫码加我
-            <a href="${asset('wechat.png')}" download="刘鹏飞-微信.png">保存二维码 ${icon('download')}</a>
-          </figcaption>
-        </figure>` : ''}
+        <dialog id="wechat" class="wechat" aria-labelledby="wechat-title">
+          <form method="dialog">
+            <button type="submit" class="wechat-close" aria-label="关闭">${icon('close')}</button>
+            <h3 id="wechat-title">微信扫码加我</h3>
+            <img src="${asset('wechat.png')}" width="225" height="225" alt="刘鹏飞的微信二维码" loading="lazy">
+            <a class="btn primary" href="${asset('wechat.png')}" download="刘鹏飞-微信.png">${icon('download')}保存二维码</a>
+          </form>
+        </dialog>` : ''}
       </div>
       <img class="horizon" src="${asset('horizon.svg')}" width="1400" height="190" alt="">
       <div class="footer-inner">

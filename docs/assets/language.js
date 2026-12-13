@@ -28,6 +28,17 @@ header.addEventListener('focusout', event => {
   if (event.relatedTarget && !header.contains(event.relatedTarget)) setMenu(false);
 });
 
+const wechat = document.getElementById('wechat');
+if (wechat) {
+  const trigger = document.querySelector('[commandfor="wechat"]');
+  if (!('commandForElement' in trigger)) {
+    trigger.addEventListener('click', () => wechat.showModal());
+  }
+  wechat.addEventListener('click', event => {
+    if (event.target === wechat) wechat.close();
+  });
+}
+
 function updateNav() {
   const bottom = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
   const index = bottom ? links.length - 1 :
