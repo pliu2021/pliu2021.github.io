@@ -1,15 +1,4 @@
-/*
-  marquee-row - one row of client words, trades, cities or logos moves slowly sideways in a loop,
-  fading out at both edges; it pauses while pointed at, runs only while on screen, and carries a
-  pause button (it runs on its own for longer than 5 s). Under reduced motion and without script the
-  words stand in a wrapped row.
-
-    <div data-moment="marquee-row" data-moment-opts='{"speed": 36}'>
-      <ul class="mo-mq__track"><li>Studios</li><li>Agencies</li>…</ul>      6 to 14 items; logos as <img>
-    </div>
-
-  opts: speed in px/s. Spacing is controlled by --mo-gap.
-*/
+// Loop the license list only while visible. The original list also works without JavaScript.
 export default function mount(root, { speed = 36 } = {}) {
   const track = root.querySelector('.mo-mq__track');
   if (!track || track.children.length < 2) return;
@@ -20,14 +9,6 @@ export default function mount(root, { speed = 36 } = {}) {
   rail.className = 'mo-mq__rail';
   track.replaceWith(rail);
   rail.append(track, clone);
-  const pause = document.createElement('button');
-  pause.type = 'button';
-  pause.className = 'loop-pause mo-mq__pause';
-  const icon = on => `<svg viewBox="0 0 14 14" aria-hidden="true">${on ? '<path d="M3 2h3v10H3zM8 2h3v10H8z"/>' : '<path d="M4 2l8 5-8 5z"/>'}</svg>`;
-  const setPaused = p => { root.classList.toggle('is-paused', p); pause.setAttribute('aria-label', p ? 'Play' : 'Pause'); pause.innerHTML = icon(!p); };
-  setPaused(false);
-  pause.addEventListener('click', () => setPaused(!root.classList.contains('is-paused')));
-  root.append(pause);
   root.classList.add('is-live');
   const fit = () => {
     const distance = track.getBoundingClientRect().width + parseFloat(getComputedStyle(rail).columnGap);
@@ -38,5 +19,12 @@ export default function mount(root, { speed = 36 } = {}) {
   ro.observe(track);
   const io = new IntersectionObserver(es => root.classList.toggle('is-on', es[es.length - 1].isIntersecting));
   io.observe(root);
-  return { destroy() { ro.disconnect(); io.disconnect(); clone.remove(); pause.remove(); rail.replaceWith(track); root.classList.remove('is-live', 'is-on', 'is-paused'); } };
+  return {
+    destroy() {
+      ro.disconnect();
+      io.disconnect();
+      rail.replaceWith(track);
+      root.classList.remove('is-live', 'is-on');
+    }
+  };
 }

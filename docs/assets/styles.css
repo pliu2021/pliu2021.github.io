@@ -274,8 +274,6 @@ details[open] summary::after { transform: rotate(45deg) }
 .mo-mq { margin-top: 86px; --s-4: 32px; --s-3: 12px; --t-lead: 6vw; --muted: #8d929a; border-block: 1px solid var(--line) }
 .mo-mq li { line-height: 1.35; font-weight: 700; letter-spacing: -.05em }
 .mo-mq li::before { content: "/"; margin-right: .7em; color: var(--orange) }
-.mo-mq .loop-pause { position: absolute; height: 48px; width: 48px; border-radius: 100px; background: #262930; margin-right: 12px }
-.loop-pause svg { width: 16px; fill: currentColor }
 .mo-mq:not(.is-live) ul { justify-content: center; --mo-gap: 3vw; --t-lead: 3.2vw; --muted: #c1c4cb }
 .closing { padding-bottom: 24px; background: #07080a }
 .contact-inner, .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 32px }
@@ -413,7 +411,6 @@ html:has(.wechat[open]) { overflow: hidden }
   .strengths-section { padding-bottom: 0 }
   .strengths { margin-top: 36px; gap: 48px }
   .mo-mq { margin-top: 54px; --s-4: 20px; --t-lead: 36px }
-  .mo-mq .loop-pause { width: 44px; height: 44px; margin-right: 8px }
   .mo-mq:not(.is-live) ul { --t-lead: 20px; --mo-gap: 16px }
   .closing { padding-bottom: 20px }
   .contact-inner p { font-size: 16px }
