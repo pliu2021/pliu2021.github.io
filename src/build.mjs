@@ -9,7 +9,7 @@ const github = 'https://github.com/pliu2021';
 const languages = { 'zh-CN': '中文', en: 'EN', fr: 'FR' };
 const anchors = ['top', 'experience', 'education', 'driving', 'contact'];
 const assets = Object.fromEntries(await Promise.all(
-  ['mark.svg', 'styles.css', 'language.js', 'perception.js', 'scan.js', 'drive.js', 'alpine.webp', 'circuit.webp', 'circuit-small.webp', 'horizon.svg', 'moment.js', 'moment.css'].map(async name => {
+  ['mark.svg', 'styles.css', 'language.js', 'perception.js', 'scan.js', 'drive.js', 'alpine.webp', 'circuit.webp', 'circuit-small.webp', 'horizon.svg', 'wechat.png', 'moment.js', 'moment.css'].map(async name => {
     const path = `assets/${name}`;
     const bytes = await readFile(new URL(`../docs/${path}`, import.meta.url));
     const hash = createHash('sha256').update(bytes).digest('hex').slice(0, 12);
@@ -26,7 +26,9 @@ function languageLinks(lang, root) {
   return Object.entries(locales).map(([code, locale]) => {
     const href = locale.path ? root + locale.path + '/' : root;
     const current = lang === code ? ' aria-current="page"' : '';
-    return `<a href="${href}" lang="${code}" hreflang="${code}" aria-label="${locale.localeName}"${current}>${languages[code]}</a>`;
+    const label = code === 'zh-CN' ? languages[code] :
+      `<span class="full">${locale.localeName}</span><span class="short">${languages[code]}</span>`;
+    return `<a href="${href}" lang="${code}" hreflang="${code}" aria-label="${locale.localeName}"${current}>${label}</a>`;
   }).join('\n          ');
 }
 
@@ -230,7 +232,14 @@ function renderPage(lang, page) {
         <div class="actions">
           <a class="btn primary" href="mailto:${email}">${icon('mail')}${escape(page.contact.email)}</a>
           <a class="btn secondary" href="${github}">GitHub ${icon('out')}</a>
-        </div>
+        </div>${zh ? `
+        <figure class="wechat">
+          <img src="${asset('wechat.png')}" width="180" height="180" alt="刘鹏飞的微信二维码" loading="lazy">
+          <figcaption>
+            微信扫码加我
+            <a href="${asset('wechat.png')}" download="刘鹏飞-微信.png">保存二维码 ${icon('download')}</a>
+          </figcaption>
+        </figure>` : ''}
       </div>
       <img class="horizon" src="${asset('horizon.svg')}" width="1400" height="190" alt="">
       <div class="footer-inner">
