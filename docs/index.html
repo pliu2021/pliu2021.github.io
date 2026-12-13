@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="刘鹏飞，现居北京的 ADAS 研发工程师与项目负责人，专注实车验证、需求管理和项目交付。">
-  <meta name="theme-color" content="#f5f4ec">
+  <meta name="theme-color" content="#090f1b">
   <title>刘鹏飞｜自动驾驶研发工程师</title>
   <link rel="canonical" href="https://pliu2021.github.io/">
   <link rel="alternate" hreflang="zh-CN" href="https://pliu2021.github.io/">
@@ -15,11 +15,10 @@
   <meta property="og:title" content="刘鹏飞｜自动驾驶研发工程师">
   <meta property="og:description" content="刘鹏飞，现居北京的 ADAS 研发工程师与项目负责人，专注实车验证、需求管理和项目交付。">
   <meta property="og:url" content="https://pliu2021.github.io/">
-  <meta property="og:image" content="https://pliu2021.github.io/assets/portrait.webp">
-  <meta property="og:image:alt" content="刘鹏飞的职业肖像">
-  <link rel="icon" type="image/png" href="./assets/icon.png">
-  <link rel="stylesheet" href="./assets/styles.css">
-  <script src="./assets/language.js" defer></script>
+  <link rel="icon" type="image/png" href="./assets/icon.png?v=d56e121226fa">
+  <link rel="stylesheet" href="./assets/styles.css?v=9114cec13533">
+  <script src="./assets/language.js?v=693fbd0feb4d" defer></script>
+  <script type="module" src="./assets/perception.js?v=d5986e18bbb6"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">跳到正文</a>
@@ -50,20 +49,32 @@
             <p class="location">中国 · 北京</p>
             <h1 id="name">刘鹏飞</h1>
             <p class="hero-role">自动驾驶研发工程师 · 项目负责人</p>
-            <p class="hero-intro">在宝马集团北京研发中心参与辅助驾驶研发，负责实车测试验证、需求管理与项目交付。</p>
+            <p class="hero-intro">专注汽车辅助驾驶研发，拥有实车验证、需求管理和功能交付经验。</p>
             <div class="hero-actions">
               <a class="button button-primary" href="#experience">查看工作经历 <span aria-hidden="true">↓</span></a>
               <a class="button button-secondary" href="#contact">联系我 <span aria-hidden="true">↗</span></a>
             </div>
           </div>
-          <div class="portrait-panel">
-            <div class="portrait-rings" aria-hidden="true"></div>
-            <div class="portrait-frame">
-              <img src="./assets/portrait.webp" alt="刘鹏飞的职业肖像" width="336" height="336" fetchpriority="high">
+          <figure class="perception" aria-labelledby="perception-title">
+            <figcaption class="perception-header">
+              <span id="perception-title">ADAS 感知模拟</span>
+              <button type="button" class="scene-toggle" hidden data-pause="暂停" data-play="播放">
+                <span class="toggle-icon" aria-hidden="true"></span>
+                <span class="toggle-label">暂停</span>
+              </button>
+            </figcaption>
+            <div class="perception-stage">
+              <div class="road-fallback" aria-hidden="true"></div>
+              <canvas aria-hidden="true"></canvas>
             </div>
-            <span class="panel-label">辅助驾驶系统（ADAS）</span>
-            <span class="panel-mark" aria-hidden="true"></span>
-          </div>
+            <div class="perception-footer">
+              <ul class="scene-legend">
+                <li><span class="ego-mark" aria-hidden="true"></span>本车</li>
+                <li><span class="tracked-mark" aria-hidden="true"></span>检测车辆</li>
+              </ul>
+              <p class="scene-distance"><span>跟车距离</span><strong>42 m</strong></p>
+            </div>
+          </figure>
         </div>
         <dl class="stats">
           <div class="stat">
@@ -86,15 +97,15 @@
       <div class="wrap">
         <h2 id="experience-title">工作经历</h2>
         <div class="jobs">
-          <article class="job current-job">
+          <article class="job featured-job">
           <div class="job-meta">
-            <p class="job-date">2025.01 — 至今</p>
+            <p class="job-date">2025.01 — 2026.11</p>
             <p>北京 · 宝马集团研发中心</p>
           </div>
           <div class="job-copy">
             <h3>ARRK Engineering</h3>
             <p class="job-role">ADAS 项目负责人</p>
-            <p>由 ARRK 派驻宝马集团北京研发中心，兼任 ADAS 项目主管和实车测试工程师。</p>
+            <p>任职期间由 ARRK 派驻宝马集团北京研发中心，兼任 ADAS 项目主管和实车测试工程师。</p>
             <ul class="details">
               <li>负责 BMW M 与劳斯莱斯相关辅助驾驶功能在中国的实车验证，协调季节性和耐久路测、数据分析及缺陷跟踪。</li>
               <li>参与 BMW Neue Klasse 的辅助驾驶开发与交付，带领需求规格团队编写测试设计和测试用例。</li>

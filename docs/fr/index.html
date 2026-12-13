@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Pengfei Liu, ingénieur ADAS et chef de projet à Pékin, spécialisé dans la validation sur véhicule, les exigences et la livraison de fonctionnalités.">
-  <meta name="theme-color" content="#f5f4ec">
+  <meta name="theme-color" content="#090f1b">
   <title>Pengfei Liu | Ingénieur ADAS et chef de projet</title>
   <link rel="canonical" href="https://pliu2021.github.io/fr/">
   <link rel="alternate" hreflang="zh-CN" href="https://pliu2021.github.io/">
@@ -15,11 +15,10 @@
   <meta property="og:title" content="Pengfei Liu | Ingénieur ADAS et chef de projet">
   <meta property="og:description" content="Pengfei Liu, ingénieur ADAS et chef de projet à Pékin, spécialisé dans la validation sur véhicule, les exigences et la livraison de fonctionnalités.">
   <meta property="og:url" content="https://pliu2021.github.io/fr/">
-  <meta property="og:image" content="https://pliu2021.github.io/assets/portrait.webp">
-  <meta property="og:image:alt" content="Portrait professionnel de Pengfei Liu">
-  <link rel="icon" type="image/png" href="../assets/icon.png">
-  <link rel="stylesheet" href="../assets/styles.css">
-  <script src="../assets/language.js" defer></script>
+  <link rel="icon" type="image/png" href="../assets/icon.png?v=d56e121226fa">
+  <link rel="stylesheet" href="../assets/styles.css?v=9114cec13533">
+  <script src="../assets/language.js?v=693fbd0feb4d" defer></script>
+  <script type="module" src="../assets/perception.js?v=d5986e18bbb6"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Aller au contenu</a>
@@ -50,20 +49,32 @@
             <p class="location">Pékin, Chine</p>
             <h1 id="name">Pengfei Liu</h1>
             <p class="hero-role">Ingénieur ADAS et chef de projet</p>
-            <p class="hero-intro">Au centre R&amp;D de BMW Group à Pékin, je travaille sur les aides à la conduite, de la gestion des exigences à la validation sur véhicule et à la livraison.</p>
+            <p class="hero-intro">Je suis spécialisé dans les aides à la conduite automobile, avec une expérience en validation sur route, en gestion des exigences et en livraison de fonctionnalités.</p>
             <div class="hero-actions">
               <a class="button button-primary" href="#experience">Voir mon expérience <span aria-hidden="true">↓</span></a>
               <a class="button button-secondary" href="#contact">Me contacter <span aria-hidden="true">↗</span></a>
             </div>
           </div>
-          <div class="portrait-panel">
-            <div class="portrait-rings" aria-hidden="true"></div>
-            <div class="portrait-frame">
-              <img src="../assets/portrait.webp" alt="Portrait professionnel de Pengfei Liu" width="336" height="336" fetchpriority="high">
+          <figure class="perception" aria-labelledby="perception-title">
+            <figcaption class="perception-header">
+              <span id="perception-title">Simulation de perception ADAS</span>
+              <button type="button" class="scene-toggle" hidden data-pause="Pause" data-play="Lecture">
+                <span class="toggle-icon" aria-hidden="true"></span>
+                <span class="toggle-label">Pause</span>
+              </button>
+            </figcaption>
+            <div class="perception-stage">
+              <div class="road-fallback" aria-hidden="true"></div>
+              <canvas aria-hidden="true"></canvas>
             </div>
-            <span class="panel-label">Aides à la conduite (ADAS)</span>
-            <span class="panel-mark" aria-hidden="true"></span>
-          </div>
+            <div class="perception-footer">
+              <ul class="scene-legend">
+                <li><span class="ego-mark" aria-hidden="true"></span>Véhicule ego</li>
+                <li><span class="tracked-mark" aria-hidden="true"></span>Véhicules détectés</li>
+              </ul>
+              <p class="scene-distance"><span>Distance de suivi</span><strong>42 m</strong></p>
+            </div>
+          </figure>
         </div>
         <dl class="stats">
           <div class="stat">
@@ -86,15 +97,15 @@
       <div class="wrap">
         <h2 id="experience-title">Expérience</h2>
         <div class="jobs">
-          <article class="job current-job">
+          <article class="job featured-job">
           <div class="job-meta">
-            <p class="job-date">Janv. 2025 — aujourd’hui</p>
+            <p class="job-date">Janv. 2025 — nov. 2026</p>
             <p>Pékin · Centre R&amp;D de BMW Group</p>
           </div>
           <div class="job-copy">
             <h3>ARRK Engineering</h3>
             <p class="job-role">Chef de projet ADAS</p>
-            <p>En mission pour ARRK au centre R&amp;D de BMW Group à Pékin, j’assure le pilotage de projets ADAS et les essais sur véhicule.</p>
+            <p>En mission pour ARRK au centre R&amp;D de BMW Group à Pékin, j’ai piloté des projets ADAS et réalisé des essais sur véhicule.</p>
             <ul class="details">
               <li>Piloter la validation en Chine des aides à la conduite pour des programmes BMW M et Rolls-Royce, en coordonnant les essais saisonniers et d’endurance, l’analyse des données et le suivi des anomalies.</li>
               <li>Contribuer au développement et à la livraison des aides à la conduite de BMW Neue Klasse et encadrer la rédaction des plans et cas de test par l’équipe chargée des exigences.</li>

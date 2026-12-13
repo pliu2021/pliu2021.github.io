@@ -1,4 +1,5 @@
-import { mkdir, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { locales } from './content.mjs';
 
 const site = 'https://pliu2021.github.io/';
@@ -6,6 +7,14 @@ const email = 'bhliupengfei@icloud.com';
 const github = 'https://github.com/pliu2021';
 const languages = { 'zh-CN': '中文', en: 'EN', fr: 'FR' };
 const anchors = ['experience', 'education', 'contact'];
+const assets = Object.fromEntries(await Promise.all(
+  ['icon.png', 'styles.css', 'language.js', 'perception.js'].map(async name => {
+    const path = `assets/${name}`;
+    const bytes = await readFile(new URL(`../docs/${path}`, import.meta.url));
+    const hash = createHash('sha256').update(bytes).digest('hex').slice(0, 12);
+    return [name, `${path}?v=${hash}`];
+  })
+));
 
 function escape(value) {
   const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
@@ -39,7 +48,7 @@ function renderPage(lang, page) {
     const details = job.points
       ? `\n            <ul class="details">${job.points.map(point => `\n              <li>${escape(point)}</li>`).join('')}\n            </ul>`
       : '';
-    return `<article class="job${index === 0 ? ' current-job' : ''}">
+    return `<article class="job${index === 0 ? ' featured-job' : ''}">
           <div class="job-meta">
             <p class="job-date">${escape(job.period)}</p>
             <p>${escape(job.place)}</p>
@@ -79,7 +88,7 @@ function renderPage(lang, page) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="${escape(page.description)}">
-  <meta name="theme-color" content="#f5f4ec">
+  <meta name="theme-color" content="#090f1b">
   <title>${escape(page.title)}</title>
   <link rel="canonical" href="${pageUrl}">
   ${links}
@@ -88,11 +97,10 @@ function renderPage(lang, page) {
   <meta property="og:title" content="${escape(page.title)}">
   <meta property="og:description" content="${escape(page.description)}">
   <meta property="og:url" content="${pageUrl}">
-  <meta property="og:image" content="${site}assets/portrait.webp">
-  <meta property="og:image:alt" content="${escape(page.photoAlt)}">
-  <link rel="icon" type="image/png" href="${root}assets/icon.png">
-  <link rel="stylesheet" href="${root}assets/styles.css">
-  <script src="${root}assets/language.js" defer></script>
+  <link rel="icon" type="image/png" href="${root}${assets['icon.png']}">
+  <link rel="stylesheet" href="${root}${assets['styles.css']}">
+  <script src="${root}${assets['language.js']}" defer></script>
+  <script type="module" src="${root}${assets['perception.js']}"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">${escape(page.skip)}</a>
@@ -125,14 +133,26 @@ function renderPage(lang, page) {
               <a class="button button-secondary" href="#contact">${escape(page.contactAction)} <span aria-hidden="true">↗</span></a>
             </div>
           </div>
-          <div class="portrait-panel">
-            <div class="portrait-rings" aria-hidden="true"></div>
-            <div class="portrait-frame">
-              <img src="${root}assets/portrait.webp" alt="${escape(page.photoAlt)}" width="336" height="336" fetchpriority="high">
+          <figure class="perception" aria-labelledby="perception-title">
+            <figcaption class="perception-header">
+              <span id="perception-title">${escape(page.scene.title)}</span>
+              <button type="button" class="scene-toggle" hidden data-pause="${escape(page.scene.pause)}" data-play="${escape(page.scene.play)}">
+                <span class="toggle-icon" aria-hidden="true"></span>
+                <span class="toggle-label">${escape(page.scene.pause)}</span>
+              </button>
+            </figcaption>
+            <div class="perception-stage">
+              <div class="road-fallback" aria-hidden="true"></div>
+              <canvas aria-hidden="true"></canvas>
             </div>
-            <span class="panel-label">${escape(page.photoLabel)}</span>
-            <span class="panel-mark" aria-hidden="true"></span>
-          </div>
+            <div class="perception-footer">
+              <ul class="scene-legend">
+                <li><span class="ego-mark" aria-hidden="true"></span>${escape(page.scene.ego)}</li>
+                <li><span class="tracked-mark" aria-hidden="true"></span>${escape(page.scene.tracked)}</li>
+              </ul>
+              <p class="scene-distance"><span>${escape(page.scene.distance)}</span><strong>42 m</strong></p>
+            </div>
+          </figure>
         </div>
         <dl class="stats">
           ${stats}

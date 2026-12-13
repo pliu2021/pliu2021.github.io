@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Pengfei Liu is a Beijing-based ADAS engineer and project lead working on vehicle validation, requirements and delivery.">
-  <meta name="theme-color" content="#f5f4ec">
+  <meta name="description" content="Pengfei Liu is a Beijing-based ADAS engineer and project lead with experience in vehicle validation, requirements and feature delivery.">
+  <meta name="theme-color" content="#090f1b">
   <title>Pengfei Liu | ADAS Engineer &amp; Project Lead</title>
   <link rel="canonical" href="https://pliu2021.github.io/en/">
   <link rel="alternate" hreflang="zh-CN" href="https://pliu2021.github.io/">
@@ -13,13 +13,12 @@
   <link rel="alternate" hreflang="x-default" href="https://pliu2021.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Pengfei Liu | ADAS Engineer &amp; Project Lead">
-  <meta property="og:description" content="Pengfei Liu is a Beijing-based ADAS engineer and project lead working on vehicle validation, requirements and delivery.">
+  <meta property="og:description" content="Pengfei Liu is a Beijing-based ADAS engineer and project lead with experience in vehicle validation, requirements and feature delivery.">
   <meta property="og:url" content="https://pliu2021.github.io/en/">
-  <meta property="og:image" content="https://pliu2021.github.io/assets/portrait.webp">
-  <meta property="og:image:alt" content="Professional portrait of Pengfei Liu">
-  <link rel="icon" type="image/png" href="../assets/icon.png">
-  <link rel="stylesheet" href="../assets/styles.css">
-  <script src="../assets/language.js" defer></script>
+  <link rel="icon" type="image/png" href="../assets/icon.png?v=d56e121226fa">
+  <link rel="stylesheet" href="../assets/styles.css?v=9114cec13533">
+  <script src="../assets/language.js?v=693fbd0feb4d" defer></script>
+  <script type="module" src="../assets/perception.js?v=d5986e18bbb6"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -50,20 +49,32 @@
             <p class="location">Beijing, China</p>
             <h1 id="name">Pengfei Liu</h1>
             <p class="hero-role">ADAS Engineer &amp; Project Lead</p>
-            <p class="hero-intro">I work on driver assistance at BMW Group’s Beijing R&amp;D center, focusing on vehicle validation, requirements and delivery.</p>
+            <p class="hero-intro">I specialize in automotive driver assistance, with experience in on-road validation, requirements and feature delivery.</p>
             <div class="hero-actions">
               <a class="button button-primary" href="#experience">View experience <span aria-hidden="true">↓</span></a>
               <a class="button button-secondary" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
             </div>
           </div>
-          <div class="portrait-panel">
-            <div class="portrait-rings" aria-hidden="true"></div>
-            <div class="portrait-frame">
-              <img src="../assets/portrait.webp" alt="Professional portrait of Pengfei Liu" width="336" height="336" fetchpriority="high">
+          <figure class="perception" aria-labelledby="perception-title">
+            <figcaption class="perception-header">
+              <span id="perception-title">ADAS perception simulation</span>
+              <button type="button" class="scene-toggle" hidden data-pause="Pause" data-play="Play">
+                <span class="toggle-icon" aria-hidden="true"></span>
+                <span class="toggle-label">Pause</span>
+              </button>
+            </figcaption>
+            <div class="perception-stage">
+              <div class="road-fallback" aria-hidden="true"></div>
+              <canvas aria-hidden="true"></canvas>
             </div>
-            <span class="panel-label">Advanced driver assistance systems</span>
-            <span class="panel-mark" aria-hidden="true"></span>
-          </div>
+            <div class="perception-footer">
+              <ul class="scene-legend">
+                <li><span class="ego-mark" aria-hidden="true"></span>Ego vehicle</li>
+                <li><span class="tracked-mark" aria-hidden="true"></span>Detected vehicles</li>
+              </ul>
+              <p class="scene-distance"><span>Following distance</span><strong>42 m</strong></p>
+            </div>
+          </figure>
         </div>
         <dl class="stats">
           <div class="stat">
@@ -86,9 +97,9 @@
       <div class="wrap">
         <h2 id="experience-title">Experience</h2>
         <div class="jobs">
-          <article class="job current-job">
+          <article class="job featured-job">
           <div class="job-meta">
-            <p class="job-date">Jan 2025 — present</p>
+            <p class="job-date">Jan 2025 — Nov 2026</p>
             <p>Beijing · BMW Group R&amp;D Center</p>
           </div>
           <div class="job-copy">
@@ -96,9 +107,9 @@
             <p class="job-role">ADAS Project Lead</p>
             <p>Seconded by ARRK to BMW Group’s Beijing R&amp;D center as an ADAS project lead and vehicle test engineer.</p>
             <ul class="details">
-              <li>Lead in-vehicle validation in China for driver assistance features on BMW M and Rolls-Royce programs, coordinating seasonal and endurance testing, data analysis and defect tracking.</li>
-              <li>Support driver assistance development and delivery for BMW Neue Klasse and lead the requirements specification team in writing test designs and test cases.</li>
-              <li>Coordinate contractor staffing and test resources for the driving experience team.</li>
+              <li>Led in-vehicle validation in China for driver assistance features on BMW M and Rolls-Royce programs, coordinating seasonal and endurance testing, data analysis and defect tracking.</li>
+              <li>Supported driver assistance development and delivery for BMW Neue Klasse and led the requirements specification team in writing test designs and test cases.</li>
+              <li>Coordinated contractor staffing and test resources for the driving experience team.</li>
             </ul>
           </div>
         </article>

@@ -6,7 +6,7 @@
 
 - 在 `src/content.mjs` 编辑三种语言的文案。
 - 运行 `node src/build.mjs` 更新 `docs/` 下的三个页面。构建无需安装依赖。
-- 样式、头像和语言切换脚本位于 `docs/assets/`。
+- 样式、ADAS Canvas 模拟和语言切换脚本位于 `docs/assets/`。
 
 ## 本地预览
 

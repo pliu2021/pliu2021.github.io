@@ -7,17 +7,17 @@ export const locales = {
     nav: ['工作经历', '教育背景', '联系'],
     location: '中国 · 北京',
     role: '自动驾驶研发工程师 · 项目负责人',
-    intro: '在宝马集团北京研发中心参与辅助驾驶研发，负责实车测试验证、需求管理与项目交付。',
+    intro: '专注汽车辅助驾驶研发，拥有实车验证、需求管理和功能交付经验。',
     workAction: '查看工作经历', contactAction: '联系我',
-    photoAlt: '刘鹏飞的职业肖像', photoLabel: '辅助驾驶系统（ADAS）',
+    scene: { title: 'ADAS 感知模拟', ego: '本车', tracked: '检测车辆', distance: '跟车距离', pause: '暂停', play: '播放' },
     stats: [['25', '有驾驶经历的国家'], ['105+', '驾驶过的车型'], ['约 20 万', '累计驾驶公里数']],
     experience: {
       title: '工作经历',
       jobs: [
         {
-          company: 'ARRK Engineering', role: 'ADAS 项目负责人', period: '2025.01 — 至今',
+          company: 'ARRK Engineering', role: 'ADAS 项目负责人', period: '2025.01 — 2026.11',
           place: '北京 · 宝马集团研发中心',
-          body: '由 ARRK 派驻宝马集团北京研发中心，兼任 ADAS 项目主管和实车测试工程师。',
+          body: '任职期间由 ARRK 派驻宝马集团北京研发中心，兼任 ADAS 项目主管和实车测试工程师。',
           points: [
             '负责 BMW M 与劳斯莱斯相关辅助驾驶功能在中国的实车验证，协调季节性和耐久路测、数据分析及缺陷跟踪。',
             '参与 BMW Neue Klasse 的辅助驾驶开发与交付，带领需求规格团队编写测试设计和测试用例。',
@@ -80,26 +80,26 @@ export const locales = {
   en: {
     path: 'en', name: 'Pengfei Liu', localeName: 'English',
     title: 'Pengfei Liu | ADAS Engineer & Project Lead',
-    description: 'Pengfei Liu is a Beijing-based ADAS engineer and project lead working on vehicle validation, requirements and delivery.',
+    description: 'Pengfei Liu is a Beijing-based ADAS engineer and project lead with experience in vehicle validation, requirements and feature delivery.',
     skip: 'Skip to content', navLabel: 'Main navigation', languageLabel: 'Site language',
     nav: ['Experience', 'Education', 'Contact'],
     location: 'Beijing, China',
     role: 'ADAS Engineer & Project Lead',
-    intro: 'I work on driver assistance at BMW Group’s Beijing R&D center, focusing on vehicle validation, requirements and delivery.',
+    intro: 'I specialize in automotive driver assistance, with experience in on-road validation, requirements and feature delivery.',
     workAction: 'View experience', contactAction: 'Get in touch',
-    photoAlt: 'Professional portrait of Pengfei Liu', photoLabel: 'Advanced driver assistance systems',
+    scene: { title: 'ADAS perception simulation', ego: 'Ego vehicle', tracked: 'Detected vehicles', distance: 'Following distance', pause: 'Pause', play: 'Play' },
     stats: [['25', 'countries driven in'], ['105+', 'vehicle models driven'], ['≈ 200,000', 'kilometers driven']],
     experience: {
       title: 'Experience',
       jobs: [
         {
-          company: 'ARRK Engineering', role: 'ADAS Project Lead', period: 'Jan 2025 — present',
+          company: 'ARRK Engineering', role: 'ADAS Project Lead', period: 'Jan 2025 — Nov 2026',
           place: 'Beijing · BMW Group R&D Center',
           body: 'Seconded by ARRK to BMW Group’s Beijing R&D center as an ADAS project lead and vehicle test engineer.',
           points: [
-            'Lead in-vehicle validation in China for driver assistance features on BMW M and Rolls-Royce programs, coordinating seasonal and endurance testing, data analysis and defect tracking.',
-            'Support driver assistance development and delivery for BMW Neue Klasse and lead the requirements specification team in writing test designs and test cases.',
-            'Coordinate contractor staffing and test resources for the driving experience team.'
+            'Led in-vehicle validation in China for driver assistance features on BMW M and Rolls-Royce programs, coordinating seasonal and endurance testing, data analysis and defect tracking.',
+            'Supported driver assistance development and delivery for BMW Neue Klasse and led the requirements specification team in writing test designs and test cases.',
+            'Coordinated contractor staffing and test resources for the driving experience team.'
           ]
         },
         {
@@ -163,17 +163,17 @@ export const locales = {
     nav: ['Expérience', 'Formation', 'Contact'],
     location: 'Pékin, Chine',
     role: 'Ingénieur ADAS et chef de projet',
-    intro: 'Au centre R&D de BMW Group à Pékin, je travaille sur les aides à la conduite, de la gestion des exigences à la validation sur véhicule et à la livraison.',
+    intro: 'Je suis spécialisé dans les aides à la conduite automobile, avec une expérience en validation sur route, en gestion des exigences et en livraison de fonctionnalités.',
     workAction: 'Voir mon expérience', contactAction: 'Me contacter',
-    photoAlt: 'Portrait professionnel de Pengfei Liu', photoLabel: 'Aides à la conduite (ADAS)',
+    scene: { title: 'Simulation de perception ADAS', ego: 'Véhicule ego', tracked: 'Véhicules détectés', distance: 'Distance de suivi', pause: 'Pause', play: 'Lecture' },
     stats: [['25', 'pays où j’ai conduit'], ['105+', 'modèles de véhicules conduits'], ['≈ 200 000', 'kilomètres parcourus']],
     experience: {
       title: 'Expérience',
       jobs: [
         {
-          company: 'ARRK Engineering', role: 'Chef de projet ADAS', period: 'Janv. 2025 — aujourd’hui',
+          company: 'ARRK Engineering', role: 'Chef de projet ADAS', period: 'Janv. 2025 — nov. 2026',
           place: 'Pékin · Centre R&D de BMW Group',
-          body: 'En mission pour ARRK au centre R&D de BMW Group à Pékin, j’assure le pilotage de projets ADAS et les essais sur véhicule.',
+          body: 'En mission pour ARRK au centre R&D de BMW Group à Pékin, j’ai piloté des projets ADAS et réalisé des essais sur véhicule.',
           points: [
             'Piloter la validation en Chine des aides à la conduite pour des programmes BMW M et Rolls-Royce, en coordonnant les essais saisonniers et d’endurance, l’analyse des données et le suivi des anomalies.',
             'Contribuer au développement et à la livraison des aides à la conduite de BMW Neue Klasse et encadrer la rédaction des plans et cas de test par l’équipe chargée des exigences.',
