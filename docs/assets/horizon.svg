@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 190" fill="none">
+  <defs>
+    <linearGradient id="skyline">
+      <stop stop-color="#455461" stop-opacity="0"/>
+      <stop offset=".18" stop-color="#66778b"/>
+      <stop offset=".55" stop-color="#5a6775"/>
+      <stop offset=".73" stop-color="#ff8858"/>
+      <stop offset=".87" stop-color="#746459"/>
+      <stop offset="1" stop-color="#4f5864" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#ff6126" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#ff5c26" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sun" x1="0" x2="0" y1="0" y2="1">
+      <stop stop-color="#ffb16e"/>
+      <stop offset="1" stop-color="#ff4e19"/>
+    </linearGradient>
+    <path id="ridge" d="M0-57L80-65 145-110 164-102 183-114 208-105 271-159 296-134 314-139 353-106 376-115 394-95 453-80 468-87 501-62 572-49 629-74 650-70 691-94 701-92 743-115 789-85 802-90 841-66 905-75 947-57 1002-67 1027-63 1063-79 1082-77 1158-131 1178-123 1200-137 1259-88 1320-98 1400-63V0H0Z"/>
+    <path id="front" d="M0-76L40-93 73-81 101-83 187-53 219-61 258-51 279-64 306-60 350-84 372-75 390-79 430-65 475-60 503-42 556-37 600-25 675-36 711-33 740-44 759-40 795-58 813-55 835-63 884-43 921-44 980-26 1010-37 1059-40 1086-54 1115-50 1150-65 1199-67 1250-98 1277-89 1308-108 1327-104 1358-117 1400-103V0H0Z"/>
+  </defs>
+  <ellipse cx="1018" cy="107" rx="270" ry="107" fill="url(#glow)"/>
+  <circle cx="1018" cy="112" r="44" fill="url(#sun)"/>
+  <g transform="translate(0 190)" stroke="url(#skyline)">
+    <use href="#ridge" fill="#07080a"/>
+    <g opacity=".43">
+      <use href="#ridge" transform="scale(1 .93)"/>
+      <use href="#ridge" transform="scale(1 .86)"/>
+      <use href="#ridge" transform="scale(1 .79)"/>
+      <use href="#ridge" transform="scale(1 .72)"/>
+      <use href="#ridge" transform="scale(1 .65)"/>
+      <use href="#ridge" transform="scale(1 .58)"/>
+      <use href="#ridge" transform="scale(1 .51)"/>
+    </g>
+    <use href="#front" fill="#07080a"/>
+    <g opacity=".45">
+      <use href="#front" transform="scale(1 .9)"/>
+      <use href="#front" transform="scale(1 .8)"/>
+      <use href="#front" transform="scale(1 .7)"/>
+      <use href="#front" transform="scale(1 .6)"/>
+      <use href="#front" transform="scale(1 .5)"/>
+      <use href="#front" transform="scale(1 .4)"/>
+      <use href="#front" transform="scale(1 .3)"/>
+    </g>
+  </g>
+</svg>

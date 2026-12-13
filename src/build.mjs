@@ -1,14 +1,15 @@
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { icon } from './icons.mjs';
 import { locales } from './content.mjs';
 
 const site = 'https://pliu2021.github.io/';
 const email = 'bhliupengfei@icloud.com';
 const github = 'https://github.com/pliu2021';
 const languages = { 'zh-CN': '中文', en: 'EN', fr: 'FR' };
-const anchors = ['experience', 'education', 'contact'];
+const anchors = ['top', 'experience', 'education', 'driving', 'contact'];
 const assets = Object.fromEntries(await Promise.all(
-  ['icon.png', 'styles.css', 'language.js', 'perception.js'].map(async name => {
+  ['mark.svg', 'styles.css', 'language.js', 'perception.js', 'scan.js', 'alpine.webp', 'circuit.webp', 'circuit-small.webp', 'horizon.svg', 'moment.js', 'moment.css'].map(async name => {
     const path = `assets/${name}`;
     const bytes = await readFile(new URL(`../docs/${path}`, import.meta.url));
     const hash = createHash('sha256').update(bytes).digest('hex').slice(0, 12);
@@ -35,60 +36,75 @@ function renderPage(lang, page) {
   const links = Object.entries(locales).map(([code, locale]) =>
     `<link rel="alternate" hreflang="${code}" href="${site}${locale.path ? locale.path + '/' : ''}">`
   ).join('\n  ');
+  if (page.nav.length !== anchors.length) throw new Error('Incomplete navigation for ' + lang);
   const siteNavigation = page.nav.map((label, index) =>
     `<a href="#${anchors[index]}">${escape(label)}</a>`
   ).join('\n        ');
 
+  const asset = name => root + assets[name];
+  const zh = lang === 'zh-CN';
+  const intro = escape(page.intro).replace('，', '，<wbr>');
   const stats = page.stats.map(([value, label]) => `<div class="stat">
           <dt>${escape(label)}</dt>
-          <dd>${escape(value)}</dd>
+          <dd>${escape(value).replace('+', '<span>+</span>').replace('≈','<small>≈</small>')}</dd>
         </div>`).join('\n        ');
 
   const jobs = page.experience.jobs.map((job, index) => {
     const details = job.points
-      ? `\n            <ul class="details">${job.points.map(point => `\n              <li>${escape(point)}</li>`).join('')}\n            </ul>`
+      ? `<ul class="details">${job.points.map(point => `<li>${escape(point)}</li>`).join('')}</ul>`
       : '';
-    return `<article class="job${index === 0 ? ' featured-job' : ''}">
-          <div class="job-meta">
-            <p class="job-date">${escape(job.period)}</p>
-            <p>${escape(job.place)}</p>
-          </div>
+    return `<details class="job"${index === 0 ? ' open' : ''}>
+          <summary>
+            <span class="date">${escape(job.period)}</span>
+            <span class="company">${escape(job.company)}</span>
+            <span>${escape(job.role)}</span>
+          </summary>
           <div class="job-copy">
-            <h3>${escape(job.company)}</h3>
-            <p class="job-role">${escape(job.role)}</p>
+            <p class="place">${icon('pin')}${escape(job.place)}</p>
             <p>${escape(job.body)}</p>${details}
           </div>
-        </article>`;
+        </details>`;
   }).join('\n        ');
 
-  const schools = page.education.schools.map(school => `<article class="school">
-          <div class="school-heading">
+  const schools = page.education.schools.map(school => {
+    const projects = school.projects?.map(([symbol, name, summary]) => `<li class="project">
+              ${icon(symbol)}
+              <div><h5>${escape(name)}</h5><p>${escape(summary)}</p></div>
+            </li>`).join('\n            ');
+    return `<article class="school${projects ? ' featured' : ''}">
+          <header class="school-heading">
             <h3>${escape(school.name)}</h3>
-            <p>${escape(school.place)}</p>
-          </div>
-          ${school.programs.map(([degree, date, detail]) => `<div class="program">
-            <h4>${escape(degree)}</h4>
-            <p class="program-date">${escape(date)}</p>
-            <p>${escape(detail)}</p>
-          </div>`).join('\n          ')}
-        </article>`).join('\n        ');
-
-  const projects = page.education.projects.map(([name, summary]) => `<li class="project">
-            <h4>${escape(name)}</h4>
-            <p>${escape(summary)}</p>
-          </li>`).join('\n          ');
+            <p>${icon('pin')}${escape(school.place)}</p>
+          </header>
+          <div class="programs">
+            ${school.programs.map(([degree, date, detail]) => `<div class="program">
+              <h4>${escape(degree)}</h4>
+              <p class="program-date">${escape(date)}</p>
+              <p>${escape(detail)}</p>
+            </div>`).join('\n            ')}
+          </div>${projects ? `
+          <div class="project-area">
+            <h4>${escape(school.projectsTitle)}</h4>
+            <ul class="projects">
+              ${projects}
+            </ul>
+          </div>` : ''}
+        </article>`;
+  }).join('\n        ');
 
   const languagesList = page.qualifications.languages.map(([language, level]) =>
     `<div><dt>${escape(language)}</dt><dd>${escape(level)}</dd></div>`
   ).join('\n              ');
 
   return `<!doctype html>
-<html lang="${lang}">
+<html lang="${lang}" data-type="product">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="${escape(page.description)}">
-  <meta name="theme-color" content="#090f1b">
+  <meta name="theme-color" content="#0b0d10">
+  <meta name="page-type" content="product">
+  <meta name="site-kind" content="tech">
   <title>${escape(page.title)}</title>
   <link rel="canonical" href="${pageUrl}">
   ${links}
@@ -97,72 +113,82 @@ function renderPage(lang, page) {
   <meta property="og:title" content="${escape(page.title)}">
   <meta property="og:description" content="${escape(page.description)}">
   <meta property="og:url" content="${pageUrl}">
-  <link rel="icon" type="image/png" href="${root}${assets['icon.png']}">
-  <link rel="stylesheet" href="${root}${assets['styles.css']}">
-  <script src="${root}${assets['language.js']}" defer></script>
-  <script type="module" src="${root}${assets['perception.js']}"></script>
+  <meta property="og:image" content="${site}assets/alpine.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="${asset('mark.svg')}">
+  <link rel="preload" href="${root}assets/fonts/pliu-saira.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="${asset('styles.css')}">
+  <link rel="stylesheet" href="${asset('moment.css')}">
+  <noscript><style>.header-inner .menu { display: none }</style></noscript>
+  <script type="module" src="${asset('language.js')}" data-scan="${asset('scan.js')}" data-demo="${asset('perception.js')}" data-marquee="${asset('moment.js')}"></script>
 </head>
 <body id="top">
-  <a class="skip" href="#main">${escape(page.skip)}</a>
-  <header class="site-header">
+  <header class="nav">
     <div class="wrap header-inner">
-      <a class="brand" href="#top">
-        <span class="monogram" aria-hidden="true">PL</span>
-        <span>${escape(page.name)}</span>
-      </a>
-      <nav class="site-nav" aria-label="${escape(page.navLabel)}">
+      <a class="skip-link" href="#main">${escape(page.skip)}</a>
+      <a class="brand" href="#top" aria-label="${escape(page.name)}"><img src="${asset('mark.svg')}" width="68" height="32" alt=""></a>
+      <nav class="site-nav" id="navigation" aria-label="${escape(page.navLabel)}">
         ${siteNavigation}
       </nav>
       <nav class="language-switch" aria-label="${escape(page.languageLabel)}">
-          ${languageLinks(lang, root)}
+        ${icon('globe')}
+        ${languageLinks(lang, root)}
       </nav>
+      <button type="button" class="menu" aria-label="${page.menu}" aria-expanded="false" aria-controls="navigation">${icon('menu')}</button>
     </div>
   </header>
 
   <main id="main" tabindex="-1">
-    <section class="hero" aria-labelledby="name">
-      <div class="wrap">
-        <div class="hero-grid">
-          <div class="hero-copy">
-            <p class="location">${escape(page.location)}</p>
-            <h1 id="name">${escape(page.name)}</h1>
-            <p class="hero-role">${escape(page.role)}</p>
-            <p class="hero-intro">${escape(page.intro)}</p>
-            <div class="hero-actions">
-              <a class="button button-primary" href="#experience">${escape(page.workAction)} <span aria-hidden="true">↓</span></a>
-              <a class="button button-secondary" href="#contact">${escape(page.contactAction)} <span aria-hidden="true">↗</span></a>
-            </div>
+    <section class="hero hero--photo" data-enter aria-labelledby="name">
+      <div class="landscape" aria-hidden="true">
+        <div class="frame">
+          <img class="layer" fetchpriority="high" src="${asset('alpine.webp')}" width="1672" height="941" alt="">
+          <svg class="trails" viewBox="0 0 1672 941" fill="none" stroke-linecap="round">
+            <path pathLength="100" d="M833 722Q465 764 -14 814"/>
+            <path pathLength="100" d="M1680 667Q1250 831 658 948"/>
+            <path pathLength="100" d="M1675 725Q1280 865 910 945"/>
+            <path pathLength="100" d="M780 747Q401 799 -14 835"/>
+            <g stroke="#ff381c" stroke-width="9">
+              <path d="M1037 549l60-5 45 11 19-17M817 565l15-11 38 1"/>
+            </g>
+          </svg>
+          <div class="scan">
+            <canvas></canvas>
+            <svg viewBox="0 0 1672 941" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M0 812L825 719M687 941Q1290 829 1672 668M1477 625Q1512 614 1474 600" stroke-width="4"/>
+              <path d="M780 477v-62h62m585 0h62v62m0 226v62h-62m-585 0h-62v-62" stroke-width="4"/>
+              <path opacity=".6" stroke-dasharray="6 8" d="M780 415h709v350H780z"/>
+            </svg>
+            <span>${escape(page.simulation)}</span>
           </div>
-          <figure class="perception" aria-labelledby="perception-title">
-            <figcaption class="perception-header">
-              <span id="perception-title">${escape(page.scene.title)}</span>
-              <button type="button" class="scene-toggle" hidden data-pause="${escape(page.scene.pause)}" data-play="${escape(page.scene.play)}">
-                <span class="toggle-icon" aria-hidden="true"></span>
-                <span class="toggle-label">${escape(page.scene.pause)}</span>
-              </button>
-            </figcaption>
-            <div class="perception-stage">
-              <div class="road-fallback" aria-hidden="true"></div>
-              <canvas aria-hidden="true"></canvas>
-            </div>
-            <div class="perception-footer">
-              <ul class="scene-legend">
-                <li><span class="ego-mark" aria-hidden="true"></span>${escape(page.scene.ego)}</li>
-                <li><span class="tracked-mark" aria-hidden="true"></span>${escape(page.scene.tracked)}</li>
-              </ul>
-              <p class="scene-distance"><span>${escape(page.scene.distance)}</span><strong>42 m</strong></p>
-            </div>
-          </figure>
         </div>
-        <dl class="stats">
-          ${stats}
-        </dl>
+      </div>
+      <div class="wrap">
+        <div class="hero-text">
+          <div class="kicker">${zh ? 'Pengfei Liu' : '刘鹏飞'}</div>
+          <h1 id="name">${escape(page.name)}</h1>
+          <p class="role">${escape(page.role).replace(' / ', ' <i>/</i> ')}</p>
+          <p class="hero__lead">${intro}</p>
+          <div class="actions">
+            <a class="btn primary" href="#experience">${escape(page.workAction)}${icon('down')}</a>
+            <a class="btn secondary" href="#contact">${escape(page.contactAction)}${icon('out')}</a>
+          </div>
+        </div>
+        <div class="hero-foot">
+          <dl class="stats">${stats}</dl>
+          <button type="button" role="switch" aria-checked="false" class="mode" hidden>
+            ${icon('scan')}${escape(page.mode)}<span></span>
+          </button>
+        </div>
       </div>
     </section>
 
     <section class="section work-section" id="experience" aria-labelledby="experience-title">
-      <div class="wrap">
-        <h2 id="experience-title">${escape(page.experience.title)}</h2>
+      <div class="wrap split">
+        <div class="work-head">
+          <h2 id="experience-title"><span>01</span>${escape(page.experience.title)}</h2>
+          <canvas class="perception" width="600" height="510" aria-hidden="true"></canvas>
+        </div>
         <div class="jobs">
           ${jobs}
         </div>
@@ -171,22 +197,17 @@ function renderPage(lang, page) {
 
     <section class="section education-section" id="education" aria-labelledby="education-title">
       <div class="wrap">
-        <h2 id="education-title">${escape(page.education.title)}</h2>
+        <h2 id="education-title"><span>02</span>${escape(page.education.title)}</h2>
         <div class="schools">
           ${schools}
-        </div>
-        <div class="project-area">
-          <h3>${escape(page.education.projectsTitle)}</h3>
-          <ul class="projects">
-            ${projects}
-          </ul>
         </div>
       </div>
     </section>
 
-    <section class="section strengths-section" aria-labelledby="strengths-title">
+    <section class="section strengths-section" id="driving" aria-labelledby="strengths-title">
       <div class="wrap">
-        <h2 id="strengths-title">${escape(page.qualifications.title)}</h2>
+        <h2 id="strengths-title"><span>03</span>${escape(page.qualifications.title)}</h2>
+        <img class="circuit" src="${asset('circuit.webp')}" srcset="${asset('circuit-small.webp')} 720w, ${asset('circuit.webp')} 1440w" sizes="90vw" width="1440" height="810" loading="lazy" alt="">
         <div class="strengths">
           <div>
             <h3>${escape(page.qualifications.drivingTitle)}</h3>
@@ -201,26 +222,29 @@ function renderPage(lang, page) {
           </div>
         </div>
       </div>
-    </section>
-
-    <section class="contact-section" id="contact" aria-labelledby="contact-title">
-      <div class="wrap contact-inner">
-        <div>
-          <h2 id="contact-title">${escape(page.contact.title)}</h2>
-          <p>${escape(page.contact.body)}</p>
-        </div>
-        <div class="contact-links">
-          <a class="button button-email" href="mailto:${email}">${escape(page.contact.email)} <span aria-hidden="true">↗</span></a>
-          <a class="button button-github" href="${github}">GitHub <span aria-hidden="true">↗</span></a>
-        </div>
+      <div data-moment="marquee-row" class="mo-mq">
+        <ul class="mo-mq__track">${['C1D', 'BMW E0/E1', 'BMW B0/B1', 'ELF', 'HV-1', 'ADAS'].map(item => `<li>${item}</li>`).join('')}</ul>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <span>© ${escape(page.name)}</span>
-      <a href="#top">${escape(page.back)} <span aria-hidden="true">↑</span></a>
+  <footer class="closing" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <div class="contact-inner">
+        <div>
+          <h2 id="contact-title"><span>04</span>${escape(page.contact.title)}</h2>
+          <p>${escape(page.contact.body)}</p>
+        </div>
+        <div class="actions">
+          <a class="btn primary" href="mailto:${email}">${icon('mail')}${escape(page.contact.email)}</a>
+          <a class="btn secondary" href="${github}">GitHub ${icon('out')}</a>
+        </div>
+      </div>
+      <img class="horizon" src="${asset('horizon.svg')}" width="1400" height="190" alt="">
+      <div class="footer-inner">
+        <span><img src="${asset('mark.svg')}" width="43" height="20" alt="">© ${escape(page.name)}</span>
+        <a href="#top">${escape(page.back)} ${icon('up')}</a>
+      </div>
     </div>
   </footer>
 </body>

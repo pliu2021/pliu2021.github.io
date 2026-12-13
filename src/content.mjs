@@ -2,15 +2,14 @@ export const locales = {
   'zh-CN': {
     path: '', name: '刘鹏飞', localeName: '简体中文',
     title: '刘鹏飞｜自动驾驶研发工程师',
-    description: '刘鹏飞，现居北京的 ADAS 研发工程师与项目负责人，专注实车验证、需求管理和项目交付。',
+    description: '刘鹏飞，ADAS 研发工程师与项目负责人，专注实车验证、需求管理和项目交付。',
     skip: '跳到正文', navLabel: '主导航', languageLabel: '网站语言',
-    nav: ['工作经历', '教育背景', '联系'],
-    location: '中国 · 北京',
-    role: '自动驾驶研发工程师 · 项目负责人',
-    intro: '专注汽车辅助驾驶研发，拥有实车验证、需求管理和功能交付经验。',
+    nav: ['首页', '工作经历', '教育背景', '驾驶资质', '联系我'],
+    menu: '菜单', mode: '感知模式', simulation: '车辆检测模拟',
+    role: '自动驾驶研发工程师 / 项目负责人',
+    intro: '我从事辅助驾驶研发，负责需求管理、实车验证与功能交付。',
     workAction: '查看工作经历', contactAction: '联系我',
-    scene: { title: 'ADAS 感知模拟', ego: '本车', tracked: '检测车辆', distance: '跟车距离', pause: '暂停', play: '播放' },
-    stats: [['25', '有驾驶经历的国家'], ['105+', '驾驶过的车型'], ['约 20 万', '累计驾驶公里数']],
+    stats: [['25', '驾驶国家'], ['113+', '驾驶车型'], ['≈200,000', '累计里程 (km)']],
     experience: {
       title: '工作经历',
       jobs: [
@@ -49,18 +48,18 @@ export const locales = {
           programs: [
             ['通用工程师文凭', '2022.09 — 2024.12', '主修动力系统与载具，学习电动、混动和氢燃料动力系统，并修读国际商务。'],
             ['工程师培养预科', '2021.09 — 2022.06', '课程涵盖编程、数据、工业建模和商业基础。']
+          ],
+          projectsTitle: '在校项目',
+          projects: [
+            ['bus', '氢燃料电池公交', '评估 18 米铰接式公交车的燃料全生命周期（WTW）碳排放。'],
+            ['truck', '合成燃料重卡', '分析混动重卡使用 e-fuel 在鹿特丹至马赛线路上的运输成本和碳排放。'],
+            ['car', '标致 208 动力性能', '使用 GT-Suite 和 Simcenter Amesim 模拟并优化车辆动力性能。']
           ]
         },
         {
           name: '吉林大学', place: '中国 · 长春',
           programs: [['工学学士', '2018.09 — 2022.06', '含一年交换学习。']]
         }
-      ],
-      projectsTitle: '在校项目',
-      projects: [
-        ['氢燃料电池公交', '评估 18 米铰接式公交车的燃料全生命周期（WTW）碳排放。'],
-        ['合成燃料重卡', '分析混动重卡使用 e-fuel 在鹿特丹至马赛线路上的运输成本和碳排放。'],
-        ['标致 208 动力性能', '使用 GT-Suite 和 Simcenter Amesim 模拟并优化车辆动力性能。']
       ]
     },
     qualifications: {
@@ -69,26 +68,26 @@ export const locales = {
       driving: [
         '中国 C1D 驾照，拥有多国道路、原型车及赛道驾驶经历。',
         '宝马内部驾驶资质 E0/E1、B0/B1，覆盖紧急避险、金卡纳、漂移及赛道驾驶。',
-        '电动车高压作业资质 ELF / HV-1。曾获宝马集团研发中心内部卡丁车赛冠军。'
+        '电动车高压作业资质 ELF / HV-1。',
+        '曾获宝马集团研发中心内部卡丁车赛冠军。'
       ],
       languagesTitle: '工作语言',
-      languages: [['中文', '母语'], ['英语', '高级，工作语言'], ['法语', 'B2，曾用于工作']]
+      languages: [['中文', '母语'], ['英语', '高级，工作语言'], ['法语', 'B2']]
     },
-    contact: {title: '保持联系', body: '欢迎交流辅助驾驶、实车验证与项目合作。', email: '发送邮件'},
+    contact: {title: '联系我', body: '如果你正在招聘辅助驾驶工程师或项目负责人，或有合适的项目想与我合作，欢迎来信。', email: '发送邮件'},
     back: '回到顶部'
   },
   en: {
     path: 'en', name: 'Pengfei Liu', localeName: 'English',
     title: 'Pengfei Liu | ADAS Engineer & Project Lead',
-    description: 'Pengfei Liu is a Beijing-based ADAS engineer and project lead with experience in vehicle validation, requirements and feature delivery.',
+    description: 'Pengfei Liu is an ADAS engineer and project lead with experience in vehicle validation, requirements and feature delivery.',
     skip: 'Skip to content', navLabel: 'Main navigation', languageLabel: 'Site language',
-    nav: ['Experience', 'Education', 'Contact'],
-    location: 'Beijing, China',
+    nav: ['Home', 'Experience', 'Education', 'Driving', 'Contact'],
+    menu: 'Menu', mode: 'Perception mode', simulation: 'Vehicle detection demo',
     role: 'ADAS Engineer & Project Lead',
-    intro: 'I specialize in automotive driver assistance, with experience in on-road validation, requirements and feature delivery.',
+    intro: 'I turn driver assistance requirements into road tests and help bring features to production.',
     workAction: 'View experience', contactAction: 'Get in touch',
-    scene: { title: 'ADAS perception simulation', ego: 'Ego vehicle', tracked: 'Detected vehicles', distance: 'Following distance', pause: 'Pause', play: 'Play' },
-    stats: [['25', 'countries driven in'], ['105+', 'vehicle models driven'], ['≈ 200,000', 'kilometers driven']],
+    stats: [['25', 'countries driven in'], ['113+', 'models driven'], ['≈200,000', 'kilometers driven']],
     experience: {
       title: 'Experience',
       jobs: [
@@ -127,18 +126,18 @@ export const locales = {
           programs: [
             ['Diplôme d’ingénieur in General Engineering', 'Sep 2022 — Dec 2024', 'Specialized in propulsion systems and vehicles, with coursework in electric, hybrid and hydrogen powertrains and international business.'],
             ['Engineering Preparatory Program', 'Sep 2021 — Jun 2022', 'Completed coursework in programming, data, industrial modeling and business fundamentals.']
+          ],
+          projectsTitle: 'Academic projects',
+          projects: [
+            ['bus', 'Hydrogen fuel-cell bus', 'Assessed well-to-wheel carbon emissions for an 18-meter articulated city bus.'],
+            ['truck', 'E-fuel hybrid truck', 'Analyzed freight costs and carbon emissions for a hybrid heavy truck using e-fuel between Rotterdam and Marseille.'],
+            ['car', 'Peugeot 208 powertrain', 'Simulated and optimized vehicle performance using GT-Suite and Simcenter Amesim.']
           ]
         },
         {
           name: 'Jilin University', place: 'Changchun, China',
           programs: [['Bachelor of Engineering', 'Sep 2018 — Jun 2022', 'Included a one-year exchange.']]
         }
-      ],
-      projectsTitle: 'Academic projects',
-      projects: [
-        ['Hydrogen fuel-cell bus', 'Assessed well-to-wheel carbon emissions for an 18-meter articulated city bus.'],
-        ['E-fuel hybrid truck', 'Analyzed freight costs and carbon emissions for a hybrid heavy truck using e-fuel between Rotterdam and Marseille.'],
-        ['Peugeot 208 powertrain', 'Simulated and optimized vehicle performance using GT-Suite and Simcenter Amesim.']
       ]
     },
     qualifications: {
@@ -147,26 +146,26 @@ export const locales = {
       driving: [
         'Chinese C1D license, with road, prototype and track driving experience across multiple countries.',
         'Internal BMW E0/E1 and B0/B1 driving qualifications for emergency maneuvers, gymkhana, drifting and track driving.',
-        'ELF / HV-1 high-voltage qualification for EVs. Won an internal karting race at the BMW Group R&D center.'
+        'ELF / HV-1 high-voltage qualification for EVs.',
+        'Won an internal karting race at the BMW Group R&D center.'
       ],
       languagesTitle: 'Languages',
-      languages: [['Mandarin Chinese', 'Native'], ['English', 'Advanced, working language'], ['French', 'B2, used professionally']]
+      languages: [['Mandarin Chinese', 'Native'], ['English', 'Advanced, working language'], ['French', 'B2']]
     },
-    contact: {title: 'Get in touch', body: 'I’m open to conversations about driver assistance, vehicle validation and project collaboration.', email: 'Email me'},
+    contact: {title: 'Get in touch', body: 'If you’re hiring an ADAS engineer or project lead, or have a project we could work on together, I’d love to hear from you.', email: 'Email me'},
     back: 'Back to top'
   },
   fr: {
     path: 'fr', name: 'Pengfei Liu', localeName: 'Français',
     title: 'Pengfei Liu | Ingénieur ADAS et chef de projet',
-    description: 'Pengfei Liu, ingénieur ADAS et chef de projet à Pékin, spécialisé dans la validation sur véhicule, les exigences et la livraison de fonctionnalités.',
+    description: 'Pengfei Liu, ingénieur ADAS et chef de projet, spécialisé dans la validation sur véhicule, les exigences et la livraison de fonctionnalités.',
     skip: 'Aller au contenu', navLabel: 'Navigation principale', languageLabel: 'Langue du site',
-    nav: ['Expérience', 'Formation', 'Contact'],
-    location: 'Pékin, Chine',
+    nav: ['Accueil', 'Expérience', 'Formation', 'Conduite', 'Contact'],
+    menu: 'Menu', mode: 'Mode perception', simulation: 'Simulation de détection',
     role: 'Ingénieur ADAS et chef de projet',
-    intro: 'Je suis spécialisé dans les aides à la conduite automobile, avec une expérience en validation sur route, en gestion des exigences et en livraison de fonctionnalités.',
-    workAction: 'Voir mon expérience', contactAction: 'Me contacter',
-    scene: { title: 'Simulation de perception ADAS', ego: 'Véhicule ego', tracked: 'Véhicules détectés', distance: 'Distance de suivi', pause: 'Pause', play: 'Lecture' },
-    stats: [['25', 'pays où j’ai conduit'], ['105+', 'modèles de véhicules conduits'], ['≈ 200 000', 'kilomètres parcourus']],
+    intro: 'Je travaille sur les aides à la conduite, des exigences aux essais sur route et à la mise en série.',
+    workAction: 'Mon parcours', contactAction: 'Me contacter',
+    stats: [['25', 'pays parcourus'], ['113+', 'modèles conduits'], ['≈200 000', 'kilomètres parcourus']],
     experience: {
       title: 'Expérience',
       jobs: [
@@ -205,18 +204,18 @@ export const locales = {
           programs: [
             ['Diplôme d’ingénieur généraliste', 'Sept. 2022 — déc. 2024', 'Spécialisation en systèmes de propulsion et véhicules. Étude des motorisations électriques, hybrides et à hydrogène, ainsi que du commerce international.'],
             ['Année préparatoire au cursus ingénieur', 'Sept. 2021 — juin 2022', 'Enseignements en programmation, données, modélisation industrielle et gestion.']
+          ],
+          projectsTitle: 'Projets universitaires',
+          projects: [
+            ['bus', 'Bus à pile à combustible', 'Évaluation des émissions de carbone du puits à la roue pour un bus urbain articulé de 18 mètres.'],
+            ['truck', 'Poids lourd hybride à e-fuel', 'Analyse des coûts de transport et des émissions de carbone d’un poids lourd hybride roulant à l’e-fuel entre Rotterdam et Marseille.'],
+            ['car', 'Groupe motopropulseur de la Peugeot 208', 'Simulation et optimisation des performances avec GT-Suite et Simcenter Amesim.']
           ]
         },
         {
           name: 'Université de Jilin', place: 'Changchun, Chine',
           programs: [['Bachelor en ingénierie', 'Sept. 2018 — juin 2022', 'Dont une année d’échange.']]
         }
-      ],
-      projectsTitle: 'Projets universitaires',
-      projects: [
-        ['Bus à pile à combustible', 'Évaluation des émissions de carbone du puits à la roue pour un bus urbain articulé de 18 mètres.'],
-        ['Poids lourd hybride à e-fuel', 'Analyse des coûts de transport et des émissions de carbone d’un poids lourd hybride roulant à l’e-fuel entre Rotterdam et Marseille.'],
-        ['Groupe motopropulseur de la Peugeot 208', 'Simulation et optimisation des performances avec GT-Suite et Simcenter Amesim.']
       ]
     },
     qualifications: {
@@ -225,12 +224,13 @@ export const locales = {
       driving: [
         'Permis chinois C1D. Expérience sur route, sur piste et au volant de prototypes dans plusieurs pays.',
         'Habilitations BMW E0/E1 et B0/B1 pour les manœuvres d’urgence, le gymkhana, le drift et la conduite sur circuit.',
-        'Habilitation électrique ELF / HV-1 pour les véhicules électriques. Victoire à une course interne de karting du centre R&D de BMW Group.'
+        'Habilitation électrique ELF / HV-1 pour les véhicules électriques.',
+        'Victoire à une course interne de karting du centre R&D de BMW Group.'
       ],
       languagesTitle: 'Langues',
-      languages: [['Mandarin', 'Langue maternelle'], ['Anglais', 'Avancé, langue de travail'], ['Français', 'B2, utilisé au travail']]
+      languages: [['Mandarin', 'Langue maternelle'], ['Anglais', 'Avancé, langue de travail'], ['Français', 'B2']]
     },
-    contact: {title: 'Restons en contact', body: 'Échangeons sur les aides à la conduite, la validation sur véhicule et les possibilités de collaboration.', email: 'M’écrire'},
+    contact: {title: 'Restons en contact', body: 'Si vous recherchez un ingénieur ADAS ou un chef de projet, ou si vous souhaitez collaborer avec moi, écrivez-moi.', email: 'M’écrire'},
     back: 'Retour en haut'
   }
 };

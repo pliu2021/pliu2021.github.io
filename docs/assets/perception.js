@@ -1,258 +1,187 @@
-const panel = document.querySelector('.perception');
-const stage = panel.querySelector('.perception-stage');
-const canvas = panel.querySelector('canvas');
-const context = canvas.getContext('2d');
-const toggle = panel.querySelector('.scene-toggle');
-const toggleLabel = toggle.querySelector('.toggle-label');
-const distanceLabel = panel.querySelector('.scene-distance strong');
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-const numberFormat = new Intl.NumberFormat(document.documentElement.lang);
-const roadEnd = 175;
+// Illustrative camera view, in a 600 × 510 design space.
+const canvas = document.querySelector('.perception');
+const ctx = canvas.getContext('2d');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+const cyan = '#78dcff';
+const amber = '#ff814f';
 
-function stroke(points, color, weight = 1) {
-  context.beginPath();
-  points.forEach(([x, y], index) => {
-    if (index === 0) context.moveTo(x, y);
-    else context.lineTo(x, y);
-  });
-  context.lineWidth = weight;
-  context.strokeStyle = color;
-  context.stroke();
+function line(points, color, width = 1) {
+  ctx.beginPath();
+  points.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y));
+  ctx.lineWidth = width;
+  ctx.strokeStyle = color;
+  ctx.stroke();
 }
 
-function drawBackdrop(width, height) {
-  const sky = context.createLinearGradient(0, 0, 0, height);
-  sky.addColorStop(0, '#0f1d34');
-  sky.addColorStop(.63, '#0a1426');
-  sky.addColorStop(1, '#080f1c');
-  context.fillStyle = sky;
-  context.fillRect(0, 0, width, height);
-
-  const glow = context.createRadialGradient(width * .55, height * .32, 0, width * .55, height * .32, width * .59);
-  glow.addColorStop(0, '#3f62994d');
-  glow.addColorStop(1, '#0e172600');
-  context.fillStyle = glow;
-  context.fillRect(0, 0, width, height);
-
-  context.beginPath();
-  const spacing = 23;
-  for (let x = width % spacing / 2; x < width; x += spacing) {
-    context.moveTo(x, 0);
-    context.lineTo(x, height);
-  }
-  for (let y = height % spacing / 2; y < height; y += spacing) {
-    context.moveTo(0, y);
-    context.lineTo(width, y);
-  }
-  context.strokeStyle = '#9db9e114';
-  context.lineWidth = .65;
-  context.stroke();
+function radial(x, y, radius, color) {
+  const gradient = ctx.createRadialGradient(x, y, 0, x, y, radius);
+  gradient.addColorStop(0, color);
+  gradient.addColorStop(1, 'transparent');
+  ctx.fillStyle = gradient;
+  ctx.fillRect(x - radius, y - radius, 2 * radius, 2 * radius);
 }
 
-function drawRoad(height, point, seconds) {
-  function surface(left, right, fill) {
-    const near = -7;
-    context.beginPath();
-    context.moveTo(...point(near, left));
-    for (let meters = near + 1; meters <= roadEnd; meters += 1) context.lineTo(...point(meters, left));
-    for (let meters = roadEnd; meters >= near; meters -= 1) context.lineTo(...point(meters, right));
-    context.closePath();
-    context.fillStyle = fill;
-    context.fill();
-  }
-
-  const asphalt = context.createLinearGradient(0, height * .20, 0, height * .43);
-  asphalt.addColorStop(0, '#09132200');
-  asphalt.addColorStop(1, '#091322eb');
-  surface(-1.55, 1.55, asphalt);
-  const route = context.createLinearGradient(0, height * .22, 0, height);
-  route.addColorStop(0, '#24457500');
-  route.addColorStop(.6, '#24457580');
-  route.addColorStop(1, '#365d9b40');
-  surface(-.49, .49, route);
-
-  for (const edge of [-1.52, -.49, .49, 1.52]) {
-    const points = [];
-    for (let meters = -7; meters <= roadEnd; meters += 2) points.push(point(meters, edge));
-    const outer = Math.abs(edge) > 1;
-    const paint = context.createLinearGradient(0, height * .21, 0, height);
-    paint.addColorStop(0, '#89b7ff08');
-    paint.addColorStop(1, outer ? '#8499b678' : '#679efa9c');
-    stroke(points, paint, outer ? 1 : 1.5);
-  }
-
-  const groundMotion = seconds * 14 % 9;
-  for (let meters = -4 - groundMotion; meters < roadEnd; meters += 9) {
-    if (meters < -7) continue;
-    const opacity = 22 / (22 + meters) * .54;
-    for (const lane of [-.51, .51]) {
-      stroke([point(meters, lane), point(meters + 3.1, lane)], `rgba(194, 214, 240, ${opacity})`, 1 + opacity);
-    }
-    const gridColor = `rgba(116, 156, 210, ${opacity * .24})`;
-    stroke([point(meters, -1.52), point(meters, 1.52)], gridColor);
-  }
-
-  context.font = '9px ui-monospace, monospace';
-  context.textAlign = 'right';
-  context.textBaseline = 'middle';
-  for (const meters of [20, 40, 60]) {
-    const [x, y] = point(meters, -1.55);
-    stroke([[x - 6, y], [x, y]], '#809ec480');
-    context.fillStyle = '#a4b8d3';
-    context.fillText(`${meters} m`, Math.max(34, x - 10), y);
+function paint(path, fill, stroke, weight = 1) {
+  const shape = new Path2D(path);
+  ctx.fillStyle = fill;
+  ctx.fill(shape);
+  if (stroke) {
+    ctx.strokeStyle = stroke;
+    ctx.lineWidth = weight;
+    ctx.stroke(shape);
   }
 }
 
-function drawRadar(ego, width, height, seconds) {
-  for (let ring = 0; ring < 3; ring += 1) {
-    const phase = (seconds * .46 + .15 + ring / 3) % 1;
-    context.beginPath();
-    context.ellipse(ego[0], ego[1] + 7, width * (.065 + phase * .26), height * (.05 + phase * .26), 0, -Math.PI * .99, -.01);
-    context.strokeStyle = `rgba(108, 172, 255, ${Math.sin(Math.PI * phase) * .55})`;
-    context.lineWidth = 1.15;
-    context.stroke();
+// Rear silhouettes share one local coordinate system. The nearest car shows
+// more of its roof, while the tracked vehicles appear closer to eye level.
+function car([x, y], size, ego = false, focus = false) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(size / 80, size / 80 * (ego ? 1 : .68));
+  const color = ego ? '#edf6ff' : focus ? amber : cyan;
+  radial(0, -22, 75, ego ? '#6cbfff4d' : focus ? '#ff662d44' : '#2ea7fd33');
+  const body = ctx.createLinearGradient(-40, 0, 40, 0);
+  [0, .1, .5, .9, 1].forEach((at, i) => body.addColorStop(at,
+    (ego ? ['#6b8aa3','#fff','#93adc6','#fff','#668298'] :
+      ['#162735','#45627b','#182430','#43596c','#10202d'])[i]));
+  paint('M-36 0h12v-9h-12z M24 0h12v-9H24z','#05080b');
+  paint('M-38 -13L-40 -35 -32 -73Q-30 -81 -22 -82H22Q30 -81 32 -73L40 -35 38 -13Q37 -5 26 -5H-26Q-37 -5 -38 -13Z',body,color,1.3);
+  paint('M-31 -66L-26 -76Q0 -81 26 -76L31 -66Q0 -71 -31 -66M-32 -40L-25 -56Q0 -60 25 -56L32 -40Q0 -43 -32 -40','#0d1722', '#7897b3');
+  paint('M-37 -30Q0 -34 37 -30L34 -12H-34Z','#101a25',color,.8);
+  paint('M-11 -24h22v7h-22z','#02060a');
+  ctx.shadowBlur = 7;
+  ctx.shadowColor = '#ff3019';
+  for (const sign of [-1,1]) {
+    const lamp = [[36*sign,-28],[31*sign,-24],[17*sign,-25]];
+    line(lamp, '#ff3427', 4);
+    line(lamp, '#ffe2cf', 1);
   }
+  ctx.restore();
 }
 
-function drawVehicle([x, y], size, kind) {
-  const ego = kind === 'ego';
-  const lead = kind === 'lead';
-  const height = size * (ego ? .87 : .50);
-  const color = ego ? '#eaf2fe' : lead ? '#a5ccff' : '#82a5d7';
-  const body = ego ? '#c1d4ef' : lead ? '#17365c' : '#17283e';
-
-  context.save();
-  context.translate(x, y);
-  context.beginPath();
-  context.moveTo(-size * .5, height * .31);
-  context.lineTo(-size * .5, -height * .08);
-  context.lineTo(-size * .31, -height * .41);
-  context.quadraticCurveTo(0, -height * .56, size * .31, -height * .41);
-  context.lineTo(size * .5, -height * .08);
-  context.lineTo(size * .5, height * .31);
-  context.quadraticCurveTo(size * .37, height * .53, 0, height * .50);
-  context.quadraticCurveTo(-size * .37, height * .53, -size * .5, height * .31);
-  context.closePath();
-  context.fillStyle = body;
-  context.fill();
-  context.strokeStyle = color;
-  context.lineWidth = ego ? 1.45 : .95;
-  context.stroke();
-
-  context.beginPath();
-  context.moveTo(-size * .27, -height * .26);
-  context.quadraticCurveTo(0, -height * .36, size * .27, -height * .26);
-  context.lineTo(size * .34, -height * .06);
-  context.lineTo(-size * .34, -height * .06);
-  context.closePath();
-  context.fillStyle = ego ? '#183054' : '#80a8d84f';
-  context.fill();
-
-  stroke([[-size * .42, height * .19], [-size * .28, height * .22]], lead ? '#d9e7ff' : color, 1.2);
-  stroke([[size * .28, height * .22], [size * .42, height * .19]], lead ? '#d9e7ff' : color, 1.2);
-  if (ego) stroke([[-size * .29, height * .29], [size * .29, height * .29]], '#5b7caf', 1);
-
-  if (!ego) {
-    const boundX = size * .5 + 6;
-    const boundY = height * .5 + 5;
-    const corner = lead ? 7 : 4;
-    for (const horizontal of [-1, 1]) {
-      for (const vertical of [-1, 1]) {
-        const px = horizontal * boundX;
-        const py = vertical * boundY;
-        stroke([[px - horizontal * corner, py], [px, py], [px, py - vertical * corner]], color, lead ? 1.45 : .9);
-      }
+function target(position, size, distance, primary) {
+  const [x,y] = position;
+  const half = size / 2 + 7;
+  const top = y - size * .72 - 7;
+  const color = primary ? amber : cyan;
+  for (const side of [-1,1]) {
+    const edge = x + side * half;
+    for (const [level, dy] of [[top,8], [y+6,-8]]) {
+      line([[edge - side * 9, level], [edge, level], [edge, level + dy]], color, 1.7);
     }
   }
-  context.restore();
+  ctx.textAlign = 'center';
+  ctx.font = '500 16px ui-monospace, monospace';
+  ctx.fillStyle = color;
+  const label = Math.round(distance) + ' m';
+  ctx.strokeStyle = '#0c1118';
+  ctx.lineWidth = 4;
+  ctx.strokeText(label, x, top - 10);
+  ctx.fillText(label, x, top - 10);
+  car(position, size, false, primary);
 }
 
-function drawScene(width, height, seconds) {
-  drawBackdrop(width, height);
-  const curve = .29 + Math.sin(seconds * .31) * .11;
-  // Perspective converges toward the horizon as longitudinal distance increases.
+function draw(t) {
+  ctx.clearRect(0, 0, 600, 510);
+  radial(300, 240, 280, '#123454a1');
+  const bend = 105 + Math.sin(t * .44) * 50;
   function point(meters, lane) {
     const scale = 23 / (23 + meters);
-    return [
-      width * (.48 + lane * .244 * scale + curve * (1 - scale) ** 2),
-      height * (.12 + .72 * scale)
-    ];
+    return [270 + lane * 184 * scale + bend * (1 - scale) ** 2, 20 + 390 * scale];
   }
-  const leadDistance = 42 + Math.sin(seconds * .70) * 7;
-  drawRoad(height, point, seconds);
+  const road = (lane, from = -5, to = 150) => {
+    const path = [];
+    for (let m = from; m <= to; m++) path.push(point(m, lane));
+    return path;
+  };
 
-  const ego = point(0, 0);
-  drawRadar(ego, width, height, seconds);
-  drawVehicle(point(62 + Math.sin(seconds * .67 + 1.9) * 10, 1), width * .043, 'detected');
-  drawVehicle(point(leadDistance, 0), width * .056, 'lead');
-  drawVehicle(point(24 + Math.sin(seconds * .64 + 2.4) * 5, -1), width * .062, 'detected');
-  drawVehicle(ego, width * .080, 'ego');
-
-  const formatted = `${numberFormat.format(Math.round(leadDistance))} m`;
-  if (formatted !== distanceLabel.textContent) distanceLabel.textContent = formatted;
-}
-
-if (context) {
-  let width = 0;
-  let height = 0;
-  let frame = null;
-  let previousTime = null;
-  let elapsed = 0;
-  let inView = false;
-  let playing = !reducedMotion.matches;
-
-  function resize() {
-    const bounds = stage.getBoundingClientRect();
-    width = bounds.width;
-    height = bounds.height;
-    if (!width || !height) return;
-    const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = Math.round(width * pixelRatio);
-    canvas.height = Math.round(height * pixelRatio);
-    context.setTransform(canvas.width / width, 0, 0, canvas.height / height, 0, 0);
-    drawScene(width, height, elapsed);
-    stage.classList.add('is-rendered');
+  // Perspective grid and returns from the edges of the road.
+  const shift = (t * 13) % 8;
+  for (let i = -10; i <= 10; i++) line(road(i * .25), '#729cba23');
+  for (let m = shift - 8; m < 145; m += 8) {
+    if (m >= -5) line([point(m,-3), point(m,3)], '#80bdda2b');
   }
-
-  function tick(time) {
-    if (previousTime !== null) elapsed += Math.min(time - previousTime, 50) / 1000;
-    previousTime = time;
-    drawScene(width, height, elapsed);
-    frame = window.requestAnimationFrame(tick);
-  }
-
-  function syncPlayback() {
-    if (playing && inView && !document.hidden) {
-      if (frame === null) frame = window.requestAnimationFrame(tick);
-    } else if (frame !== null) {
-      window.cancelAnimationFrame(frame);
-      frame = null;
-      previousTime = null;
+  for (const side of [-1,1]) {
+    for (let i = 0; i < 190; i++) {
+      const [x,y] = point(i * .51, side * 1.63);
+      const h = (y - 20) / 8;
+      for (let j = 0; j < 5; j++) {
+        const f = Math.sin(i * 43 + j * 38);
+        ctx.fillStyle = j === 0 ? '#99dfff99' : '#7dbded55';
+        ctx.fillRect(x + h * f * .16, y - h * (j + f) * .32, 1.7, 1.7);
+      }
+    }
+    line(road(side * 1.5), '#b7e5ff66', 1.5);
+    for (let m = shift - 8; m < 143; m += 8) {
+      if (m >= -5) line(road(side * .5, m, m + 4), '#d2efffc4', 2);
     }
   }
 
-  function updateToggle() {
-    toggle.dataset.playing = String(playing);
-    toggleLabel.textContent = playing ? toggle.dataset.pause : toggle.dataset.play;
-    syncPlayback();
+  const gap = 38 + 6 * Math.sin(t * 1.12);
+  const trail = [...road(-.39, 3, gap), ...road(.39, 3, gap).reverse()];
+  const tint = ctx.createLinearGradient(0, 130, 0, 380);
+  tint.addColorStop(0,'#2cbaff08');
+  tint.addColorStop(1,'#29bdff66');
+  line(trail, '#41c5ff44');
+  ctx.fillStyle = tint;
+  ctx.fill();
+  for (const side of [-1,1]) line(road(side * .39, 3, gap), '#60dbffbb', 2);
+  for (let i = 0; i < 4; i++) {
+    const phase = (i / 4 + t * .38) % 1;
+    ctx.beginPath();
+    ctx.ellipse(270, 371, phase * 208, phase * 126, 0, Math.PI * 1.12, Math.PI * 1.88);
+    ctx.strokeStyle = 'rgba(107,207,255,' + Math.sin(phase*Math.PI)*.68 + ')';
+    ctx.lineWidth = 1.7;
+    ctx.stroke();
   }
+  // Fade the road into the surrounding background before drawing the targets.
+  const fade = ctx.createLinearGradient(0, 68, 0, 510);
+  fade.addColorStop(0, 'transparent');
+  fade.addColorStop(.14, 'black');
+  fade.addColorStop(.67, 'black');
+  fade.addColorStop(.95, 'transparent');
+  ctx.globalCompositeOperation = 'destination-in';
+  ctx.fillStyle = fade;
+  ctx.fillRect(0, 0, 600, 510);
+  ctx.globalCompositeOperation = 'source-over';
 
-  new ResizeObserver(resize).observe(stage);
+  const far = 56 + 8 * Math.sin(t*.8);
+  const near = 14 + 4 * Math.cos(t*.9);
+  target(point(far, 1), 28, far, false);
+  target(point(gap, 0), 39, gap, true);
+  target(point(near, -1), 56, near, false);
+  car(point(0, 0), 84, true);
+}
+
+// One brief acquisition sequence per entry. Scrolling continues to move
+// the simulated road. No idle animation or controls are needed.
+if (ctx) {
+  let visible = false;
+  let frame = 0;
+  let start = 0;
+  const duration = 4600;
+  function refresh(now) {
+    frame = 0;
+    const elapsed = Math.max(0, Math.min(now - start, duration));
+    const scroll = (innerHeight - canvas.getBoundingClientRect().top) / innerHeight;
+    draw(reduce.matches ? 0 : elapsed / 1000 + scroll * 1.6);
+    if (!reduce.matches && elapsed < duration && visible) schedule();
+  }
+  function schedule() {
+    if (!frame && visible) frame = requestAnimationFrame(refresh);
+  }
+  new ResizeObserver(() => {
+    const w = Math.round(canvas.clientWidth * Math.min(devicePixelRatio, 2));
+    canvas.width = w;
+    canvas.height = Math.round(w * .85);
+    ctx.setTransform(w / 600, 0, 0, w / 600, 0, 0);
+    schedule();
+  }).observe(canvas);
   new IntersectionObserver(([entry]) => {
-    inView = entry.isIntersecting;
-    syncPlayback();
-  }).observe(stage);
-  reducedMotion.addEventListener('change', event => {
-    playing = !event.matches;
-    updateToggle();
-  });
-  document.addEventListener('visibilitychange', syncPlayback);
-  toggle.addEventListener('click', () => {
-    playing = !playing;
-    updateToggle();
-  });
-
-  resize();
-  updateToggle();
-  toggle.hidden = false;
+    visible = entry.isIntersecting;
+    start = performance.now();
+    schedule();
+  }).observe(canvas);
+  reduce.addEventListener('change', schedule);
+  window.addEventListener('scroll', () => { if (!reduce.matches) schedule(); }, { passive: true });
 }

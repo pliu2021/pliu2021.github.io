@@ -1,10 +1,12 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-type="product">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="刘鹏飞，现居北京的 ADAS 研发工程师与项目负责人，专注实车验证、需求管理和项目交付。">
-  <meta name="theme-color" content="#090f1b">
+  <meta name="description" content="刘鹏飞，ADAS 研发工程师与项目负责人，专注实车验证、需求管理和项目交付。">
+  <meta name="theme-color" content="#0b0d10">
+  <meta name="page-type" content="product">
+  <meta name="site-kind" content="tech">
   <title>刘鹏飞｜自动驾驶研发工程师</title>
   <link rel="canonical" href="https://pliu2021.github.io/">
   <link rel="alternate" hreflang="zh-CN" href="https://pliu2021.github.io/">
@@ -13,205 +15,218 @@
   <link rel="alternate" hreflang="x-default" href="https://pliu2021.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="刘鹏飞｜自动驾驶研发工程师">
-  <meta property="og:description" content="刘鹏飞，现居北京的 ADAS 研发工程师与项目负责人，专注实车验证、需求管理和项目交付。">
+  <meta property="og:description" content="刘鹏飞，ADAS 研发工程师与项目负责人，专注实车验证、需求管理和项目交付。">
   <meta property="og:url" content="https://pliu2021.github.io/">
-  <link rel="icon" type="image/png" href="./assets/icon.png?v=d56e121226fa">
-  <link rel="stylesheet" href="./assets/styles.css?v=9114cec13533">
-  <script src="./assets/language.js?v=693fbd0feb4d" defer></script>
-  <script type="module" src="./assets/perception.js?v=d5986e18bbb6"></script>
+  <meta property="og:image" content="https://pliu2021.github.io/assets/alpine.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="./assets/mark.svg?v=78aa5632a469">
+  <link rel="preload" href="./assets/fonts/pliu-saira.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="./assets/styles.css?v=dd439cb97b8f">
+  <link rel="stylesheet" href="./assets/moment.css?v=b53466216361">
+  <noscript><style>.header-inner .menu { display: none }</style></noscript>
+  <script type="module" src="./assets/language.js?v=6c14ac2dab08" data-scan="./assets/scan.js?v=5c455bc21626" data-demo="./assets/perception.js?v=9e32d67af825" data-marquee="./assets/moment.js?v=f20b200ab018"></script>
 </head>
 <body id="top">
-  <a class="skip" href="#main">跳到正文</a>
-  <header class="site-header">
+  <header class="nav">
     <div class="wrap header-inner">
-      <a class="brand" href="#top">
-        <span class="monogram" aria-hidden="true">PL</span>
-        <span>刘鹏飞</span>
-      </a>
-      <nav class="site-nav" aria-label="主导航">
+      <a class="skip-link" href="#main">跳到正文</a>
+      <a class="brand" href="#top" aria-label="刘鹏飞"><img src="./assets/mark.svg?v=78aa5632a469" width="68" height="32" alt=""></a>
+      <nav class="site-nav" id="navigation" aria-label="主导航">
+        <a href="#top">首页</a>
         <a href="#experience">工作经历</a>
         <a href="#education">教育背景</a>
-        <a href="#contact">联系</a>
+        <a href="#driving">驾驶资质</a>
+        <a href="#contact">联系我</a>
       </nav>
       <nav class="language-switch" aria-label="网站语言">
-          <a href="./" lang="zh-CN" hreflang="zh-CN" aria-label="简体中文" aria-current="page">中文</a>
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM2 12h20M12 2c-5.8 4.7-5.8 15.3 0 20 5.8-4.7 5.8-15.3 0-20Z"/></svg>
+        <a href="./" lang="zh-CN" hreflang="zh-CN" aria-label="简体中文" aria-current="page">中文</a>
           <a href="./en/" lang="en" hreflang="en" aria-label="English">EN</a>
           <a href="./fr/" lang="fr" hreflang="fr" aria-label="Français">FR</a>
       </nav>
+      <button type="button" class="menu" aria-label="菜单" aria-expanded="false" aria-controls="navigation"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h20M2 16h20"/></svg></button>
     </div>
   </header>
 
   <main id="main" tabindex="-1">
-    <section class="hero" aria-labelledby="name">
-      <div class="wrap">
-        <div class="hero-grid">
-          <div class="hero-copy">
-            <p class="location">中国 · 北京</p>
-            <h1 id="name">刘鹏飞</h1>
-            <p class="hero-role">自动驾驶研发工程师 · 项目负责人</p>
-            <p class="hero-intro">专注汽车辅助驾驶研发，拥有实车验证、需求管理和功能交付经验。</p>
-            <div class="hero-actions">
-              <a class="button button-primary" href="#experience">查看工作经历 <span aria-hidden="true">↓</span></a>
-              <a class="button button-secondary" href="#contact">联系我 <span aria-hidden="true">↗</span></a>
-            </div>
+    <section class="hero hero--photo" data-enter aria-labelledby="name">
+      <div class="landscape" aria-hidden="true">
+        <div class="frame">
+          <img class="layer" fetchpriority="high" src="./assets/alpine.webp?v=82d043006a87" width="1672" height="941" alt="">
+          <svg class="trails" viewBox="0 0 1672 941" fill="none" stroke-linecap="round">
+            <path pathLength="100" d="M833 722Q465 764 -14 814"/>
+            <path pathLength="100" d="M1680 667Q1250 831 658 948"/>
+            <path pathLength="100" d="M1675 725Q1280 865 910 945"/>
+            <path pathLength="100" d="M780 747Q401 799 -14 835"/>
+            <g stroke="#ff381c" stroke-width="9">
+              <path d="M1037 549l60-5 45 11 19-17M817 565l15-11 38 1"/>
+            </g>
+          </svg>
+          <div class="scan">
+            <canvas></canvas>
+            <svg viewBox="0 0 1672 941" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M0 812L825 719M687 941Q1290 829 1672 668M1477 625Q1512 614 1474 600" stroke-width="4"/>
+              <path d="M780 477v-62h62m585 0h62v62m0 226v62h-62m-585 0h-62v-62" stroke-width="4"/>
+              <path opacity=".6" stroke-dasharray="6 8" d="M780 415h709v350H780z"/>
+            </svg>
+            <span>车辆检测模拟</span>
           </div>
-          <figure class="perception" aria-labelledby="perception-title">
-            <figcaption class="perception-header">
-              <span id="perception-title">ADAS 感知模拟</span>
-              <button type="button" class="scene-toggle" hidden data-pause="暂停" data-play="播放">
-                <span class="toggle-icon" aria-hidden="true"></span>
-                <span class="toggle-label">暂停</span>
-              </button>
-            </figcaption>
-            <div class="perception-stage">
-              <div class="road-fallback" aria-hidden="true"></div>
-              <canvas aria-hidden="true"></canvas>
-            </div>
-            <div class="perception-footer">
-              <ul class="scene-legend">
-                <li><span class="ego-mark" aria-hidden="true"></span>本车</li>
-                <li><span class="tracked-mark" aria-hidden="true"></span>检测车辆</li>
-              </ul>
-              <p class="scene-distance"><span>跟车距离</span><strong>42 m</strong></p>
-            </div>
-          </figure>
         </div>
-        <dl class="stats">
-          <div class="stat">
-          <dt>有驾驶经历的国家</dt>
+      </div>
+      <div class="wrap">
+        <div class="hero-text">
+          <div class="kicker">Pengfei Liu</div>
+          <h1 id="name">刘鹏飞</h1>
+          <p class="role">自动驾驶研发工程师 <i>/</i> 项目负责人</p>
+          <p class="hero__lead">我从事辅助驾驶研发，<wbr>负责需求管理、实车验证与功能交付。</p>
+          <div class="actions">
+            <a class="btn primary" href="#experience">查看工作经历<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+            <a class="btn secondary" href="#contact">联系我<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+          </div>
+        </div>
+        <div class="hero-foot">
+          <dl class="stats"><div class="stat">
+          <dt>驾驶国家</dt>
           <dd>25</dd>
         </div>
         <div class="stat">
-          <dt>驾驶过的车型</dt>
-          <dd>105+</dd>
+          <dt>驾驶车型</dt>
+          <dd>113<span>+</span></dd>
         </div>
         <div class="stat">
-          <dt>累计驾驶公里数</dt>
-          <dd>约 20 万</dd>
+          <dt>累计里程 (km)</dt>
+          <dd><small>≈</small>200,000</dd>
+        </div></dl>
+          <button type="button" role="switch" aria-checked="false" class="mode" hidden>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5M2 12h20"/></svg>感知模式<span></span>
+          </button>
         </div>
-        </dl>
       </div>
     </section>
 
     <section class="section work-section" id="experience" aria-labelledby="experience-title">
-      <div class="wrap">
-        <h2 id="experience-title">工作经历</h2>
+      <div class="wrap split">
+        <div class="work-head">
+          <h2 id="experience-title"><span>01</span>工作经历</h2>
+          <canvas class="perception" width="600" height="510" aria-hidden="true"></canvas>
+        </div>
         <div class="jobs">
-          <article class="job featured-job">
-          <div class="job-meta">
-            <p class="job-date">2025.01 — 2026.11</p>
-            <p>北京 · 宝马集团研发中心</p>
-          </div>
+          <details class="job" open>
+          <summary>
+            <span class="date">2025.01 — 2026.11</span>
+            <span class="company">ARRK Engineering</span>
+            <span>ADAS 项目负责人</span>
+          </summary>
           <div class="job-copy">
-            <h3>ARRK Engineering</h3>
-            <p class="job-role">ADAS 项目负责人</p>
-            <p>任职期间由 ARRK 派驻宝马集团北京研发中心，兼任 ADAS 项目主管和实车测试工程师。</p>
-            <ul class="details">
-              <li>负责 BMW M 与劳斯莱斯相关辅助驾驶功能在中国的实车验证，协调季节性和耐久路测、数据分析及缺陷跟踪。</li>
-              <li>参与 BMW Neue Klasse 的辅助驾驶开发与交付，带领需求规格团队编写测试设计和测试用例。</li>
-              <li>协调驾驶体验团队的第三方人员与测试资源。</li>
-            </ul>
+            <p class="place"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z"/></svg>北京 · 宝马集团研发中心</p>
+            <p>任职期间由 ARRK 派驻宝马集团北京研发中心，兼任 ADAS 项目主管和实车测试工程师。</p><ul class="details"><li>负责 BMW M 与劳斯莱斯相关辅助驾驶功能在中国的实车验证，协调季节性和耐久路测、数据分析及缺陷跟踪。</li><li>参与 BMW Neue Klasse 的辅助驾驶开发与交付，带领需求规格团队编写测试设计和测试用例。</li><li>协调驾驶体验团队的第三方人员与测试资源。</li></ul>
           </div>
-        </article>
-        <article class="job">
-          <div class="job-meta">
-            <p class="job-date">2024.04 — 2024.09</p>
-            <p>法国 · 巴黎</p>
-          </div>
+        </details>
+        <details class="job">
+          <summary>
+            <span class="date">2024.04 — 2024.09</span>
+            <span class="company">Renault</span>
+            <span>ADAS 研发实习生</span>
+          </summary>
           <div class="job-copy">
-            <h3>Renault</h3>
-            <p class="job-role">ADAS 研发实习生</p>
+            <p class="place"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z"/></svg>法国 · 巴黎</p>
             <p>优化视觉与激光雷达的信号处理和传感器融合，参与实车路测及供应商标定，开发研发工具并编写内部手册。</p>
           </div>
-        </article>
-        <article class="job">
-          <div class="job-meta">
-            <p class="job-date">2023.09 — 2024.03</p>
-            <p>留尼汪 · 马约特市场</p>
-          </div>
+        </details>
+        <details class="job">
+          <summary>
+            <span class="date">2023.09 — 2024.03</span>
+            <span class="company">Orange</span>
+            <span>工学院咨询项目</span>
+          </summary>
           <div class="job-copy">
-            <h3>Orange</h3>
-            <p class="job-role">工学院咨询项目</p>
+            <p class="place"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z"/></svg>留尼汪 · 马约特市场</p>
             <p>评估留尼汪与马约特的云托管服务商，对比服务可用性、性能及服务等级协议，并为 Orange 撰写咨询报告。</p>
           </div>
-        </article>
-        <article class="job">
-          <div class="job-meta">
-            <p class="job-date">2023.06 — 2023.08</p>
-            <p>北京 · 发动机工厂</p>
-          </div>
+        </details>
+        <details class="job">
+          <summary>
+            <span class="date">2023.06 — 2023.08</span>
+            <span class="company">北京奔驰</span>
+            <span>数字化实习生</span>
+          </summary>
           <div class="job-copy">
-            <h3>北京奔驰</h3>
-            <p class="job-role">数字化实习生</p>
+            <p class="place"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z"/></svg>北京 · 发动机工厂</p>
             <p>为发动机工厂开发基于 SQL 的全栈生产响应工具，打通生产数据，支持工厂的工业 4.0 转型。</p>
           </div>
-        </article>
+        </details>
         </div>
       </div>
     </section>
 
     <section class="section education-section" id="education" aria-labelledby="education-title">
       <div class="wrap">
-        <h2 id="education-title">教育背景</h2>
+        <h2 id="education-title"><span>02</span>教育背景</h2>
         <div class="schools">
-          <article class="school">
-          <div class="school-heading">
+          <article class="school featured">
+          <header class="school-heading">
             <h3>南特中央理工大学</h3>
-            <p>法国 · 南特</p>
+            <p><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z"/></svg>法国 · 南特</p>
+          </header>
+          <div class="programs">
+            <div class="program">
+              <h4>通用工程师文凭</h4>
+              <p class="program-date">2022.09 — 2024.12</p>
+              <p>主修动力系统与载具，学习电动、混动和氢燃料动力系统，并修读国际商务。</p>
+            </div>
+            <div class="program">
+              <h4>工程师培养预科</h4>
+              <p class="program-date">2021.09 — 2022.06</p>
+              <p>课程涵盖编程、数据、工业建模和商业基础。</p>
+            </div>
           </div>
-          <div class="program">
-            <h4>通用工程师文凭</h4>
-            <p class="program-date">2022.09 — 2024.12</p>
-            <p>主修动力系统与载具，学习电动、混动和氢燃料动力系统，并修读国际商务。</p>
-          </div>
-          <div class="program">
-            <h4>工程师培养预科</h4>
-            <p class="program-date">2021.09 — 2022.06</p>
-            <p>课程涵盖编程、数据、工业建模和商业基础。</p>
+          <div class="project-area">
+            <h4>在校项目</h4>
+            <ul class="projects">
+              <li class="project">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 18V6q0-3 3-3h8q3 0 3 3v12H5ZM5 7h14M5 13h14M8 16h1m6 0h1M7 18v3m10-3v3"/></svg>
+              <div><h5>氢燃料电池公交</h5><p>评估 18 米铰接式公交车的燃料全生命周期（WTW）碳排放。</p></div>
+            </li>
+            <li class="project">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17H2V5h12v12H8m6-10h4l4 5v5h-2m-4 0h-2m-6 0a2 2 0 1 1-4 0 2 2 0 1 1 4 0Zm12 0a2 2 0 1 1-4 0 2 2 0 1 1 4 0Z"/></svg>
+              <div><h5>合成燃料重卡</h5><p>分析混动重卡使用 e-fuel 在鹿特丹至马赛线路上的运输成本和碳排放。</p></div>
+            </li>
+            <li class="project">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17v-6l3-6h12l3 6v6ZM3 11h18M6 14h2m8 0h2M5 17v3m14-3v3"/></svg>
+              <div><h5>标致 208 动力性能</h5><p>使用 GT-Suite 和 Simcenter Amesim 模拟并优化车辆动力性能。</p></div>
+            </li>
+            </ul>
           </div>
         </article>
         <article class="school">
-          <div class="school-heading">
+          <header class="school-heading">
             <h3>吉林大学</h3>
-            <p>中国 · 长春</p>
-          </div>
-          <div class="program">
-            <h4>工学学士</h4>
-            <p class="program-date">2018.09 — 2022.06</p>
-            <p>含一年交换学习。</p>
+            <p><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z"/></svg>中国 · 长春</p>
+          </header>
+          <div class="programs">
+            <div class="program">
+              <h4>工学学士</h4>
+              <p class="program-date">2018.09 — 2022.06</p>
+              <p>含一年交换学习。</p>
+            </div>
           </div>
         </article>
-        </div>
-        <div class="project-area">
-          <h3>在校项目</h3>
-          <ul class="projects">
-            <li class="project">
-            <h4>氢燃料电池公交</h4>
-            <p>评估 18 米铰接式公交车的燃料全生命周期（WTW）碳排放。</p>
-          </li>
-          <li class="project">
-            <h4>合成燃料重卡</h4>
-            <p>分析混动重卡使用 e-fuel 在鹿特丹至马赛线路上的运输成本和碳排放。</p>
-          </li>
-          <li class="project">
-            <h4>标致 208 动力性能</h4>
-            <p>使用 GT-Suite 和 Simcenter Amesim 模拟并优化车辆动力性能。</p>
-          </li>
-          </ul>
         </div>
       </div>
     </section>
 
-    <section class="section strengths-section" aria-labelledby="strengths-title">
+    <section class="section strengths-section" id="driving" aria-labelledby="strengths-title">
       <div class="wrap">
-        <h2 id="strengths-title">驾驶资质与语言</h2>
+        <h2 id="strengths-title"><span>03</span>驾驶资质与语言</h2>
+        <img class="circuit" src="./assets/circuit.webp?v=9d7575eed01a" srcset="./assets/circuit-small.webp?v=54780fce967b 720w, ./assets/circuit.webp?v=9d7575eed01a 1440w" sizes="90vw" width="1440" height="810" loading="lazy" alt="">
         <div class="strengths">
           <div>
             <h3>驾驶与实车测试</h3>
             <ul class="details">
               <li>中国 C1D 驾照，拥有多国道路、原型车及赛道驾驶经历。</li>
               <li>宝马内部驾驶资质 E0/E1、B0/B1，覆盖紧急避险、金卡纳、漂移及赛道驾驶。</li>
-              <li>电动车高压作业资质 ELF / HV-1。曾获宝马集团研发中心内部卡丁车赛冠军。</li>
+              <li>电动车高压作业资质 ELF / HV-1。</li>
+              <li>曾获宝马集团研发中心内部卡丁车赛冠军。</li>
             </ul>
           </div>
           <div>
@@ -219,31 +234,34 @@
             <dl class="spoken-languages">
               <div><dt>中文</dt><dd>母语</dd></div>
               <div><dt>英语</dt><dd>高级，工作语言</dd></div>
-              <div><dt>法语</dt><dd>B2，曾用于工作</dd></div>
+              <div><dt>法语</dt><dd>B2</dd></div>
             </dl>
           </div>
         </div>
       </div>
-    </section>
-
-    <section class="contact-section" id="contact" aria-labelledby="contact-title">
-      <div class="wrap contact-inner">
-        <div>
-          <h2 id="contact-title">保持联系</h2>
-          <p>欢迎交流辅助驾驶、实车验证与项目合作。</p>
-        </div>
-        <div class="contact-links">
-          <a class="button button-email" href="mailto:bhliupengfei@icloud.com">发送邮件 <span aria-hidden="true">↗</span></a>
-          <a class="button button-github" href="https://github.com/pliu2021">GitHub <span aria-hidden="true">↗</span></a>
-        </div>
+      <div data-moment="marquee-row" class="mo-mq">
+        <ul class="mo-mq__track"><li>C1D</li><li>BMW E0/E1</li><li>BMW B0/B1</li><li>ELF</li><li>HV-1</li><li>ADAS</li></ul>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <span>© 刘鹏飞</span>
-      <a href="#top">回到顶部 <span aria-hidden="true">↑</span></a>
+  <footer class="closing" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <div class="contact-inner">
+        <div>
+          <h2 id="contact-title"><span>04</span>联系我</h2>
+          <p>如果你正在招聘辅助驾驶工程师或项目负责人，或有合适的项目想与我合作，欢迎来信。</p>
+        </div>
+        <div class="actions">
+          <a class="btn primary" href="mailto:bhliupengfei@icloud.com"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h20v14H2zM2 6l10 8L22 6"/></svg>发送邮件</a>
+          <a class="btn secondary" href="https://github.com/pliu2021">GitHub <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        </div>
+      </div>
+      <img class="horizon" src="./assets/horizon.svg?v=3bcdab7940dc" width="1400" height="190" alt="">
+      <div class="footer-inner">
+        <span><img src="./assets/mark.svg?v=78aa5632a469" width="43" height="20" alt="">© 刘鹏飞</span>
+        <a href="#top">回到顶部 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V4m-7 7 7-7 7 7"/></svg></a>
+      </div>
     </div>
   </footer>
 </body>
