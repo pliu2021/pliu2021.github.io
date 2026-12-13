@@ -1,5 +1,5 @@
-// A single full-screen triangle. Only draw when the visitor requests the
-// illustrative sensor view. All samples use the source's native resolution.
+// Bake the point cloud once. WebGL never participates in page compositing:
+// the DOM retains its original 2D layers even on the first mode switch.
 const vertex = `#version 300 es
 out vec2 uv;
 void main() {
@@ -35,10 +35,12 @@ void main() {
 export async function render() {
   const image = document.querySelector('.layer');
   await image.decode();
-  const canvas = document.querySelector('.scan canvas');
+  const output = document.querySelector('.scan canvas').getContext('2d');
+  if (!output) return;
+  const canvas = document.createElement('canvas');
   canvas.width = image.naturalWidth;
   canvas.height = image.naturalHeight;
-  const gl = canvas.getContext('webgl2', { preserveDrawingBuffer: true, antialias: false });
+  const gl = canvas.getContext('webgl2', { antialias: false, depth: false });
   if (!gl) return;
 
   function draw() {
@@ -62,11 +64,11 @@ export async function render() {
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
+    output.drawImage(canvas, 0, 0);
     gl.deleteTexture(texture);
     gl.useProgram(null);
     gl.deleteProgram(program);
   }
-  canvas.addEventListener('webglcontextlost', event => event.preventDefault());
-  canvas.addEventListener('webglcontextrestored', draw);
   draw();
+  gl.getExtension('WEBGL_lose_context')?.loseContext();
 }

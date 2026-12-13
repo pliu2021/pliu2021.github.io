@@ -1,7 +1,6 @@
 // Illustrative camera view, in a 600 × 510 design space.
 const canvas = document.querySelector('.perception');
 const ctx = canvas.getContext('2d');
-const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 const cyan = '#78dcff';
 const amber = '#ff814f';
 
@@ -81,7 +80,7 @@ function target(position, size, distance, primary) {
   car(position, size, false, primary);
 }
 
-function draw(t) {
+export function draw(t) {
   ctx.clearRect(0, 0, 600, 510);
   radial(300, 240, 280, '#123454a1');
   const bend = 105 + Math.sin(t * .44) * 50;
@@ -96,7 +95,7 @@ function draw(t) {
   };
 
   // Perspective grid and returns from the edges of the road.
-  const shift = (t * 13) % 8;
+  const shift = 8 - (t * 13) % 8;
   for (let i = -10; i <= 10; i++) line(road(i * .25), '#729cba23');
   for (let m = shift - 8; m < 145; m += 8) {
     if (m >= -5) line([point(m,-3), point(m,3)], '#80bdda2b');
@@ -151,37 +150,4 @@ function draw(t) {
   target(point(gap, 0), 39, gap, true);
   target(point(near, -1), 56, near, false);
   car(point(0, 0), 84, true);
-}
-
-// One brief acquisition sequence per entry. Scrolling continues to move
-// the simulated road. No idle animation or controls are needed.
-if (ctx) {
-  let visible = false;
-  let frame = 0;
-  let start = 0;
-  const duration = 4600;
-  function refresh(now) {
-    frame = 0;
-    const elapsed = Math.max(0, Math.min(now - start, duration));
-    const scroll = (innerHeight - canvas.getBoundingClientRect().top) / innerHeight;
-    draw(reduce.matches ? 0 : elapsed / 1000 + scroll * 1.6);
-    if (!reduce.matches && elapsed < duration && visible) schedule();
-  }
-  function schedule() {
-    if (!frame && visible) frame = requestAnimationFrame(refresh);
-  }
-  new ResizeObserver(() => {
-    const w = Math.round(canvas.clientWidth * Math.min(devicePixelRatio, 2));
-    canvas.width = w;
-    canvas.height = Math.round(w * .85);
-    ctx.setTransform(w / 600, 0, 0, w / 600, 0, 0);
-    schedule();
-  }).observe(canvas);
-  new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
-    start = performance.now();
-    schedule();
-  }).observe(canvas);
-  reduce.addEventListener('change', schedule);
-  window.addEventListener('scroll', () => { if (!reduce.matches) schedule(); }, { passive: true });
 }

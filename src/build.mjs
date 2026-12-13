@@ -9,7 +9,7 @@ const github = 'https://github.com/pliu2021';
 const languages = { 'zh-CN': '中文', en: 'EN', fr: 'FR' };
 const anchors = ['top', 'experience', 'education', 'driving', 'contact'];
 const assets = Object.fromEntries(await Promise.all(
-  ['mark.svg', 'styles.css', 'language.js', 'perception.js', 'scan.js', 'alpine.webp', 'circuit.webp', 'circuit-small.webp', 'horizon.svg', 'moment.js', 'moment.css'].map(async name => {
+  ['mark.svg', 'styles.css', 'language.js', 'perception.js', 'scan.js', 'drive.js', 'alpine.webp', 'circuit.webp', 'circuit-small.webp', 'horizon.svg', 'moment.js', 'moment.css'].map(async name => {
     const path = `assets/${name}`;
     const bytes = await readFile(new URL(`../docs/${path}`, import.meta.url));
     const hash = createHash('sha256').update(bytes).digest('hex').slice(0, 12);
@@ -120,7 +120,7 @@ function renderPage(lang, page) {
   <link rel="stylesheet" href="${asset('styles.css')}">
   <link rel="stylesheet" href="${asset('moment.css')}">
   <noscript><style>.header-inner .menu { display: none }</style></noscript>
-  <script type="module" src="${asset('language.js')}" data-scan="${asset('scan.js')}" data-demo="${asset('perception.js')}" data-marquee="${asset('moment.js')}"></script>
+  <script type="module" src="${asset('language.js')}" data-drive="${asset('drive.js')}" data-scan="${asset('scan.js')}" data-demo="${asset('perception.js')}" data-marquee="${asset('moment.js')}"></script>
 </head>
 <body id="top">
   <header class="nav">
@@ -143,17 +143,8 @@ function renderPage(lang, page) {
       <div class="landscape" aria-hidden="true">
         <div class="frame">
           <img class="layer" fetchpriority="high" src="${asset('alpine.webp')}" width="1672" height="941" alt="">
-          <svg class="trails" viewBox="0 0 1672 941" fill="none" stroke-linecap="round">
-            <path pathLength="100" d="M833 722Q465 764 -14 814"/>
-            <path pathLength="100" d="M1680 667Q1250 831 658 948"/>
-            <path pathLength="100" d="M1675 725Q1280 865 910 945"/>
-            <path pathLength="100" d="M780 747Q401 799 -14 835"/>
-            <g stroke="#ff381c" stroke-width="9">
-              <path d="M1037 549l60-5 45 11 19-17M817 565l15-11 38 1"/>
-            </g>
-          </svg>
           <div class="scan">
-            <canvas></canvas>
+            <canvas width="1672" height="941"></canvas>
             <svg viewBox="0 0 1672 941" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M0 812L825 719M687 941Q1290 829 1672 668M1477 625Q1512 614 1474 600" stroke-width="4"/>
               <path d="M780 477v-62h62m585 0h62v62m0 226v62h-62m-585 0h-62v-62" stroke-width="4"/>
@@ -161,6 +152,7 @@ function renderPage(lang, page) {
             </svg>
             <span>${escape(page.simulation)}</span>
           </div>
+          <canvas class="drive" width="1672" height="941"></canvas>
         </div>
       </div>
       <div class="wrap">

@@ -48,19 +48,6 @@ window.addEventListener('pageshow', updateNav);
 window.addEventListener('scroll', updateNav, { passive: true });
 window.addEventListener('resize', updateNav);
 
-const mode = document.querySelector('.mode');
-const hero = document.querySelector('.hero');
-let scan;
-mode.hidden = false;
-mode.addEventListener('click', async () => {
-  // The SVG overlay also works on devices without WebGL.
-  scan ??= import(new URL(scripts.scan, document.baseURI)).then(module => module.render()).catch(() => {});
-  const enabled = mode.getAttribute('aria-checked') === 'false';
-  mode.setAttribute('aria-checked', String(enabled));
-  await scan;
-  hero.classList.toggle('scanning', mode.getAttribute('aria-checked') === 'true');
-});
-
 function nearViewport(selector, load) {
   const observer = new IntersectionObserver(([entry]) => {
     if (!entry.isIntersecting) return;
@@ -69,7 +56,72 @@ function nearViewport(selector, load) {
   }, { rootMargin: '400px' });
   observer.observe(document.querySelector(selector));
 }
-nearViewport('#experience', () => import(new URL(scripts.demo, document.baseURI)));
+
+// The two scenes run independent clocks. Time advances only while a scene
+// is visible. Resize and motion preference changes also repaint still frames.
+function animate(canvas, draw) {
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  const { width, height } = canvas;
+  let visible = false;
+  let frame = 0;
+  let previous;
+  let time = 0;
+
+  function tick(now) {
+    frame = 0;
+    if (!visible || document.hidden) return;
+    if (previous === undefined || now - previous >= 1000 / 30 - 1) {
+      if (previous !== undefined) time += Math.min(now - previous, 100) / 1000;
+      previous = now;
+      draw(time, motion.matches);
+    }
+    if (!motion.matches) frame = requestAnimationFrame(tick);
+  }
+  function refresh() {
+    cancelAnimationFrame(frame);
+    previous = undefined;
+    if (visible && !document.hidden) frame = requestAnimationFrame(tick);
+  }
+  new ResizeObserver(([entry]) => {
+    const pixelWidth = Math.round(entry.contentRect.width * devicePixelRatio);
+    const scale = Math.min(2, 1700 / width, Math.max(1, pixelWidth / width));
+    canvas.width = Math.round(width * scale);
+    canvas.height = Math.round(height * scale);
+    ctx.setTransform(canvas.width / width, 0, 0, canvas.height / height, 0, 0);
+    refresh();
+  }).observe(canvas);
+  new IntersectionObserver(([entry]) => {
+    // Adjacent viewport edges count as intersecting even at zero area.
+    visible = entry.intersectionRatio >= .001;
+    refresh();
+  }, { threshold: .001 }).observe(canvas);
+  motion.addEventListener('change', refresh);
+  document.addEventListener('visibilitychange', refresh);
+}
+
+const mode = document.querySelector('.mode');
+const hero = document.querySelector('.hero');
+let scan;
+mode.hidden = false;
+mode.addEventListener('click', async () => {
+  const enabled = mode.getAttribute('aria-checked') === 'false';
+  mode.setAttribute('aria-checked', String(enabled));
+  if (enabled) {
+    // The animated overlay and tracking marks also work without WebGL.
+    scan ??= import(new URL(scripts.scan, document.baseURI)).then(module => module.render()).catch(() => {});
+    await scan;
+  }
+  hero.classList.toggle('scanning', mode.getAttribute('aria-checked') === 'true');
+});
+
+import(new URL(scripts.drive, document.baseURI)).then(({ draw }) => {
+  animate(document.querySelector('.drive'), draw);
+});
+nearViewport('#experience', async () => {
+  const { draw } = await import(new URL(scripts.demo, document.baseURI));
+  animate(document.querySelector('.perception'), draw);
+});
 nearViewport('.mo-mq', async root => {
   if (motion.matches || innerWidth < 640) return;
   const { default: mount } = await import(new URL(scripts.marquee, document.baseURI));

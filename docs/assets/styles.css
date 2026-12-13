@@ -86,9 +86,10 @@ main:focus-visible { outline-offset: -3px }
 
 /* All camera-space marks share the source image's coordinate system. */
 .hero { position: relative; isolation: isolate; overflow: clip; background: #070a0e }
-.hero > .wrap { min-height: 100svh; display: grid; grid-template-rows: 1fr auto; grid-template-columns: minmax(0,1fr); padding: var(--nav) 0 clamp(32px,5.5svh,78px) }
-.landscape, .landscape::after, .layer, .scan, .scan :is(canvas,svg) { position: absolute; inset: 0; width: 100%; height: 100% }
-.landscape { z-index: -1; overflow: hidden; container-type: size }
+.hero > .wrap { position: relative; z-index: 1; min-height: 100svh; display: grid; grid-template-rows: 1fr auto; grid-template-columns: minmax(0,1fr); padding: var(--nav) 0 clamp(32px,5.5svh,78px) }
+.landscape, .landscape::after, .layer, .drive, .scan, .scan :is(canvas,svg) { position: absolute; inset: 0; width: 100%; height: 100% }
+/* Keep all painting within a single background stacking context. */
+.landscape { z-index: 0; pointer-events: none; contain: paint; overflow: hidden; container-type: size }
 .frame {
   position: absolute;
   aspect-ratio: 1672 / 941;
@@ -102,19 +103,13 @@ main:focus-visible { outline-offset: -3px }
   background: linear-gradient(0deg,#06090df2, #06090d8a 11%, transparent 25%),
               linear-gradient(90deg, #03060872, transparent 62%);
 }
-.trails { position: absolute; inset: 0; width: 100%; height: 100%; mix-blend-mode: screen }
-.trails > path { stroke: #ffd1a0; stroke-width: 3; stroke-dasharray: 24 110; stroke-dashoffset: 25; filter: drop-shadow(0 0 6px #ff5d20) }
-.trails > path:nth-child(2) { stroke: #fff3da; stroke-width: 4 }
-.trails > path:nth-child(n+3) { stroke: #ff622e; stroke-width: 1.5 }
-.trails g { opacity: 0; filter: blur(9px) }
-.scanning .trails { visibility: hidden }
 .scan {
   color: #ff823f;
-  clip-path: inset(0 100% 0 0);
-  background: #00132b66;
-  transition: clip-path .75s cubic-bezier(.7,0,.2,1);
+  opacity: 0;
+  background: #00132b88;
+  transition: opacity .45s var(--ease);
 }
-.scanning .scan { clip-path: inset(0) }
+.scanning .scan { opacity: 1 }
 .scan span {
   position: absolute;
   left: 46.65%;
@@ -242,12 +237,12 @@ details[open] summary::after { transform: rotate(45deg) }
 .featured .program { position: relative }
 .featured .program::before { content: ""; position: absolute; top: 8px; left: -34px; width: 11px; height: 11px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 0 5px #edece9 }
 .program + .program { margin-top: 36px }
-.project-area > h4 { padding-bottom: 14px; border-bottom: 1px solid var(--line) }
-.project { display: flex; align-items: flex-start; gap: 20px; padding-top: 18px }
-.project + .project { margin-top: 18px; border-top: 1px solid var(--line) }
-.project .icon { width: 32px; height: 32px; stroke-width: 1.4; color: var(--orange) }
-.project h5 { margin: 0; font-size: 18px; line-height: 1.45 }
-.project p { margin-top: 5px }
+.project-area > h4 { font-size: 16px; color: #51555a; font-weight: 500; margin-bottom: 16px }
+.project { display: flex; align-items: flex-start; gap: 14px }
+.project + .project { margin-top: 16px; padding-top: 16px; border-top: 1px solid #1012161c }
+.project .icon { width: 23px; height: 23px; stroke-width: 1.4; color: #666b71 }
+.project h5 { margin: 0; font-size: 16px; font-weight: 550; color: #34383c; line-height: 1.5 }
+.education-section .project p { margin-top: 3px; font-size: 15px; color: #555b61; line-height: 1.6 }
 .school:not(.featured) h3 { font-size: 22px }
 .school:not(.featured) h4 { font-size: 17px }
 .school:not(.featured) .program { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 20px }
@@ -374,7 +369,6 @@ details[open] summary::after { transform: rotate(45deg) }
   .program-date { margin: 5px 0 8px }
   .program + .program { margin-top: 24px }
   .school:not(.featured) { gap: 14px }
-  .project h5 { font-size: 17px }
   .perception { width: 100%; margin: -15px auto -16px }
   .strengths-section { padding-bottom: 0 }
   .strengths { margin-top: 36px; gap: 48px }
@@ -444,22 +438,7 @@ details[open] summary::after { transform: rotate(45deg) }
   .hero-text > h1 { animation-delay: .06s }
   .role, .hero__lead { animation-delay: .12s }
   .hero .actions, .hero-foot { animation: enter .7s .2s var(--ease) backwards }
-  .landscape { animation: settle 3.2s cubic-bezier(.15,.55,.3,1) }
-  .trails > path { animation: pass 1.5s cubic-bezier(.48,0,.7,1) 2 .55s }
-  .trails > path:nth-child(2) { animation-delay: 1.1s }
-  .trails > path:nth-child(3) { animation-delay: 1.23s }
-  .trails > path:nth-child(4) { animation-delay: .68s }
-  .trails g { animation: tail 2.2s ease-in-out 2 }
-  .scanning .trails > path, .scanning .trails g { animation: none }
-  @keyframes pass {
-    0% { stroke-dashoffset: 25; opacity: 0 }
-    30%, 80% { opacity: .9 }
-    100% { stroke-dashoffset: -100; opacity: 0 }
-  }
-  @keyframes tail { 0%,100% { opacity: 0 } 42% { opacity: .98 } }
-
-  @keyframes enter { from { opacity: 0; transform: translateY(18px) } }
-  @keyframes settle { from { transform: scale(1.045) } }
+  @keyframes enter { from { transform: translateY(14px) } }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important }
