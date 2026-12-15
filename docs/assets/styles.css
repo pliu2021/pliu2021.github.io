@@ -174,7 +174,8 @@ h1::after { display: inline-block; content: ""; width: .128em; height: .128em; m
 .secondary:hover { color: #090b0e; background: white }
 .btn .icon { transition: transform .24s var(--ease) }
 .hero .primary:hover .icon { transform: translateY(3px) }
-a.secondary:hover .icon { transform: translate(2px,-2px) }
+.hero .secondary:hover .icon { transform: rotate(-8deg) }
+.contact-inner .secondary:hover .icon { transform: scale(1.1) }
 .hero-foot, .stats, .mode { display: flex; align-items: center }
 .hero-foot { justify-content: space-between }
 .stat { display: flex; flex-direction: column-reverse; gap: 7px; position: relative }
@@ -272,7 +273,10 @@ details[open] summary::after { transform: rotate(45deg) }
 .school:not(.featured) h4 { font-size: 17px }
 .school:not(.featured) .program { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 20px }
 .school:not(.featured) .program-date { margin: 0 }
-.school:not(.featured) .program p:last-child { width: 100%; font-size: 15px }
+.school:not(.featured) .program p:not(.program-date) { font-size: 15px }
+.school:not(.featured) .program > p:not(.program-date) { width: 100% }
+.creative-work { width: 100%; margin-top: 10px }
+.creative-work h5 { margin: 0; font-size: 15px; font-weight: 600 }
 .earlier-education { margin-top: 32px; border-top: 1px solid var(--line); font-size: 15px }
 .earlier-education summary { padding-block: 18px; color: #484c52 }
 .earlier-education summary::after { width: 28px; height: 28px; top: calc(50% - 15px) }
@@ -450,6 +454,7 @@ html:has(.wechat[open]) { overflow: hidden }
   .hero__lead { font-size: 15px }
   .hero-text:not(:lang(zh)) .btn { font-size: 14px; padding-inline: 14px; gap: 9px }
   .hero-text:not(:lang(zh)) .role { font-size: 4.38vw }
+  .hero-text:not(:lang(zh)) .role i { display: block; font-size: 0 }
   .hero-text:not(:lang(zh)) .hero__lead { max-width: none }
 }
 @media (max-width: 460px) {
@@ -476,6 +481,7 @@ html:has(.wechat[open]) { overflow: hidden }
   .hero__lead { font-size: 14px; line-height: 1.45 }
   .hero .actions { margin-top: 16px }
   .hero-foot { padding-top: max(205px,31svh); gap: 10px }
+  .hero-foot:not(:lang(zh)) { padding-top: 26svh }
   .landscape { height: 56% }
   .frame { width: min(190cqw, 147cqh); top: 39% }
 }

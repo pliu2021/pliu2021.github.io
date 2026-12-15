@@ -52,7 +52,7 @@ function renderPage(lang, page) {
 
   const asset = name => root + assets[name];
   const zh = lang === 'zh-CN';
-  const intro = escape(page.intro).replace('，', '，<wbr>');
+  const intro = escape(page.intro).replace('。', '。<wbr>');
   const stats = page.stats.map(([value, label]) => `<div class="stat">
           <dt>${escape(label)}</dt>
           <dd>${escape(value).replace('+', '<span>+</span>').replace('≈','<small>≈</small>')}</dd>
@@ -80,14 +80,15 @@ function renderPage(lang, page) {
 
   const { schools, earlier } = page.education;
   const universityList = schools.map(school => {
-    const programs = school.programs.map(({ degree, date, detail, tracks }) => {
+    const programs = school.programs.map(({ degree, date, detail, tracks, creativeWork }) => {
       const description = tracks
         ? tracks.map(([title, text]) => `<div class="track"><h5>${escape(title)}</h5><p>${escape(text)}</p></div>`).join('\n              ')
         : `<p>${linkedText(detail)}</p>`;
       return `<div class="program">
               <h4>${escape(degree)}</h4>
               <p class="program-date">${escape(date)}</p>
-              ${description}
+              ${description}${creativeWork ? `
+              <div class="creative-work"><h5>${escape(creativeWork[0])}</h5><p>${escape(creativeWork[1])}</p></div>` : ''}
             </div>`;
     }).join('\n            ');
     const projects = school.projects?.map(([symbol, name, summary]) => `<li class="project">
@@ -191,7 +192,7 @@ function renderPage(lang, page) {
           <p class="hero__lead">${intro}</p>
           <div class="actions">
             <a class="btn primary" href="#experience">${escape(page.workAction)}${icon('down')}</a>
-            <a class="btn secondary" href="#contact">${escape(page.contactAction)}${icon('out')}</a>
+            <a class="btn secondary" href="#contact">${escape(page.contactAction)}${icon('message')}</a>
           </div>
         </div>
         <div class="hero-foot">
@@ -258,12 +259,12 @@ function renderPage(lang, page) {
         <div class="actions">
           <a class="btn primary" href="mailto:${email}">${icon('mail')}${escape(page.contact.email)}</a>${zh ? `
           <button type="button" class="btn secondary" commandfor="wechat" command="show-modal" aria-haspopup="dialog" aria-controls="wechat">${icon('chat')}微信</button>` : ''}
-          <a class="btn secondary" href="${github}">GitHub ${icon('out')}</a>
+          <a class="btn secondary" href="${github}">GitHub ${icon('github')}</a>
         </div>${zh ? `
         <dialog id="wechat" class="wechat" aria-labelledby="wechat-title">
           <form method="dialog">
             <button type="submit" class="wechat-close" aria-label="关闭">${icon('close')}</button>
-            <h3 id="wechat-title">微信扫码加我</h3>
+            <h3 id="wechat-title">微信扫码添加好友</h3>
             <img src="${asset('wechat.png')}" width="225" height="225" alt="刘鹏飞的微信二维码" loading="lazy">
             <a class="btn primary" href="${asset('wechat.png')}" download="刘鹏飞-微信.png">${icon('download')}保存二维码</a>
           </form>

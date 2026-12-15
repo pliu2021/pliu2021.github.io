@@ -5,14 +5,14 @@ const bjmun = 'https://www.yuque.com/bjmun-public';
 export const locales = {
   'zh-CN': {
     path: '', name: '刘鹏飞', localeName: '简体中文',
-    title: '刘鹏飞｜辅助驾驶研发与项目管理',
-    description: '刘鹏飞的个人履历。曾由 ARRK 派驻宝马集团北京研发中心，参与 BMW–Momenta L2 级辅助驾驶研发，负责实车测试与功能交付。',
+    title: '刘鹏飞｜自动驾驶项目主管与实车测试工程师',
+    description: '刘鹏飞，中法工程教育背景，具备宝马与雷诺辅助驾驶研发经验。参与 BMW–Momenta L2 级辅助驾驶全周期开发，累计驾驶约 20 万公里，覆盖 25 个国家。',
     skip: '跳到正文', navLabel: '主导航', languageLabel: '网站语言',
-    nav: ['首页', '工作经历', '教育背景', '驾驶资质', '联系我'],
+    nav: ['首页', '工作经历', '教育背景', '驾驶资质', '联系方式'],
     menu: '菜单', mode: '感知模式', simulation: '车辆检测模拟',
-    role: '辅助驾驶研发 / 项目管理',
-    intro: '我曾在宝马集团北京研发中心负责实车测试，推动 L2 级辅助驾驶功能交付。',
-    workAction: '查看工作经历', contactAction: '联系我',
+    role: '自动驾驶项目主管 / 实车测试工程师',
+    intro: '中法工程背景，参与宝马与雷诺 ADAS 研发。具备原型车路测与赛道驾驶经验。',
+    workAction: '查看工作经历', contactAction: '联系方式',
     stats: [['25', '驾驶国家'], ['113+', '驾驶车型'], ['≈200,000', '累计里程 (km)']],
     experience: {
       title: '工作经历',
@@ -72,10 +72,11 @@ export const locales = {
           programs: [{
             degree: '工学学士', date: '2018.09 — 2022.06',
             detail: [
-              '本科期间，我曾赴法国交换学习一年。我担任过班长和', { label: '吉林大学电视台', href: jluTV },
-              '记者团团长，还制作并公开放映了两部短片。在', { label: '创行（Enactus）', href: enactus },
-              '，我积累了最初的创业和商业运营经验。'
-            ]
+              '赴法国交换学习一年。担任班长及', { label: '吉林大学电视台', href: jluTV },
+              '记者团团长。通过', { label: '创行（Enactus）', href: enactus },
+              '项目初步接触创业与商业运营。'
+            ],
+            creativeWork: ['个人创作', '制作并公开放映两部艺术短片。']
           }]
         }
       ],
@@ -100,18 +101,18 @@ export const locales = {
       languagesTitle: '工作语言',
       languages: [['中文', '母语'], ['英语', '高级，工作语言'], ['法语', 'B2']]
     },
-    contact: {title: '联系我', body: '如果你正在招聘辅助驾驶工程师或项目负责人，或有合适的项目想与我合作，欢迎通过邮件或微信联系我。', email: '发送邮件'},
+    contact: {title: '联系方式', body: '欢迎通过邮件或微信洽谈辅助驾驶研发、实车测试及项目管理相关岗位与合作机会。', email: '发送邮件'},
     back: '回到顶部'
   },
   en: {
     path: 'en', name: 'Pengfei Liu', localeName: 'English',
-    title: 'Pengfei Liu | ADAS Development & Project Management',
-    description: 'Pengfei Liu’s experience in vehicle testing and feature delivery, including work on the BMW–Momenta Level 2 program while on assignment with BMW Group in Beijing through ARRK.',
+    title: 'Pengfei Liu | ADAS Project Lead & Vehicle Test Engineer',
+    description: 'Pengfei Liu, ADAS project lead and vehicle test engineer. Engineering education in China and France, ADAS development at BMW and Renault, and nearly 200,000 km driven across 25 countries.',
     skip: 'Skip to content', navLabel: 'Main navigation', languageLabel: 'Site language',
     nav: ['Home', 'Experience', 'Education', 'Driving', 'Contact'],
     menu: 'Menu', mode: 'Perception mode', simulation: 'Vehicle detection demo',
-    role: 'ADAS R&D / Project Management',
-    intro: 'At BMW Group’s Beijing R&D center, I led vehicle testing and helped deliver a Level 2 driver assistance feature.',
+    role: 'ADAS Project Lead / Vehicle Test Engineer',
+    intro: 'Engineering training in China and France. ADAS R&D at BMW and Renault, prototype road testing and track driving.',
     workAction: 'View experience', contactAction: 'Get in touch',
     stats: [['25', 'countries driven in'], ['113+', 'models driven'], ['≈200,000', 'kilometers driven']],
     experience: {
@@ -120,7 +121,7 @@ export const locales = {
         {
           company: 'ARRK Engineering', role: 'ADAS Project Lead & Vehicle Test Engineer', period: 'Jan 2025 — Nov 2026',
           place: 'Beijing · BMW Group R&D Center',
-          body: 'Munich-based engineering consultancy ARRK assigned me to BMW Group’s Beijing R&D center to lead ADAS feature delivery and vehicle validation in China.',
+          body: 'Seconded by Munich-based engineering consultancy ARRK to BMW Group’s Beijing R&D center to lead ADAS feature delivery and vehicle validation in China.',
           points: [
             ['BMW–Momenta Level 2 driver assistance', 'Worked across the full development cycle of the L2 system for BMW’s Neue Klasse, built on an end-to-end model. Managed requirements for one driving feature and coordinated development, validation and issue resolution through delivery.'],
             ['China testing for BMW’s in-house ADAS stack', 'Led all testing in China, including validation for selected 2027–2030 BMW M and Rolls-Royce models. Planned and ran winter, summer and endurance road tests. Managed data compliance, analysis and defect resolution against BMW standards and Chinese regulations. The project team reported directly to a BMW China vice president.'],
@@ -172,10 +173,10 @@ export const locales = {
           programs: [{
             degree: 'Bachelor of Engineering', date: 'Sep 2018 — Jun 2022',
             detail: [
-              'I served as class representative and spent a year studying in France on exchange. Through ', { label: 'Enactus', href: enactus },
-              ', I gained my first hands-on experience in entrepreneurship and business operations. I also led the reporting team at ', { label: 'Jilin University TV', href: jluTV },
-              ' and produced two short films that I screened publicly.'
-            ]
+              'Completed a one-year exchange in France. Served as class representative and led the reporting team at ', { label: 'Jilin University TV', href: jluTV },
+              '. Gained practical experience in entrepreneurship and business operations through ', { label: 'Enactus', href: enactus }, '.'
+            ],
+            creativeWork: ['Personal film projects', 'Produced and publicly screened two short art films.']
           }]
         }
       ]
@@ -192,19 +193,19 @@ export const locales = {
       languagesTitle: 'Languages',
       languages: [['Mandarin Chinese', 'Native'], ['English', 'Advanced, working language'], ['French', 'B2']]
     },
-    contact: {title: 'Get in touch', body: 'If you’re hiring an ADAS engineer or project lead, or have a project we could work on together, I’d love to hear from you.', email: 'Email me'},
+    contact: {title: 'Get in touch', body: 'For job opportunities or collaborations in ADAS development, vehicle testing or project management, please get in touch by email.', email: 'Send email'},
     back: 'Back to top'
   },
   fr: {
     path: 'fr', name: 'Pengfei Liu', localeName: 'Français',
-    title: 'Pengfei Liu | Développement ADAS et gestion de projet',
-    description: 'Parcours de Pengfei Liu en essais sur véhicule et en gestion de projet. En mission pour ARRK chez BMW à Pékin, il a participé au développement du système BMW–Momenta de niveau 2.',
+    title: 'Pengfei Liu | Chef de projet ADAS et ingénieur essais véhicule',
+    description: 'Pengfei Liu, chef de projet ADAS et ingénieur essais véhicule. Formation en Chine et en France, R&D chez BMW et Renault et près de 200 000 km parcourus dans 25 pays.',
     skip: 'Aller au contenu', navLabel: 'Navigation principale', languageLabel: 'Langue du site',
     nav: ['Accueil', 'Expérience', 'Formation', 'Conduite', 'Contact'],
     menu: 'Menu', mode: 'Mode perception', simulation: 'Simulation de détection',
-    role: 'R&D ADAS / Gestion de projet',
-    intro: 'Chez BMW à Pékin, j’ai piloté les essais sur véhicule et la livraison d’une fonction d’aide à la conduite de niveau 2.',
-    workAction: 'Mon parcours', contactAction: 'Me contacter',
+    role: 'Chef de projet ADAS / Ingénieur essais véhicule',
+    intro: 'Formation en Chine et en France. R&D ADAS chez BMW et Renault, essais de prototypes sur route et conduite sur circuit.',
+    workAction: 'Voir le parcours', contactAction: 'Contact',
     stats: [['25', 'pays parcourus'], ['113+', 'modèles conduits'], ['≈200 000', 'kilomètres parcourus']],
     experience: {
       title: 'Expérience',
@@ -212,28 +213,28 @@ export const locales = {
         {
           company: 'ARRK Engineering', role: 'Chef de projet ADAS et ingénieur essais véhicule', period: 'Janv. 2025 — nov. 2026',
           place: 'Pékin · Centre R&D de BMW Group',
-          body: 'ARRK, société de conseil en ingénierie basée à Munich, m’a détaché au centre R&D de BMW Group à Pékin pour piloter la livraison de fonctions ADAS et les essais sur véhicule en Chine.',
+          body: 'Mission pour ARRK, société de conseil en ingénierie basée à Munich, au centre R&D de BMW Group à Pékin. Pilotage de la livraison de fonctions ADAS et des essais sur véhicule en Chine.',
           points: [
-            ['Aide à la conduite BMW–Momenta', 'J’ai participé à tout le cycle de développement du système de niveau 2 (L2) fondé sur un modèle de bout en bout pour la Neue Klasse de BMW. Pour l’une des fonctions de conduite, j’ai géré les exigences et coordonné le développement, la validation et la résolution des anomalies jusqu’à la livraison.'],
-            ['Essais en Chine du système ADAS développé par BMW', 'J’ai piloté tous les essais en Chine, notamment pour certains modèles BMW M et Rolls-Royce de 2027 à 2030. J’ai organisé et réalisé les essais routiers d’hiver, d’été et d’endurance, assuré la conformité et l’analyse des données et suivi les anomalies pour vérifier le respect des normes BMW et de la réglementation chinoise. L’équipe projet rendait directement compte à un vice-président de BMW Chine.'],
-            ['Spécifications et encadrement', 'J’ai dirigé l’équipe chargée des exigences et supervisé la rédaction des spécifications de conception des tests et des cas de test. J’ai aussi réparti les missions et encadré au quotidien 20 prestataires du département Expérience de conduite de BMW Chine.'],
-            ['Habilitations BMW', 'J’ai obtenu les permis de conduite internes (E0/E1 et B0/B1) et l’habilitation électrique pour les travaux en haute tension (ELF).']
+            ['Aide à la conduite BMW–Momenta', 'Participation à tout le cycle de développement du système de niveau 2 (L2) fondé sur un modèle de bout en bout pour la Neue Klasse de BMW. Pour une fonction de conduite, gestion des exigences et coordination du développement, de la validation et de la résolution des anomalies jusqu’à la livraison.'],
+            ['Essais en Chine du système ADAS développé par BMW', 'Pilotage de l’ensemble des essais en Chine, notamment pour certains modèles BMW M et Rolls-Royce de 2027 à 2030. Organisation et réalisation des essais routiers d’hiver, d’été et d’endurance. Contrôle de la conformité des données, analyse des résultats et suivi des anomalies au regard des normes BMW et de la réglementation chinoise. L’équipe projet rendait directement compte à un vice-président de BMW Chine.'],
+            ['Spécifications et encadrement', 'Direction de l’équipe chargée des exigences et supervision de la rédaction des spécifications de conception des tests et des cas de test. Répartition des missions et encadrement quotidien de 20 prestataires du département Expérience de conduite de BMW Chine.'],
+            ['Habilitations BMW', 'Permis de conduite internes (E0/E1 et B0/B1) et habilitation électrique pour les travaux en haute tension (ELF).']
           ]
         },
         {
           company: 'Renault', role: 'Stagiaire R&D ADAS', period: 'Avr. 2024 — sept. 2024',
           place: 'Guyancourt, France',
-          body: 'Pendant six mois au centre R&D de Renault, j’ai optimisé les algorithmes de traitement et de fusion des signaux caméra et lidar, réalisé des essais routiers et calibré les paramètres avec les fournisseurs. J’ai développé des outils pour faciliter la R&D et rédigé des guides pour les équipes du monde entier. J’ai travaillé en français et en anglais.'
+          body: 'Stage de six mois en français et en anglais au centre R&D de Renault. Optimisation des algorithmes de traitement et de fusion des signaux caméra et lidar, essais routiers et calibrage avec les fournisseurs. Développement d’outils et rédaction de guides pour les équipes R&D du monde entier.'
         },
         {
           company: 'Orange', role: 'Projet académique de conseil en hébergement cloud', period: 'Sept. 2023 — mars 2024',
           place: 'France · Outre-mer · À distance',
-          body: 'J’ai piloté une étude du marché de l’hébergement cloud à La Réunion et à Mayotte. J’ai comparé les taux de disponibilité, les performances, les infrastructures et les accords de niveau de service (SLA) des prestataires, puis remis à Orange un rapport de recommandations stratégiques. Projet mené en français.'
+          body: 'Pilotage d’une étude du marché de l’hébergement cloud à La Réunion et à Mayotte. Comparaison des taux de disponibilité, des performances, des infrastructures et des accords de niveau de service (SLA). Remise à Orange d’un rapport de recommandations stratégiques. Projet mené en français.'
         },
         {
           company: 'Beijing Benz', role: 'Stagiaire en transformation numérique', period: 'Juin 2023 — août 2023',
           place: 'Usine de moteurs de Beijing Benz',
-          body: 'J’ai piloté un projet d’innovation interne et assuré le développement full stack d’un outil de réponse rapide sur mesure basé sur SQL. L’intégration de données de production jusque-là dispersées a amélioré l’efficacité et la précision des opérations dans le cadre de la transition vers l’industrie 4.0.'
+          body: 'Pilotage d’un projet d’innovation interne et développement full stack d’un outil de réponse rapide sur mesure basé sur SQL. L’intégration de données de production jusque-là dispersées a amélioré l’efficacité et la précision des opérations dans le cadre de la transition vers l’industrie 4.0.'
         }
       ]
     },
@@ -264,10 +265,10 @@ export const locales = {
           programs: [{
             degree: 'Bachelor en ingénierie', date: 'Sept. 2018 — juin 2022',
             detail: [
-              'J’ai été délégué de classe et j’ai passé un an en France dans le cadre d’un échange universitaire. Avec ', { label: 'Enactus', href: enactus },
-              ', j’ai fait mes premiers pas dans l’entrepreneuriat et la gestion opérationnelle d’une entreprise. J’ai aussi dirigé l’équipe de reporters de la ', { label: 'télévision de l’Université de Jilin', href: jluTV },
-              ' et produit deux courts métrages que j’ai présentés en projection publique.'
-            ]
+              'Un an d’échange universitaire en France. Délégué de classe et responsable de l’équipe de reporters de la ', { label: 'télévision de l’Université de Jilin', href: jluTV },
+              '. Première expérience de l’entrepreneuriat et de la gestion opérationnelle avec ', { label: 'Enactus', href: enactus }, '.'
+            ],
+            creativeWork: ['Création personnelle', 'Réalisation et projection publique de deux courts métrages artistiques.']
           }]
         }
       ]
@@ -284,7 +285,7 @@ export const locales = {
       languagesTitle: 'Langues',
       languages: [['Mandarin', 'Langue maternelle'], ['Anglais', 'Avancé, langue de travail'], ['Français', 'B2']]
     },
-    contact: {title: 'Restons en contact', body: 'Si vous recherchez un ingénieur ADAS ou un chef de projet, ou si vous souhaitez collaborer avec moi, écrivez-moi.', email: 'M’écrire'},
+    contact: {title: 'Contact', body: 'Pour toute offre d’emploi ou proposition de collaboration en développement ADAS, essais sur véhicule ou gestion de projet, privilégiez le courriel.', email: 'Envoyer un e-mail'},
     back: 'Retour en haut'
   }
 };
