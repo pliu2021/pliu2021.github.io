@@ -176,8 +176,8 @@ nearViewport('.mo-mq', async root => {
 // A rounded glass rim bends the live backdrop. Only its geometry needs caching.
 const pane = header.querySelector('.nav-glass');
 const reduceGlass = matchMedia('(prefers-reduced-motion: reduce), (prefers-reduced-transparency: reduce)');
-const lens = 'blur(4px) saturate(155%) url("#nav-lens")';
-const filterProperty = ['backdrop-filter', '-webkit-backdrop-filter'].find(name => CSS.supports(name, lens));
+const lens = 'blur(var(--lens-blur)) saturate(175%) url("#nav-lens")';
+const filterProperty = ['backdrop-filter', '-webkit-backdrop-filter'].find(name => CSS.supports(name, 'blur(2px) url("#nav-lens")'));
 if (filterProperty && 'SVGFEDisplacementMapElement' in window) {
   const map = pane.querySelector('feImage');
   const canvas = document.createElement('canvas');
@@ -190,7 +190,7 @@ if (filterProperty && 'SVGFEDisplacementMapElement' in window) {
     canvas.height = height;
     const pixels = ctx.createImageData(width, height);
     const radius = height / 2;
-    const rim = Math.min(14, radius / 2);
+    const rim = radius * .65;
     for (let y = 0; y < height; y++) {
       const dy = y + .5 - radius;
       for (let x = 0; x < width; x++) {
@@ -200,23 +200,21 @@ if (filterProperty && 'SVGFEDisplacementMapElement' in window) {
         const slope = Math.max(0, Math.min(1, (distance - radius + rim) / rim));
         // Snell's law for a circular bevel, glass index 1.5.
         const angle = Math.asin(slope) - Math.asin(slope / 1.5);
-        const offset = 14 * Math.tan(angle) / (distance || 1);
+        const offset = 22 * Math.tan(angle) / (distance || 1);
         const i = (y * width + x) * 4;
-        pixels.data[i] = 127.5 - dx * offset * 255 / 36;
-        pixels.data[i + 1] = 127.5 - dy * offset * 255 / 36;
+        pixels.data[i] = 127.5 - dx * offset * 255 / 50;
+        pixels.data[i + 1] = 127.5 - dy * offset * 255 / 50;
         pixels.data[i + 3] = 255;
       }
     }
     ctx.putImageData(pixels, 0, 0);
     map.setAttribute('href', canvas.toDataURL());
     pane.style.setProperty(filterProperty, lens);
-    pane.classList.add('refracting');
   });
   function updateLens() {
     if (reduceGlass.matches) {
       observer.disconnect();
       pane.style.removeProperty(filterProperty);
-      pane.classList.remove('refracting');
     } else {
       observer.observe(pane);
     }

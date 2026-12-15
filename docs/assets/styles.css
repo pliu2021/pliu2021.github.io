@@ -44,11 +44,15 @@ main:focus-visible { outline-offset: -3px }
   position: fixed;
   inset: 0 0 auto;
   z-index: 5;
-  --glass: rgb(13 20 29 / 54%);
+  --glass: rgb(10 18 28 / 16%);
+  --lens-blur: 2px;
   --overhang: clamp(16px, 2vw, 32px);
-  --rim: 0 8px 26px #02071030, inset 0 1px #ffffff36, inset 0 -1px #ffffff0d;
+  --rim: 0 6px 22px #02071038, 0 1px 3px #02071030,
+    inset 0 1px 2px #ffffff40, inset 0 -2px 4px #bde1ff26;
+  text-shadow: 0 1px 4px #000b;
 }
-.nav.compact, .nav.expanded { --glass: rgb(12 17 24 / 78%) }
+.nav.compact { --glass: rgb(10 16 24 / 38%); --lens-blur: 6px }
+.nav.expanded { --glass: rgb(10 16 24 / 54%) }
 .nav .header-inner { position: relative; isolation: isolate }
 .nav-glass {
   position: absolute;
@@ -58,7 +62,7 @@ main:focus-visible { outline-offset: -3px }
   pointer-events: none;
 }
 .nav-glass, .expanded .site-nav {
-  background: linear-gradient(165deg, #ffffff1f, #ffffff04 48%, #ffffff0d), #151a21;
+  background: linear-gradient(167deg, #ffffff24, #ffffff03 36%, transparent 64%, #cbebff1a), #151a21;
   border: 1px solid #ffffff30;
   box-shadow: var(--rim);
   transition: background-color .25s;
@@ -66,23 +70,32 @@ main:focus-visible { outline-offset: -3px }
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .nav-glass, .expanded .site-nav {
     background-color: var(--glass);
-    -webkit-backdrop-filter: blur(20px) saturate(155%);
-    backdrop-filter: blur(20px) saturate(155%);
+    -webkit-backdrop-filter: blur(12px) saturate(175%);
+    backdrop-filter: blur(12px) saturate(175%);
   }
 }
 @media (prefers-reduced-transparency: reduce) {
   .nav-glass, .expanded .site-nav { background: #151a21 }
 }
-.nav-glass.refracting {
-  box-shadow: var(--rim), inset 2px 2px 5px #ffffff18, inset -2px -2px 4px #c5e1ff12;
+/* Keep the specular highlights on the lip, clear of the labels. */
+.nav-glass::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  box-shadow: inset 3px 2px 6px #ffffff40, inset -3px -2px 5px #cbe7ff38;
+  border: 1px solid #ffffffb0;
+  -webkit-mask-image: linear-gradient(115deg, black, transparent 24%, #0006 52%, transparent 74%, black);
+  mask-image: linear-gradient(115deg, black, transparent 24%, #0006 52%, transparent 74%, black);
 }
 .nav .language-switch {
-  background: #0003;
-  border-color: #ffffff24;
+  background: #06121e29;
+  border-color: #ffffff38;
   box-shadow: inset 0 1px 3px #0002;
 }
 .nav .language-switch a[aria-current] {
-  background-image: linear-gradient(#ffffff30, transparent 80%);
+  text-shadow: none;
+  background-image: linear-gradient(#ffffff45, transparent 80%);
 }
 .header-inner, .language-switch, .site-nav, .brand, .header-inner a {
   display: flex;
