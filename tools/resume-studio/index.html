@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>简历工作室 · Resume Studio</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/editor.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="brand"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#115949"/><path d="M8 9h16M8 16h11M8 23h6" stroke="white" stroke-width="3"/></svg>简历工作室</div>
+  <div class="actions"><button id="print" disabled>打印</button><button class="primary" id="export" disabled><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>导出 PDF</button></div>
+</header>
+<main>
+<aside>
+  <div class="topline"><h1>定制简历</h1><button id="reset">恢复原稿</button></div>
+  <fieldset><legend>简历语言</legend><div class="switch">
+    <label><input type="radio" name="lang" value="zh-CN" checked>中文</label>
+    <label><input type="radio" name="lang" value="en">English</label>
+    <label><input type="radio" name="lang" value="fr">Français</label>
+  </div></fieldset>
+  <div class="topline"><label for="jd">岗位描述</label><small id="count">0 / 20000</small></div>
+  <textarea id="jd" maxlength="20000" spellcheck="false" autocomplete="off" placeholder="粘贴招聘信息，建议包含岗位名称、工作职责和任职要求。支持任意语言。"></textarea>
+  <button class="primary" id="generate" disabled><svg viewBox="0 0 24 24"><path d="M10 3Q10 12 2 12Q10 12 10 21Q10 12 18 12Q10 12 10 3ZM19 2v6m-3-3h6"/></svg><span>用 GPT 生成简历</span></button>
+  <p class="note">点击生成后，GPT 将收到岗位描述和网站中的职业资料。姓名、邮箱和网址由本地填入。</p>
+  <div id="status" role="status">正在读取本地资料…</div>
+  <section id="review" hidden><h2>投递前核对</h2><p></p></section>
+  <footer>资料来源　github_page / src <button id="reload">重新读取</button></footer>
+</aside>
+<div id="workspace">
+  <div class="topline"><span id="format">A4　·　单面一页</span><span>点击正文即可编辑</span></div>
+  <div id="frame"><article></article></div>
+</div>
+</main>
+</body></html>
