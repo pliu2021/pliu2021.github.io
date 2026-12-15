@@ -71,7 +71,18 @@ function renderPage(lang, page) {
         </details>`;
   }).join('\n        ');
 
-  const schools = page.education.schools.map(school => {
+  const { schools, earlier } = page.education;
+  const universityList = schools.map(school => {
+    const programs = school.programs.map(({ degree, date, detail, tracks }) => {
+      const description = tracks
+        ? tracks.map(([title, text]) => `<div class="track"><h5>${escape(title)}</h5><p>${escape(text)}</p></div>`).join('\n              ')
+        : `<p>${escape(detail)}</p>`;
+      return `<div class="program">
+              <h4>${escape(degree)}</h4>
+              <p class="program-date">${escape(date)}</p>
+              ${description}
+            </div>`;
+    }).join('\n            ');
     const projects = school.projects?.map(([symbol, name, summary]) => `<li class="project">
               ${icon(symbol)}
               <div><h5>${escape(name)}</h5><p>${escape(summary)}</p></div>
@@ -82,11 +93,7 @@ function renderPage(lang, page) {
             <p>${icon('pin')}${escape(school.place)}</p>
           </header>
           <div class="programs">
-            ${school.programs.map(([degree, date, detail]) => `<div class="program">
-              <h4>${escape(degree)}</h4>
-              <p class="program-date">${escape(date)}</p>
-              <p>${escape(detail)}</p>
-            </div>`).join('\n            ')}
+            ${programs}
           </div>${projects ? `
           <div class="project-area">
             <h4>${escape(school.projectsTitle)}</h4>
@@ -96,6 +103,16 @@ function renderPage(lang, page) {
           </div>` : ''}
         </article>`;
   }).join('\n        ');
+
+  const earlierEducation = earlier ? `
+        <details class="earlier-education">
+          <summary>${escape(earlier.title)}</summary>
+          <dl>
+            ${earlier.schools.map(([level, school, activity]) =>
+              `<div><dt>${escape(level)}</dt><dd>${escape(school)}${activity ? `<p>${escape(activity)}</p>` : ''}</dd></div>`
+            ).join('\n            ')}
+          </dl>
+        </details>` : '';
 
   const languagesList = page.qualifications.languages.map(([language, level]) =>
     `<div><dt>${escape(language)}</dt><dd>${escape(level)}</dd></div>`
@@ -195,8 +212,8 @@ function renderPage(lang, page) {
       <div class="wrap">
         <h2 id="education-title"><span>02</span>${escape(page.education.title)}</h2>
         <div class="schools">
-          ${schools}
-        </div>
+          ${universityList}
+        </div>${earlierEducation}
       </div>
     </section>
 

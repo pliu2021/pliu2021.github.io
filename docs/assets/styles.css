@@ -250,7 +250,7 @@ details[open] summary::after { transform: rotate(45deg) }
 .school { display: grid; grid-template-columns: 39% 53%; justify-content: space-between; padding-top: 40px; border-top: 1px solid var(--line) }
 .school-heading p { margin-top: 8px; display: flex; align-items: center; gap: 6px; font-size: 15px }
 .school-heading .icon { width: 16px }
-.school.featured { padding-bottom: 56px; row-gap: 36px }
+.school.featured { grid-template-columns: 49% 45%; padding-bottom: 56px; row-gap: 36px }
 .featured .school-heading { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 20px; flex-wrap: wrap }
 .featured .school-heading h3 { font-size: clamp(29px,2.7vw,50px) }
 .program-date { margin: 8px 0 12px }
@@ -262,13 +262,21 @@ details[open] summary::after { transform: rotate(45deg) }
 .project { display: flex; align-items: flex-start; gap: 14px }
 .project + .project { margin-top: 16px; padding-top: 16px; border-top: 1px solid #1012161c }
 .project .icon { width: 23px; height: 23px; stroke-width: 1.4; color: #666b71 }
-.project h5 { margin: 0; font-size: 16px; font-weight: 550; color: #34383c; line-height: 1.5 }
+.project h5, .track h5 { margin: 0; font-size: 16px; font-weight: 550; color: #34383c; line-height: 1.5 }
+.track h5 { margin-bottom: 4px; font-weight: 600 }
+.track + .track { margin-top: 16px }
 .education-section .project p { margin-top: 3px; font-size: 15px; color: #555b61; line-height: 1.6 }
 .school:not(.featured) h3 { font-size: 22px }
 .school:not(.featured) h4 { font-size: 17px }
 .school:not(.featured) .program { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 20px }
 .school:not(.featured) .program-date { margin: 0 }
 .school:not(.featured) .program p:last-child { width: 100%; font-size: 15px }
+.earlier-education { margin-top: 32px; border-top: 1px solid var(--line); font-size: 15px }
+.earlier-education summary { padding-block: 18px; color: #484c52 }
+.earlier-education summary::after { width: 28px; height: 28px; top: calc(50% - 15px) }
+.earlier-education dl > div { display: grid; grid-template-columns: 3.5em 1fr; margin-top: 12px }
+.earlier-education dt, .earlier-education p { color: #555b61 }
+.earlier-education p { font-size: 14px; margin-top: 3px }
 .circuit { width: 100%; height: clamp(240px,27vw,500px); object-fit: cover; object-position: 63% 50%; display: block }
 .strengths { grid-template-columns: 53% 37%; margin-top: 56px }
 .spoken-languages { margin-top: 16px }
@@ -403,7 +411,7 @@ html:has(.wechat[open]) { overflow: hidden }
   h2 { font-size: clamp(32px,8.5vw,46px); margin-bottom: 36px }
   h2 span { font-size: 14px }
   h4 { font-size: 18px }
-  .school, .strengths { grid-template-columns: minmax(0,1fr); gap: 28px }
+  .school, .school.featured, .strengths { grid-template-columns: minmax(0,1fr); gap: 28px }
   .school { padding-top: 28px }
   .school.featured { row-gap: 28px; padding-bottom: 36px }
   .featured .school-heading { display: block }

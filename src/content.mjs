@@ -47,8 +47,14 @@ export const locales = {
         {
           name: '南特中央理工大学', place: '法国 · 南特',
           programs: [
-            ['通用工程师文凭', '2022.09 — 2024.12', '主修动力系统与载具，学习电动、混动和氢燃料动力系统，并修读国际商务。'],
-            ['工程师培养预科', '2021.09 — 2022.06', '课程涵盖编程、数据、工业建模和商业基础。']
+            {
+              degree: '通用工程师文凭', date: '2022.09 — 2024.12',
+              tracks: [
+                ['动力系统专业', '学习内燃机、氢燃料汽车、纯电动汽车、混合动力汽车与零排放汽车技术，涵盖电池、电机及热管理。研究飞机、船舶和火箭的推进系统，课程包括航空航天发动机、涡轮与喷管、流体力学模拟及机器学习。'],
+                ['国际商务专业', '创业、企业管理、市场营销、金融、法律、商务谈判与销售。']
+              ]
+            },
+            { degree: '基础硕士（预科）', date: '2021.09 — 2022.06', detail: '编程、大数据、数据库、建筑结构设计、工业建模与商科基础。' }
           ],
           projectsTitle: '在校项目',
           projects: [
@@ -59,9 +65,20 @@ export const locales = {
         },
         {
           name: '吉林大学', place: '中国 · 长春',
-          programs: [['工学学士', '2018.09 — 2022.06', '含一年交换学习。']]
+          programs: [{
+            degree: '工学学士', date: '2018.09 — 2022.06',
+            detail: '本科期间交换学习一年。曾任吉林大学电视台记者团团长、班长，也是 Enactus 创行协会成员。'
+          }]
         }
-      ]
+      ],
+      earlier: {
+        title: '早期教育',
+        schools: [
+          ['高中', '中国人民大学附属中学', '担任北京市高中生模拟联合国协会组委成员、技术总监。'],
+          ['初中', '北京航空航天大学附属中学'],
+          ['小学', '北京航空航天大学附属小学']
+        ]
+      }
     },
     qualifications: {
       title: '驾驶资质与语言',
@@ -126,8 +143,14 @@ export const locales = {
         {
           name: 'Centrale Nantes', place: 'Nantes, France',
           programs: [
-            ['Diplôme d’ingénieur in General Engineering', 'Sep 2022 — Dec 2024', 'Specialized in propulsion systems and vehicles, with coursework in electric, hybrid and hydrogen powertrains and international business.'],
-            ['Engineering Preparatory Program', 'Sep 2021 — Jun 2022', 'Completed coursework in programming, data, industrial modeling and business fundamentals.']
+            {
+              degree: 'Diplôme d’ingénieur in General Engineering', date: 'Sep 2022 — Dec 2024',
+              tracks: [
+                ['Propulsion systems', 'Studied internal combustion engines, hydrogen, battery electric and hybrid vehicles, and zero-emission technologies. Covered batteries, electric motors and thermal management, as well as aircraft, ship and rocket propulsion. Additional coursework included aerospace engines, turbines and nozzles, computational fluid dynamics and machine learning.'],
+                ['International business', 'Entrepreneurship, management, marketing, finance, law, negotiation and sales.']
+              ]
+            },
+            { degree: 'Master’s Preparatory Year', date: 'Sep 2021 — Jun 2022', detail: 'Programming, big data, databases, structural design of buildings, industrial modeling and business fundamentals.' }
           ],
           projectsTitle: 'Academic projects',
           projects: [
@@ -138,7 +161,10 @@ export const locales = {
         },
         {
           name: 'Jilin University', place: 'Changchun, China',
-          programs: [['Bachelor of Engineering', 'Sep 2018 — Jun 2022', 'Included a one-year exchange.']]
+          programs: [{
+            degree: 'Bachelor of Engineering', date: 'Sep 2018 — Jun 2022',
+            detail: 'Completed a one-year exchange. Led the reporting team at Jilin University TV, served as class representative and was a member of Enactus.'
+          }]
         }
       ]
     },
@@ -205,8 +231,14 @@ export const locales = {
         {
           name: 'Centrale Nantes', place: 'Nantes, France',
           programs: [
-            ['Diplôme d’ingénieur généraliste', 'Sept. 2022 — déc. 2024', 'Spécialisation en systèmes de propulsion et véhicules. Étude des motorisations électriques, hybrides et à hydrogène, ainsi que du commerce international.'],
-            ['Année préparatoire au cursus ingénieur', 'Sept. 2021 — juin 2022', 'Enseignements en programmation, données, modélisation industrielle et gestion.']
+            {
+              degree: 'Diplôme d’ingénieur généraliste', date: 'Sept. 2022 — déc. 2024',
+              tracks: [
+                ['Systèmes de propulsion', 'Moteurs à combustion interne, véhicules à hydrogène, électriques à batterie et hybrides, technologies zéro émission. Batteries, moteurs électriques et gestion thermique. Propulsion des avions, des navires et des fusées, moteurs aéronautiques et spatiaux, turbines et tuyères. Simulation numérique en mécanique des fluides et apprentissage automatique.'],
+                ['Commerce international', 'Entrepreneuriat, gestion, marketing, finance, droit, négociation commerciale et vente.']
+              ]
+            },
+            { degree: 'Année préparatoire au master', date: 'Sept. 2021 — juin 2022', detail: 'Programmation, données massives, bases de données, conception des structures de bâtiment, modélisation industrielle et bases de la gestion.' }
           ],
           projectsTitle: 'Projets universitaires',
           projects: [
@@ -217,7 +249,10 @@ export const locales = {
         },
         {
           name: 'Université de Jilin', place: 'Changchun, Chine',
-          programs: [['Bachelor en ingénierie', 'Sept. 2018 — juin 2022', 'Dont une année d’échange.']]
+          programs: [{
+            degree: 'Bachelor en ingénierie', date: 'Sept. 2018 — juin 2022',
+            detail: 'Une année d’échange universitaire. Responsable de l’équipe de reporters de la télévision de l’Université de Jilin, délégué de classe et membre d’Enactus.'
+          }]
         }
       ]
     },
