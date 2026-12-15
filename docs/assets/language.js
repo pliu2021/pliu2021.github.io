@@ -176,7 +176,8 @@ nearViewport('.mo-mq', async root => {
 // A rounded glass rim bends the live backdrop. Only its geometry needs caching.
 const pane = header.querySelector('.nav-glass');
 const reduceGlass = matchMedia('(prefers-reduced-motion: reduce), (prefers-reduced-transparency: reduce)');
-const lens = 'blur(var(--lens-blur)) saturate(175%) url("#nav-lens")';
+// Apply displacement before blur so WebKit keeps the blur inside the rim.
+const lens = 'url("#nav-lens") blur(var(--lens-blur)) saturate(175%)';
 const filterProperty = ['backdrop-filter', '-webkit-backdrop-filter'].find(name => CSS.supports(name, 'blur(2px) url("#nav-lens")'));
 if (filterProperty && 'SVGFEDisplacementMapElement' in window) {
   const map = pane.querySelector('feImage');
