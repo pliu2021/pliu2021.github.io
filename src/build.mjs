@@ -292,8 +292,7 @@ function renderGuide(lang, page) {
   const asset = name => root + assets[name];
   const url = locale => site + (locale.path ? locale.path + '/' : '') + 'bmw.html';
   const back = `<a class="guide-link" href="./#driving">${icon('right')}${escape(guide.back)}</a>`;
-  const rows = Object.entries(references).map(([code, sources]) => {
-    const entry = guide.entries[code];
+  const rows = Object.entries(guide.entries).map(([code, entry]) => {
     return `<section class="qualification" id="${code}" aria-labelledby="heading-${code}">
         <h2 id="heading-${code}"><span>${code}</span>${escape(entry.title)}</h2>
         <p>${escape(entry.scope)}</p>
@@ -301,21 +300,23 @@ function renderGuide(lang, page) {
           <h3>${escape(guide.comparison)}</h3>
           <p>${escape(entry.comparison)}</p>
         </div>
-        <div class="references">
-          <span>${escape(guide.sources)}</span>
-          ${sources.map(([label, href]) => linkedText([{label, href}])).join('\n          ')}
-        </div>
       </section>`;
   }).join('\n      ');
+  const reading = Object.entries(references).map(([code, sources]) =>
+    `<div class="references">
+          <span>${code}</span>
+          ${sources.map(([label, href]) => linkedText([{label, href}])).join('\n          ')}
+        </div>`
+  ).join('\n        ');
   return `<!doctype html>
 <html lang="${lang}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>${escape(guide.title)} · B1, E1, HV-1 | ${escape(page.name)}</title>
+  <title>${escape(page.name)} | ${escape(guide.title)}</title>
   <meta name="description" content="${escape(guide.intro)}">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="${escape(guide.title)}">
+  <meta property="og:title" content="${escape(page.name)} | ${escape(guide.title)}">
   <meta property="og:description" content="${escape(guide.intro)}">
   <meta property="og:url" content="${url(page)}">
   <meta property="og:image" content="${site}assets/circuit.webp">
@@ -330,7 +331,7 @@ function renderGuide(lang, page) {
 </head>
 <body class="guide">
   <header class="wrap header-inner">
-    <a class="brand" href="./" aria-label="${escape(page.name)}"><img src="${asset('mark.svg')}" width="68" height="32" alt=""></a>
+    <a class="brand" href="./"><img src="${asset('mark.svg')}" width="68" height="32" alt="">${escape(page.name)}</a>
     <nav class="language-switch" aria-label="${escape(page.languageLabel)}">
       ${languageLinks(lang, root, 'bmw.html')}
     </nav>
@@ -345,8 +346,11 @@ function renderGuide(lang, page) {
       </div>
     </div>
     <div class="wrap">
-      <p class="guide-note">${escape(guide.note)}</p>
       ${rows}
+      <details class="reading">
+        <summary>${escape(guide.sources)}</summary>
+        ${reading}
+      </details>
     </div>
   </main>
   <footer class="wrap">${back}</footer>

@@ -1,5 +1,6 @@
 .guide .wrap { max-width: 1240px }
 .guide .header-inner { height: 74px }
+.guide .brand { gap: 14px; font-size: 16px; font-weight: 600 }
 .guide .guide-link { color: #e4e6eb }
 .guide .guide-link .icon { transform: rotate(180deg) }
 .guide .guide-link:hover .icon { transform: translateX(-4px) rotate(180deg) }
@@ -15,10 +16,9 @@
   letter-spacing: -.035em; max-width: 54%; margin: 22px 0 16px; text-wrap: balance;
 }
 .guide h1::after { display: none }
-.guide-intro p { width: min(48%, 54ch); color: #d3d7dd; text-wrap: pretty }
-.guide-note { padding-block: 26px; font-size: 15px; color: var(--muted); text-wrap: pretty }
+.guide-intro p { width: min(48%, 62ch); color: #d3d7dd; text-wrap: balance }
 .qualification {
-  border-top: 1px solid var(--line); padding-block: 36px 24px;
+  border-top: 1px solid var(--line); padding-block: 36px;
   display: grid; grid-template-columns: 21% 1fr 1fr; gap: 18px 4%;
   scroll-margin-top: 16px;
 }
@@ -29,14 +29,16 @@
 .qualification h2 span { display: block; font-size: 42px; letter-spacing: -.04em; line-height: 1; margin: 0 0 10px }
 .qualification h3 { font-size: 16px; line-height: 1.5; letter-spacing: 0; margin-bottom: 5px }
 .qualification p { color: #caced4; line-height: 1.65; text-wrap: pretty }
-.references { grid-column: 2 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 20px; font-size: 14px }
-.references span { color: var(--muted) }
+.reading { border-top: 1px solid var(--line) }
+.reading[open] { padding-bottom: 20px }
+.references { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 20px; font-size: 14px }
+.references span { color: var(--muted); width: 4em }
 .references a { padding-block: 10px; text-underline-offset: .3em; text-decoration: underline #ffffff59 }
 .references a:hover, .references a:focus-visible { color: #ff905f; text-decoration-color: currentColor }
 .guide footer { border-top: 1px solid var(--line); padding-block: 24px 48px }
 @media (max-width: 1000px) {
   .qualification { grid-template-columns: 1fr 1fr; gap: 14px 5% }
-  .qualification h2, .references { grid-column: 1 / -1 }
+  .qualification h2 { grid-column: 1 / -1 }
   .qualification h2 { display: flex; align-items: center; gap: 16px }
   .qualification h2 span { font-size: 34px; margin: 0 }
 }
@@ -49,10 +51,15 @@
   }
   .guide h1 { margin-top: 14px; max-width: none }
   .guide-intro p { width: 100% }
-  .guide-note { padding-block: 18px }
+  .guide .brand { gap: 8px; font-size: 14px }
+  .guide .language-switch .full { display: none }
+  .guide .language-switch .short { display: inline }
   .qualification { grid-template-columns: 1fr; padding-block: 26px 18px }
   .qualification h2 { font-size: 18px }
   .qualification h2 span { white-space: nowrap; font-size: 30px }
   .references { column-gap: 16px }
-  .references span { width: 100% }
+  .references span { width: 100%; margin-top: 12px }
+}
+@media (max-width: 360px) {
+  .guide .brand img { display: none }
 }
