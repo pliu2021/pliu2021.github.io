@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { icon } from './icons.mjs';
 import { locales } from './content.mjs';
+import { guides, references } from './qualifications.mjs';
 
 const site = 'https://pliu2021.github.io/';
 const email = 'bhliupengfei@icloud.com';
@@ -9,7 +10,7 @@ const github = 'https://github.com/pliu2021';
 const languages = { 'zh-CN': '中文', en: 'EN', fr: 'FR' };
 const anchors = ['top', 'experience', 'education', 'driving', 'contact'];
 const assets = Object.fromEntries(await Promise.all(
-  ['mark.svg', 'styles.css', 'language.js', 'perception.js', 'scan.js', 'drive.js', 'alpine.webp', 'circuit.webp', 'circuit-small.webp', 'horizon.svg', 'wechat.png', 'moment.js', 'moment.css'].map(async name => {
+  ['mark.svg', 'styles.css', 'qualifications.css', 'language.js', 'perception.js', 'scan.js', 'drive.js', 'alpine.webp', 'circuit.webp', 'circuit-small.webp', 'horizon.svg', 'wechat.png', 'moment.js', 'moment.css'].map(async name => {
     const path = `assets/${name}`;
     const bytes = await readFile(new URL(`../docs/${path}`, import.meta.url));
     const hash = createHash('sha256').update(bytes).digest('hex').slice(0, 12);
@@ -29,9 +30,9 @@ function linkedText(content) {
   ).join('');
 }
 
-function languageLinks(lang, root) {
+function languageLinks(lang, root, filename = '') {
   return Object.entries(locales).map(([code, locale]) => {
-    const href = locale.path ? root + locale.path + '/' : root;
+    const href = (locale.path ? root + locale.path + '/' : root) + filename;
     const current = lang === code ? ' aria-current="page"' : '';
     const label = code === 'zh-CN' ? languages[code] :
       `<span class="full">${locale.localeName}</span><span class="short">${languages[code]}</span>`;
@@ -236,6 +237,7 @@ function renderPage(lang, page) {
             <h3>${escape(page.qualifications.drivingTitle)}</h3>
             <ul class="details">${page.qualifications.driving.map(item => `\n              <li>${linkedText(item)}</li>`).join('')}
             </ul>
+            <a class="guide-link" href="bmw.html">${escape(guides[lang].link)}${icon('right')}</a>
           </div>
           <div>
             <h3>${escape(page.qualifications.languagesTitle)}</h3>
@@ -284,8 +286,78 @@ function renderPage(lang, page) {
 `;
 }
 
+function renderGuide(lang, page) {
+  const guide = guides[lang];
+  const root = page.path ? '../' : './';
+  const asset = name => root + assets[name];
+  const url = locale => site + (locale.path ? locale.path + '/' : '') + 'bmw.html';
+  const back = `<a class="guide-link" href="./#driving">${icon('right')}${escape(guide.back)}</a>`;
+  const rows = Object.entries(references).map(([code, sources]) => {
+    const entry = guide.entries[code];
+    return `<section class="qualification" id="${code}" aria-labelledby="heading-${code}">
+        <h2 id="heading-${code}"><span>${code}</span>${escape(entry.title)}</h2>
+        <p>${escape(entry.scope)}</p>
+        <div class="comparison">
+          <h3>${escape(guide.comparison)}</h3>
+          <p>${escape(entry.comparison)}</p>
+        </div>
+        <div class="references">
+          <span>${escape(guide.sources)}</span>
+          ${sources.map(([label, href]) => linkedText([{label, href}])).join('\n          ')}
+        </div>
+      </section>`;
+  }).join('\n      ');
+  return `<!doctype html>
+<html lang="${lang}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${escape(guide.title)} · B1, E1, HV-1 | ${escape(page.name)}</title>
+  <meta name="description" content="${escape(guide.intro)}">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="${escape(guide.title)}">
+  <meta property="og:description" content="${escape(guide.intro)}">
+  <meta property="og:url" content="${url(page)}">
+  <meta property="og:image" content="${site}assets/circuit.webp">
+  <link rel="canonical" href="${url(page)}">
+  ${Object.entries(locales).map(([code, locale]) =>
+    `<link rel="alternate" hreflang="${code}" href="${url(locale)}">`
+  ).join('\n  ')}
+  <link rel="alternate" hreflang="x-default" href="${site}bmw.html">
+  <link rel="icon" type="image/svg+xml" href="${asset('mark.svg')}">
+  <link rel="stylesheet" href="${asset('styles.css')}">
+  <link rel="stylesheet" href="${asset('qualifications.css')}">
+</head>
+<body class="guide">
+  <header class="wrap header-inner">
+    <a class="brand" href="./" aria-label="${escape(page.name)}"><img src="${asset('mark.svg')}" width="68" height="32" alt=""></a>
+    <nav class="language-switch" aria-label="${escape(page.languageLabel)}">
+      ${languageLinks(lang, root, 'bmw.html')}
+    </nav>
+  </header>
+  <main>
+    <div class="guide-intro">
+      <img src="${asset('circuit.webp')}" srcset="${asset('circuit-small.webp')} 720w, ${asset('circuit.webp')} 1440w" alt="">
+      <div class="wrap">
+        ${back}
+        <h1>${escape(guide.title)}</h1>
+        <p>${escape(guide.intro)}</p>
+      </div>
+    </div>
+    <div class="wrap">
+      <p class="guide-note">${escape(guide.note)}</p>
+      ${rows}
+    </div>
+  </main>
+  <footer class="wrap">${back}</footer>
+</body>
+</html>
+`;
+}
+
 for (const [lang, page] of Object.entries(locales)) {
   const folder = new URL(`../docs/${page.path ? page.path + '/' : ''}`, import.meta.url);
   await mkdir(folder, { recursive: true });
   await writeFile(new URL('index.html', folder), renderPage(lang, page));
+  await writeFile(new URL('bmw.html', folder), renderGuide(lang, page));
 }

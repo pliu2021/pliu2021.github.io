@@ -288,6 +288,10 @@ details[open] summary::after { transform: rotate(45deg) }
 .strengths { grid-template-columns: 53% 37%; margin-top: 56px }
 .strengths a { text-decoration: underline; text-underline-offset: .2em }
 .strengths a:hover { color: var(--ink) }
+.guide-link { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: 15px; font-weight: 500 }
+.guide-link .icon { color: var(--orange); transition: transform .2s }
+.strengths .guide-link { margin-top: 16px; text-decoration-color: #ffffff60; text-underline-offset: .3em }
+.strengths .guide-link:hover .icon { transform: translateX(4px) }
 .spoken-languages { margin-top: 16px }
 .spoken-languages div { display: flex; gap: 20px; justify-content: space-between; padding-block: 12px; border-top: 1px solid var(--line) }
 .spoken-languages dd { color: var(--muted); text-align: right }

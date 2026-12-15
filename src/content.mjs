@@ -26,7 +26,7 @@ export const locales = {
             ['宝马自研栈在华测试', '统筹中国区全部测试工作，覆盖 2027–2030 年部分 BMW M 和劳斯莱斯车型。组织并执行冬测、夏测和耐久路试，负责数据合规、数据分析和缺陷管理，验证功能是否符合宝马标准与中国法规。项目团队直接向宝马中国副总裁汇报。'],
             ['需求规格', '担任需求规格团队主管，主持编写测试设计规格和测试用例规格。'],
             ['团队管理', '负责宝马中国驾驶体验部门 20 名第三方人员的资源调配、任务分配与日常管理。'],
-            ['驾驶与高压作业资质', '取得宝马内部驾驶执照（E0/E1、B0/B1）及高压作业许可（ELF）。']
+            ['驾驶与高压安全', '取得宝马内部驾驶资质（E0/E1、B0/B1），完成 ELF 高压安全意识课程及 HV-1 培训。']
           ]
         },
         {
@@ -96,8 +96,8 @@ export const locales = {
       drivingTitle: '驾驶与实车测试',
       driving: [
         '中国 C1D 驾照，拥有多国道路、原型车及赛道驾驶经历。',
-        '宝马内部驾驶资质 E0/E1、B0/B1，覆盖紧急避险、金卡纳、漂移及赛道驾驶。',
-        '电动车高压作业资质 ELF / HV-1。',
+        '宝马内部驾驶资质 B0/B1、E0/E1。驾驶训练经历包括紧急避险、金卡纳、漂移及赛道驾驶。',
+        '电动车高压安全培训（ELF）及受指导人员资质（HV-1）。',
         '曾获宝马集团研发中心内部卡丁车赛冠军。'
       ],
       languagesTitle: '工作语言',
@@ -129,7 +129,7 @@ export const locales = {
             ['China testing for BMW’s in-house ADAS stack', 'Led all testing in China, including validation for selected 2027–2030 BMW M and Rolls-Royce models. Planned and ran winter, summer and endurance road tests. Managed data compliance, analysis and defect resolution against BMW standards and Chinese regulations. The project team reported directly to a BMW China vice president.'],
             ['Requirements specification', 'Led the requirements team in writing test design specifications and test case specifications.'],
             ['Team management', 'Managed 20 contractors in BMW China’s Driving Experience department, allocating staff across projects and overseeing daily work.'],
-            ['BMW qualifications', 'Earned internal driving licenses (E0/E1 and B0/B1) and authorization for high-voltage work (ELF).']
+            ['BMW qualifications', 'Earned internal driving qualifications (E0/E1 and B0/B1) and completed ELF high-voltage awareness and HV-1 training.']
           ]
         },
         {
@@ -191,8 +191,8 @@ export const locales = {
       drivingTitle: 'Driving and vehicle testing',
       driving: [
         'Chinese C1D license, with road, prototype and track driving experience across multiple countries.',
-        'Internal BMW E0/E1 and B0/B1 driving qualifications for emergency maneuvers, gymkhana, drifting and track driving.',
-        'ELF / HV-1 high-voltage qualification for EVs.',
+        'BMW internal driving qualifications B0/B1 and E0/E1. Training experience includes emergency maneuvers, gymkhana, drifting and track driving.',
+        'High-voltage awareness (ELF) and instructed person qualification (HV-1) for electric vehicles.',
         'Won an internal karting race at the BMW Group R&D center.'
       ],
       languagesTitle: 'Languages',
@@ -224,7 +224,7 @@ export const locales = {
             ['Essais en Chine du système ADAS développé par BMW', 'Pilotage de l’ensemble des essais en Chine, notamment pour certains modèles BMW M et Rolls-Royce de 2027 à 2030. Organisation et réalisation des essais routiers d’hiver, d’été et d’endurance. Contrôle de la conformité des données, analyse des résultats et suivi des anomalies au regard des normes BMW et de la réglementation chinoise. L’équipe projet rendait directement compte à un vice-président de BMW Chine.'],
             ['Spécification des exigences', 'Direction de l’équipe chargée des exigences et supervision de la rédaction des spécifications de conception des tests et des cas de test.'],
             ['Encadrement de l’équipe', 'Répartition des missions et encadrement quotidien de 20 prestataires du département Expérience de conduite de BMW Chine.'],
-            ['Habilitations BMW', 'Permis de conduite internes (E0/E1 et B0/B1) et habilitation électrique pour les travaux en haute tension (ELF).']
+            ['Qualifications BMW', 'Permis de conduite internes (E0/E1 et B0/B1), sensibilisation à la haute tension (ELF) et formation HV-1.']
           ]
         },
         {
@@ -292,8 +292,8 @@ export const locales = {
           ' dès l’établissement de la résidence normale en France, sous réserve des conditions de l’',
           { label: 'accord franco-chinois', href: 'https://www.legifrance.gouv.fr/jorf/id/JORFSCTA000043944879' }, '.'
         ],
-        'Habilitations BMW E0/E1 et B0/B1 pour les manœuvres d’urgence, le gymkhana, le drift et la conduite sur circuit.',
-        'Habilitation électrique ELF / HV-1 pour les véhicules électriques.',
+        'Qualifications internes BMW B0/B1 et E0/E1. Entraînement aux manœuvres d’urgence, au gymkhana, au drift et à la conduite sur circuit.',
+        'Sensibilisation à la haute tension (ELF) et qualification de personne instruite (HV-1) sur véhicules électriques.',
         'Victoire à une course interne de karting du centre R&D de BMW Group.'
       ],
       languagesTitle: 'Langues',

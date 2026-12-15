@@ -26,19 +26,22 @@
 flowchart LR
   A["content.mjs"] --> B["build.mjs"]
   I["icons.mjs"] --> B
+  Q["qualifications.mjs"] --> B
   R["docs/assets"] -->|SHA-256| B
   B --> Z["docs/index.html"]
   B --> E["docs/en/index.html"]
   B --> F["docs/fr/index.html"]
+  B --> G["bmw.html × 3"]
   Z --> P["GitHub Pages"]
+  G --> P
   E --> P
   F --> P
 ```
 
-1. [content.mjs](src/content.mjs) 将履历按语言组织。工作经历、学校、学位和在校项目保留各自的层级。例如，项目挂在所属学校下，模板据此决定是否输出项目区。
-2. [build.mjs](src/build.mjs) 只用 Node.js 内置模块和仓库内的源码。它校验每种语言的导航项数量，对正文中的 HTML 特殊字符转义，用 [icons.mjs](src/icons.mjs) 输出内联 SVG，再生成三个页面。整个过程无需安装 npm 包或启动应用服务器。
-3. 构建器并行读取清单中的 13 个资源，把文件内容的 SHA-256 前 12 个十六进制字符写入 `?v=`。CSS、脚本或图片改动后，相关引用随之更新。动态导入的地址也通过入口脚本的 `data-*` 属性获得相同版本信息。字体 URL 单独在 CSS 和预加载标签中维护，不在这份清单内。
-4. 每页都有自己的 `lang`、标题、描述、canonical、`hreflang` 互链和 Open Graph 信息。`x-default` 指向中文根页。浏览器拿到 HTML 就能展示履历，搜索引擎和分享服务也能直接读取页面元数据。
+1. [content.mjs](src/content.mjs) 将履历按语言组织。[qualifications.mjs](src/qualifications.mjs) 管理[宝马资质说明页](https://pliu2021.github.io/bmw.html)的三语内容和来源。工作经历、学校、学位和在校项目保留各自的层级。例如，项目挂在所属学校下，模板据此决定是否输出项目区。
+2. [build.mjs](src/build.mjs) 只用 Node.js 内置模块和仓库内的源码。它校验每种语言的导航项数量，对正文中的 HTML 特殊字符转义，用 [icons.mjs](src/icons.mjs) 输出内联 SVG，为每种语言生成履历和资质说明页。整个过程无需安装 npm 包或启动应用服务器。
+3. 构建器并行读取清单中的 14 个资源，把文件内容的 SHA-256 前 12 个十六进制字符写入 `?v=`。CSS、脚本或图片改动后，相关引用随之更新。动态导入的地址也通过入口脚本的 `data-*` 属性获得相同版本信息。字体 URL 单独在 CSS 和预加载标签中维护，不在这份清单内。
+4. 每份履历都有自己的 `lang`、标题、描述、canonical、`hreflang` 互链和 Open Graph 信息。`x-default` 指向中文根页。浏览器拿到 HTML 就能展示履历，搜索引擎和分享服务也能直接读取页面元数据。
 
 语言栏用真实链接连接三个地址。[language.js](docs/assets/language.js) 根据视口顶部四分之一处经过的章节更新链接片段，滚到页底时优先选择联系区。因此在中文教育背景切换法语会进入 [`/fr/#education`](https://pliu2021.github.io/fr/#education)。跨语言保留的是章节，各版本可以有不同的文字长度。
 
@@ -168,7 +171,7 @@ GitHub Pages 从 `main` 分支的 `/docs` 发布，`.nojekyll` 保留静态目�
 
 This interactive résumé presents Pengfei Liu’s work in advanced driver assistance systems (ADAS) and project delivery. Watch the tail lights reflect on the road, then use the switch at the lower right of the opening scene. Outlines, a dot pattern and a moving scan appear over the same car. The name, role and contact links stay in place.
 
-The implementation divides the work across **three moments**. At build time, Node.js writes three complete HTML documents. On the first switch to the perception view, WebGL 2 processes the mountain scene once. While a scene is visible, Canvas 2D redraws the parts that change over time. That separation keeps the résumé readable independently of the graphics pipeline.
+The implementation divides the work across **three moments**. At build time, Node.js writes a résumé and a qualifications guide for each language. On the first switch to the perception view, WebGL 2 processes the mountain scene once. While a scene is visible, Canvas 2D redraws the parts that change over time. That separation keeps the résumé readable independently of the graphics pipeline.
 
 > The mountain road and racetrack are AI-generated illustrations. The points, bounding boxes, distances and trajectories are visual simulations. The site uses no camera feed, vehicle telemetry, road-test data or object detection model.
 
@@ -178,19 +181,22 @@ The implementation divides the work across **three moments**. At build time, Nod
 flowchart LR
   A["content.mjs"] --> B["build.mjs"]
   I["icons.mjs"] --> B
+  Q["qualifications.mjs"] --> B
   R["docs/assets"] -->|SHA-256| B
   B --> Z["docs/index.html"]
   B --> E["docs/en/index.html"]
   B --> F["docs/fr/index.html"]
+  B --> G["bmw.html × 3"]
   Z --> P["GitHub Pages"]
+  G --> P
   E --> P
   F --> P
 ```
 
-1. [content.mjs](src/content.mjs) groups the résumé by locale. Jobs, schools, degrees and projects retain their relationships. For example, each project belongs to a school, so the template can render a project section only where it applies.
+1. [content.mjs](src/content.mjs) groups the résumé by locale. [qualifications.mjs](src/qualifications.mjs) holds the three translations and sources for the [BMW qualifications guide](https://pliu2021.github.io/en/bmw.html). Jobs, schools, degrees and projects retain their relationships. For example, each project belongs to a school, so the template can render a project section only where it applies.
 2. [build.mjs](src/build.mjs) uses Node.js built-ins and local modules. It checks the number of navigation entries per locale, escapes special HTML characters in the copy and inserts inline SVGs from [icons.mjs](src/icons.mjs). No npm installation or application server is required.
-3. The builder reads 13 assets in parallel. Each URL gets a `?v=` suffix containing the first 12 hexadecimal characters of the file’s SHA-256 digest. A changed file gets a new reference. The entry script passes versioned module URLs to dynamic imports through `data-*` attributes. Fonts are referenced separately in CSS and the preload tag, outside this manifest.
-4. Each document has its own `lang`, title, description, canonical URL, alternate `hreflang` links and Open Graph metadata. The Chinese root is the `x-default` destination. Browsers, search crawlers and link previews can read the initial HTML directly.
+3. The builder reads 14 assets in parallel. Each URL gets a `?v=` suffix containing the first 12 hexadecimal characters of the file’s SHA-256 digest. A changed file gets a new reference. The entry script passes versioned module URLs to dynamic imports through `data-*` attributes. Fonts are referenced separately in CSS and the preload tag, outside this manifest.
+4. Each résumé has its own `lang`, title, description, canonical URL, alternate `hreflang` links and Open Graph metadata. The Chinese root is the `x-default` destination. Browsers, search crawlers and link previews can read the initial HTML directly.
 
 The language selector links to real URLs. [language.js](docs/assets/language.js) tracks the last section to cross a line one quarter of the way down the viewport. It selects Contact at the bottom of the page and updates the language links with the current fragment. Switching from Education to French therefore opens [`/fr/#education`](https://pliu2021.github.io/fr/#education). The section stays consistent even when a translation changes the page height.
 
@@ -320,29 +326,32 @@ GitHub Pages publishes `/docs` on `main` with `.nojekyll`. Commit source, assets
 
 Ce CV interactif présente le parcours de Pengfei Liu dans le développement de systèmes avancés d’aide à la conduite (ADAS) et le pilotage de projets. Sur la page d’accueil, observez les reflets des feux arrière sur la chaussée, puis activez le mode de perception en bas à droite. Les contours de la voiture, une trame de points et un faisceau de balayage apparaissent. Le nom, le poste et les liens de contact restent à leur place.
 
-Le site répartit le travail en **trois temps**. Lors de la génération du site, Node.js produit trois documents HTML complets. À la première activation du mode de perception, WebGL 2 traite l’image de montagne en une seule passe. Tant que la scène est visible, Canvas 2D actualise les éléments qui évoluent dans le temps. Le CV reste ainsi lisible indépendamment du rendu graphique.
+Le site répartit le travail en **trois temps**. Lors de la génération du site, Node.js produit le CV et le guide des qualifications dans chaque langue. À la première activation du mode de perception, WebGL 2 traite l’image de montagne en une seule passe. Tant que la scène est visible, Canvas 2D actualise les éléments qui évoluent dans le temps. Le CV reste ainsi lisible indépendamment du rendu graphique.
 
 > Les images de la route de montagne et du circuit ont été générées par IA. Les points, les cadres, les distances et les trajectoires sont des simulations visuelles. Le site n’utilise ni flux de caméra, ni télémétrie, ni données d’essais routiers, ni modèle de détection d’objets.
 
-### 1. Une seule génération pour trois pages autonomes
+### 1. Une seule génération pour trois langues
 
 ```mermaid
 flowchart LR
   A["content.mjs"] --> B["build.mjs"]
   I["icons.mjs"] --> B
+  Q["qualifications.mjs"] --> B
   R["docs/assets"] -->|SHA-256| B
   B --> Z["docs/index.html"]
   B --> E["docs/en/index.html"]
   B --> F["docs/fr/index.html"]
+  B --> G["bmw.html × 3"]
   Z --> P["GitHub Pages"]
+  G --> P
   E --> P
   F --> P
 ```
 
-1. [content.mjs](src/content.mjs) regroupe les contenus par langue. Les emplois, les écoles, les diplômes et les projets conservent leurs liens. Chaque projet est rattaché à son établissement, ce qui détermine où apparaît la rubrique des projets étudiants.
+1. [content.mjs](src/content.mjs) regroupe les contenus par langue. [qualifications.mjs](src/qualifications.mjs) contient les trois versions et les sources du [guide des qualifications BMW](https://pliu2021.github.io/fr/bmw.html). Les emplois, les écoles, les diplômes et les projets conservent leurs liens. Chaque projet est rattaché à son établissement, ce qui détermine où apparaît la rubrique des projets étudiants.
 2. [build.mjs](src/build.mjs) utilise les modules intégrés à Node.js et les fichiers du dépôt. Le script vérifie le nombre de liens de navigation par langue, échappe les caractères HTML spéciaux du texte et insère les SVG fournis par [icons.mjs](src/icons.mjs). La génération ne demande aucune installation de paquets npm ni aucun serveur applicatif.
-3. Le script lit en parallèle les 13 ressources du manifeste. Il ajoute à chaque URL un paramètre `?v=` contenant les 12 premiers caractères hexadécimaux de l’empreinte SHA-256 du fichier. Une modification du contenu change donc son URL. Les imports dynamiques récupèrent ces adresses via les attributs `data-*` du script principal. Les polices sont référencées séparément dans le CSS et la balise de préchargement.
-4. Chaque page définit son attribut `lang`, son titre, sa description, son URL canonique, ses liens `hreflang` et ses métadonnées Open Graph. La racine chinoise sert de destination `x-default`. Le HTML initial contient déjà le CV et les informations nécessaires aux aperçus de partage.
+3. Le script lit en parallèle les 14 ressources du manifeste. Il ajoute à chaque URL un paramètre `?v=` contenant les 12 premiers caractères hexadécimaux de l’empreinte SHA-256 du fichier. Une modification du contenu change donc son URL. Les imports dynamiques récupèrent ces adresses via les attributs `data-*` du script principal. Les polices sont référencées séparément dans le CSS et la balise de préchargement.
+4. Chaque CV définit son attribut `lang`, son titre, sa description, son URL canonique, ses liens `hreflang` et ses métadonnées Open Graph. La racine chinoise sert de destination `x-default`. Le HTML initial contient déjà le CV et les informations nécessaires aux aperçus de partage.
 
 Le sélecteur de langue utilise de vrais liens. [language.js](docs/assets/language.js) repère la dernière section ayant franchi une ligne située au quart de la hauteur de la fenêtre. En bas de page, la rubrique Contact est prioritaire. Le script reporte le fragment courant sur les liens de langue. Depuis la rubrique Formation en chinois, le passage au français ouvre donc [`/fr/#education`](https://pliu2021.github.io/fr/#education). La rubrique reste la même, quelle que soit la longueur de la traduction.
 
