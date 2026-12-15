@@ -176,7 +176,7 @@ nearViewport('.mo-mq', async root => {
 // A rounded glass rim bends the live backdrop. Only its geometry needs caching.
 const pane = header.querySelector('.nav-glass');
 const reduceGlass = matchMedia('(prefers-reduced-motion: reduce), (prefers-reduced-transparency: reduce)');
-const lens = 'blur(4px) saturate(155%) url("#nav-lens")';
+const lens = 'blur(1px) saturate(155%) url("#nav-lens")';
 // WebKit accepts the SVG syntax but intermittently offsets the blur on fixed elements.
 // Leave the pane entirely CSS-driven there, including after resize and page restore.
 const useNativeGlass = CSS.supports('-webkit-backdrop-filter', 'blur(1px)') ||
