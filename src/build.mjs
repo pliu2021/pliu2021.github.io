@@ -80,15 +80,17 @@ function renderPage(lang, page) {
 
   const { schools, earlier } = page.education;
   const universityList = schools.map(school => {
-    const programs = school.programs.map(({ degree, date, detail, tracks, creativeWork }) => {
+    const programs = school.programs.map(({ degree, date, detail, tracks, activities }) => {
       const description = tracks
         ? tracks.map(([title, text]) => `<div class="track"><h5>${escape(title)}</h5><p>${escape(text)}</p></div>`).join('\n              ')
-        : `<p>${linkedText(detail)}</p>`;
+        : `<p>${escape(detail)}</p>`;
       return `<div class="program">
               <h4>${escape(degree)}</h4>
               <p class="program-date">${escape(date)}</p>
-              ${description}${creativeWork ? `
-              <div class="creative-work"><h5>${escape(creativeWork[0])}</h5><p>${escape(creativeWork[1])}</p></div>` : ''}
+              ${description}${activities ? `
+              <ul class="activities">
+                ${activities.map(item => `<li>${linkedText(item)}</li>`).join('\n                ')}
+              </ul>` : ''}
             </div>`;
     }).join('\n            ');
     const projects = school.projects?.map(([symbol, name, summary]) => `<li class="project">

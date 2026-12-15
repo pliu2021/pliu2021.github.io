@@ -24,7 +24,8 @@ export const locales = {
           points: [
             ['BMW–Momenta L2 级端到端辅助驾驶', '参与宝马新世代（Neue Klasse）辅助驾驶项目的完整开发周期。围绕端到端模型，负责一项行车功能的需求管理，协调开发、验证与缺陷修复，推动功能交付。'],
             ['宝马自研栈在华测试', '统筹中国区全部测试工作，覆盖 2027–2030 年部分 BMW M 和劳斯莱斯车型。组织并执行冬测、夏测和耐久路试，负责数据合规、数据分析和缺陷管理，验证功能是否符合宝马标准与中国法规。项目团队直接向宝马中国副总裁汇报。'],
-            ['需求规格与团队管理', '担任需求规格团队主管，主持编写测试设计规格和测试用例规格。另负责宝马中国驾驶体验部门 20 名第三方人员的任务分配、资源调度及日常管理。'],
+            ['需求规格', '担任需求规格团队主管，主持编写测试设计规格和测试用例规格。'],
+            ['团队管理', '负责宝马中国驾驶体验部门 20 名第三方人员的资源调配、任务分配与日常管理。'],
             ['驾驶与高压作业资质', '取得宝马内部驾驶执照（E0/E1、B0/B1）及高压作业许可（ELF）。']
           ]
         },
@@ -71,12 +72,13 @@ export const locales = {
           name: '吉林大学', place: '中国 · 长春',
           programs: [{
             degree: '工学学士', date: '2018.09 — 2022.06',
-            detail: [
-              '赴法国交换学习一年。担任班长及', { label: '吉林大学电视台', href: jluTV },
-              '记者团团长。通过', { label: '创行（Enactus）', href: enactus },
-              '项目初步接触创业与商业运营。'
-            ],
-            creativeWork: ['个人创作', '制作并公开放映两部艺术短片。']
+            detail: '赴法国交换学习一年。',
+            activities: [
+              '担任班长',
+              ['担任', { label: '吉林大学电视台', href: jluTV }, '记者团团长'],
+              ['参与', { label: '创行（Enactus）', href: enactus }, '项目，初步接触创业与商业运营'],
+              '制作并公开放映两部艺术短片'
+            ]
           }]
         }
       ],
@@ -125,7 +127,8 @@ export const locales = {
           points: [
             ['BMW–Momenta Level 2 driver assistance', 'Worked across the full development cycle of the L2 system for BMW’s Neue Klasse, built on an end-to-end model. Managed requirements for one driving feature and coordinated development, validation and issue resolution through delivery.'],
             ['China testing for BMW’s in-house ADAS stack', 'Led all testing in China, including validation for selected 2027–2030 BMW M and Rolls-Royce models. Planned and ran winter, summer and endurance road tests. Managed data compliance, analysis and defect resolution against BMW standards and Chinese regulations. The project team reported directly to a BMW China vice president.'],
-            ['Requirements and team leadership', 'Led the requirements team in writing test design specifications and test case specifications. Managed 20 contractors in BMW China’s Driving Experience department, allocating staff across projects and overseeing daily work.'],
+            ['Requirements specification', 'Led the requirements team in writing test design specifications and test case specifications.'],
+            ['Team management', 'Managed 20 contractors in BMW China’s Driving Experience department, allocating staff across projects and overseeing daily work.'],
             ['BMW qualifications', 'Earned internal driving licenses (E0/E1 and B0/B1) and authorization for high-voltage work (ELF).']
           ]
         },
@@ -172,11 +175,13 @@ export const locales = {
           name: 'Jilin University', place: 'Changchun, China',
           programs: [{
             degree: 'Bachelor of Engineering', date: 'Sep 2018 — Jun 2022',
-            detail: [
-              'Completed a one-year exchange in France. Served as class representative and led the reporting team at ', { label: 'Jilin University TV', href: jluTV },
-              '. Gained practical experience in entrepreneurship and business operations through ', { label: 'Enactus', href: enactus }, '.'
-            ],
-            creativeWork: ['Personal film projects', 'Produced and publicly screened two short art films.']
+            detail: 'Completed a one-year exchange in France.',
+            activities: [
+              'Served as class representative',
+              ['Led the reporting team at ', { label: 'Jilin University TV', href: jluTV }],
+              ['Gained initial experience in entrepreneurship and business operations through ', { label: 'Enactus', href: enactus }, ' projects'],
+              'Produced and publicly screened two short art films'
+            ]
           }]
         }
       ]
@@ -217,7 +222,8 @@ export const locales = {
           points: [
             ['Aide à la conduite BMW–Momenta', 'Participation à tout le cycle de développement du système de niveau 2 (L2) fondé sur un modèle de bout en bout pour la Neue Klasse de BMW. Pour une fonction de conduite, gestion des exigences et coordination du développement, de la validation et de la résolution des anomalies jusqu’à la livraison.'],
             ['Essais en Chine du système ADAS développé par BMW', 'Pilotage de l’ensemble des essais en Chine, notamment pour certains modèles BMW M et Rolls-Royce de 2027 à 2030. Organisation et réalisation des essais routiers d’hiver, d’été et d’endurance. Contrôle de la conformité des données, analyse des résultats et suivi des anomalies au regard des normes BMW et de la réglementation chinoise. L’équipe projet rendait directement compte à un vice-président de BMW Chine.'],
-            ['Spécifications et encadrement', 'Direction de l’équipe chargée des exigences et supervision de la rédaction des spécifications de conception des tests et des cas de test. Répartition des missions et encadrement quotidien de 20 prestataires du département Expérience de conduite de BMW Chine.'],
+            ['Spécification des exigences', 'Direction de l’équipe chargée des exigences et supervision de la rédaction des spécifications de conception des tests et des cas de test.'],
+            ['Encadrement de l’équipe', 'Répartition des missions et encadrement quotidien de 20 prestataires du département Expérience de conduite de BMW Chine.'],
             ['Habilitations BMW', 'Permis de conduite internes (E0/E1 et B0/B1) et habilitation électrique pour les travaux en haute tension (ELF).']
           ]
         },
@@ -264,11 +270,13 @@ export const locales = {
           name: 'Université de Jilin', place: 'Changchun, Chine',
           programs: [{
             degree: 'Bachelor en ingénierie', date: 'Sept. 2018 — juin 2022',
-            detail: [
-              'Un an d’échange universitaire en France. Délégué de classe et responsable de l’équipe de reporters de la ', { label: 'télévision de l’Université de Jilin', href: jluTV },
-              '. Première expérience de l’entrepreneuriat et de la gestion opérationnelle avec ', { label: 'Enactus', href: enactus }, '.'
-            ],
-            creativeWork: ['Création personnelle', 'Réalisation et projection publique de deux courts métrages artistiques.']
+            detail: 'Un an d’échange universitaire en France.',
+            activities: [
+              'Délégué de classe',
+              ['Responsable de l’équipe de reporters de la ', { label: 'télévision de l’Université de Jilin', href: jluTV }],
+              ['Initiation à l’entrepreneuriat et à la gestion opérationnelle à travers les projets d’', { label: 'Enactus', href: enactus }],
+              'Réalisation et projection publique de deux courts métrages artistiques'
+            ]
           }]
         }
       ]

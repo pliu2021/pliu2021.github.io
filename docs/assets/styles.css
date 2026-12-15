@@ -273,10 +273,11 @@ details[open] summary::after { transform: rotate(45deg) }
 .school:not(.featured) h4 { font-size: 17px }
 .school:not(.featured) .program { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 20px }
 .school:not(.featured) .program-date { margin: 0 }
-.school:not(.featured) .program p:not(.program-date) { font-size: 15px }
-.school:not(.featured) .program > p:not(.program-date) { width: 100% }
-.creative-work { width: 100%; margin-top: 10px }
-.creative-work h5 { margin: 0; font-size: 15px; font-weight: 600 }
+.school:not(.featured) .program > p:not(.program-date) { width: 100%; font-size: 15px }
+.activities { width: 100%; margin-top: 6px; padding-left: 1.15em; list-style: disc; color: #555b61; font-size: 14px; text-wrap: balance }
+.activities li::marker { color: #797e84; font-size: .8em }
+.activities li + li { margin-top: 3px }
+.activities a:not(:hover, :focus-visible) { color: inherit; text-decoration-color: #93979b }
 .earlier-education { margin-top: 32px; border-top: 1px solid var(--line); font-size: 15px }
 .earlier-education summary { padding-block: 18px; color: #484c52 }
 .earlier-education summary::after { width: 28px; height: 28px; top: calc(50% - 15px) }
