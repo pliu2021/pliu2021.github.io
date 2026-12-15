@@ -163,7 +163,7 @@ function renderPage(lang, page) {
         <svg width="0" height="0">
           <filter id="nav-lens" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
             <feImage preserveAspectRatio="none" result="normals"/>
-            <feDisplacementMap in="SourceGraphic" in2="normals" scale="50" xChannelSelector="R" yChannelSelector="G"/>
+            <feDisplacementMap in="SourceGraphic" in2="normals" scale="36" xChannelSelector="R" yChannelSelector="G"/>
           </filter>
         </svg>
       </div>
