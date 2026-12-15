@@ -53,6 +53,7 @@ function renderPage(lang, page) {
 
   const asset = name => root + assets[name];
   const zh = lang === 'zh-CN';
+  const { contact } = page;
   const intro = escape(page.intro).replace('。', '。<wbr>');
   const stats = page.stats.map(([value, label]) => `<div class="stat">
           <dt>${escape(label)}</dt>
@@ -257,17 +258,26 @@ function renderPage(lang, page) {
     <div class="wrap">
       <div class="contact-inner">
         <div>
-          <h2 id="contact-title"><span>04</span>${escape(page.contact.title)}</h2>
-          <p>${escape(page.contact.body)}</p>
+          <h2 id="contact-title"><span>04</span>${escape(contact.title)}</h2>
+          <p>${escape(contact.body)}</p>
         </div>
         <div class="actions">
-          <a class="btn primary" href="mailto:${email}">${icon('mail')}${escape(page.contact.email)}</a>${zh ? `
+          <button type="button" class="btn primary" commandfor="email" command="show-modal" aria-haspopup="dialog" aria-controls="email">${icon('mail')}${escape(contact.email)}</button>${zh ? `
           <button type="button" class="btn secondary" commandfor="wechat" command="show-modal" aria-haspopup="dialog" aria-controls="wechat">${icon('chat')}微信</button>` : ''}
           <a class="btn secondary" href="${github}">GitHub ${icon('github')}</a>
-        </div>${zh ? `
-        <dialog id="wechat" class="wechat" aria-labelledby="wechat-title">
+        </div>
+        <dialog id="email" class="contact-dialog" aria-labelledby="email-title" aria-describedby="email-address">
           <form method="dialog">
-            <button type="submit" class="wechat-close" aria-label="关闭">${icon('close')}</button>
+            <button type="submit" class="dialog-close" aria-label="${escape(contact.close)}">${icon('close')}</button>
+            <h3 id="email-title">${escape(contact.address)}</h3>
+            <div id="email-address" dir="ltr">${email}</div>
+            <button type="button" class="btn primary" id="copy-email" data-copied="${escape(contact.copied)}" data-manual="${escape(contact.manual)}" autofocus hidden>${icon('copy')}<span aria-live="polite">${escape(contact.copy)}</span></button>
+            <a class="btn secondary" href="mailto:${email}">${icon('mail')}${escape(contact.openMail)}</a>
+          </form>
+        </dialog>${zh ? `
+        <dialog id="wechat" class="contact-dialog wechat" aria-labelledby="wechat-title">
+          <form method="dialog">
+            <button type="submit" class="dialog-close" aria-label="关闭">${icon('close')}</button>
             <h3 id="wechat-title">微信扫码添加好友</h3>
             <img src="${asset('wechat.png')}" width="225" height="225" alt="刘鹏飞的微信二维码" loading="lazy">
             <a class="btn primary" href="${asset('wechat.png')}" download="刘鹏飞-微信.png">${icon('download')}保存二维码</a>

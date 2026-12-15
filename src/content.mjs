@@ -103,7 +103,10 @@ export const locales = {
       languagesTitle: '工作语言',
       languages: [['中文', '母语'], ['英语', '高级，工作语言'], ['法语', 'B2']]
     },
-    contact: {title: '联系方式', body: '欢迎通过邮件或微信洽谈辅助驾驶研发、实车测试及项目管理相关岗位与合作机会。', email: '发送邮件'},
+    contact: {
+      title: '联系方式', body: '欢迎通过邮件或微信洽谈辅助驾驶研发、实车测试及项目管理相关岗位与合作机会。', email: '发送邮件',
+      address: '邮箱地址', copy: '复制邮箱', copied: '已复制', manual: '请手动复制', openMail: '打开邮件应用', close: '关闭'
+    },
     back: '回到顶部'
   },
   en: {
@@ -198,7 +201,10 @@ export const locales = {
       languagesTitle: 'Languages',
       languages: [['Mandarin Chinese', 'Native'], ['English', 'Advanced, working language'], ['French', 'B2']]
     },
-    contact: {title: 'Get in touch', body: 'For job opportunities or collaborations in ADAS development, vehicle testing or project management, please get in touch by email.', email: 'Send email'},
+    contact: {
+      title: 'Get in touch', body: 'For job opportunities or collaborations in ADAS development, vehicle testing or project management, please get in touch by email.', email: 'Send email',
+      address: 'Email address', copy: 'Copy address', copied: 'Copied', manual: 'Copy manually', openMail: 'Open email app', close: 'Close'
+    },
     back: 'Back to top'
   },
   fr: {
@@ -299,7 +305,10 @@ export const locales = {
       languagesTitle: 'Langues',
       languages: [['Mandarin', 'Langue maternelle'], ['Anglais', 'Avancé, langue de travail'], ['Français', 'B2']]
     },
-    contact: {title: 'Contact', body: 'Pour toute offre d’emploi ou proposition de collaboration en développement ADAS, essais sur véhicule ou gestion de projet, privilégiez le courriel.', email: 'Envoyer un e-mail'},
+    contact: {
+      title: 'Contact', body: 'Pour toute offre d’emploi ou proposition de collaboration en développement ADAS, essais sur véhicule ou gestion de projet, privilégiez le courriel.', email: 'Envoyer un e-mail',
+      address: 'Adresse e-mail', copy: 'Copier l’adresse', copied: 'Adresse copiée', manual: 'Copier manuellement', openMail: 'Ouvrir la messagerie', close: 'Fermer'
+    },
     back: 'Retour en haut'
   }
 };

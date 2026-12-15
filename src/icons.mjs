@@ -10,6 +10,7 @@ const paths = {
   pin: 'M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z',
   scan: 'M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5M2 12h20',
   menu: 'M2 8h20M2 16h20',
+  copy: 'M9 9h12v12H9zM5 15H3V3h12v2',
   mail: 'M2 5h20v14H2zM2 6l10 8L22 6',
   bus: 'M5 18V6q0-3 3-3h8q3 0 3 3v12H5ZM5 7h14M5 13h14M8 16h1m6 0h1M7 18v3m10-3v3',
   truck: 'M4 17H2V5h12v12H8m6-10h4l4 5v5h-2m-4 0h-2m-6 0a2 2 0 1 1-4 0 2 2 0 1 1 4 0Zm12 0a2 2 0 1 1-4 0 2 2 0 1 1 4 0Z',

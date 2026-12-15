@@ -28,16 +28,41 @@ header.addEventListener('focusout', event => {
   if (event.relatedTarget && !header.contains(event.relatedTarget)) setMenu(false);
 });
 
-const wechat = document.getElementById('wechat');
-if (wechat) {
-  const trigger = document.querySelector('[commandfor="wechat"]');
+for (const trigger of document.querySelectorAll('[command="show-modal"]')) {
+  const dialog = document.getElementById(trigger.getAttribute('commandfor'));
   if (!('commandForElement' in trigger)) {
-    trigger.addEventListener('click', () => wechat.showModal());
+    trigger.addEventListener('click', () => dialog.showModal());
   }
-  wechat.addEventListener('click', event => {
-    if (event.target === wechat) wechat.close();
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog) dialog.close();
   });
 }
+
+const emailDialog = document.getElementById('email');
+const address = document.getElementById('email-address');
+const copyEmail = document.getElementById('copy-email');
+const copyLabel = copyEmail.querySelector('span');
+const initialLabel = copyLabel.textContent;
+let resetTimer;
+
+function resetCopyLabel() {
+  clearTimeout(resetTimer);
+  copyLabel.textContent = initialLabel;
+}
+
+copyEmail.hidden = false;
+copyEmail.addEventListener('click', async () => {
+  clearTimeout(resetTimer);
+  try {
+    await navigator.clipboard.writeText(address.textContent);
+    copyLabel.textContent = copyEmail.dataset.copied;
+  } catch {
+    window.getSelection().selectAllChildren(address);
+    copyLabel.textContent = copyEmail.dataset.manual;
+  }
+  resetTimer = setTimeout(resetCopyLabel, 2500);
+});
+emailDialog.addEventListener('close', resetCopyLabel);
 
 function updateNav() {
   const bottom = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
