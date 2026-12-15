@@ -247,6 +247,8 @@ details[open] summary::after { transform: rotate(45deg) }
 }
 .education-section { background: #edece9; color: #151619; --line: #10121638; --orange: #be3909 }
 .education-section p { color: #484c52 }
+.education-section a { color: #98320d; text-decoration: underline; text-underline-offset: .2em }
+.education-section a:hover, .education-section a:focus-visible { color: #151619 }
 .school { display: grid; grid-template-columns: 39% 53%; justify-content: space-between; padding-top: 40px; border-top: 1px solid var(--line) }
 .school-heading p { margin-top: 8px; display: flex; align-items: center; gap: 6px; font-size: 15px }
 .school-heading .icon { width: 16px }

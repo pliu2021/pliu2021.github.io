@@ -22,6 +22,13 @@ function escape(value) {
   return value.replace(/[&<>"']/g, character => entities[character]);
 }
 
+function linkedText(content) {
+  if (typeof content === 'string') return escape(content);
+  return content.map(part => typeof part === 'string' ? escape(part) :
+    `<a href="${escape(part.href)}" target="_blank" rel="noopener noreferrer">${escape(part.label)}</a>`
+  ).join('');
+}
+
 function languageLinks(lang, root) {
   return Object.entries(locales).map(([code, locale]) => {
     const href = locale.path ? root + locale.path + '/' : root;
@@ -76,7 +83,7 @@ function renderPage(lang, page) {
     const programs = school.programs.map(({ degree, date, detail, tracks }) => {
       const description = tracks
         ? tracks.map(([title, text]) => `<div class="track"><h5>${escape(title)}</h5><p>${escape(text)}</p></div>`).join('\n              ')
-        : `<p>${escape(detail)}</p>`;
+        : `<p>${linkedText(detail)}</p>`;
       return `<div class="program">
               <h4>${escape(degree)}</h4>
               <p class="program-date">${escape(date)}</p>
@@ -109,7 +116,7 @@ function renderPage(lang, page) {
           <summary>${escape(earlier.title)}</summary>
           <dl>
             ${earlier.schools.map(([level, school, activity]) =>
-              `<div><dt>${escape(level)}</dt><dd>${escape(school)}${activity ? `<p>${escape(activity)}</p>` : ''}</dd></div>`
+              `<div><dt>${escape(level)}</dt><dd>${escape(school)}${activity ? `<p>${linkedText(activity)}</p>` : ''}</dd></div>`
             ).join('\n            ')}
           </dl>
         </details>` : '';

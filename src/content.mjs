@@ -1,13 +1,17 @@
+const jluTV = 'http://tv.jlu.edu.cn';
+const enactus = 'https://enactus.org/home-2/';
+const bjmun = 'https://www.yuque.com/bjmun-public';
+
 export const locales = {
   'zh-CN': {
     path: '', name: '刘鹏飞', localeName: '简体中文',
-    title: '刘鹏飞｜自动驾驶研发工程师',
-    description: '刘鹏飞，ADAS 研发工程师与项目负责人，专注实车验证、需求管理和项目交付。',
+    title: '刘鹏飞｜辅助驾驶研发与项目管理',
+    description: '刘鹏飞的个人履历。曾由 ARRK 派驻宝马集团北京研发中心，参与 BMW–Momenta L2 级辅助驾驶研发，负责实车测试与功能交付。',
     skip: '跳到正文', navLabel: '主导航', languageLabel: '网站语言',
     nav: ['首页', '工作经历', '教育背景', '驾驶资质', '联系我'],
     menu: '菜单', mode: '感知模式', simulation: '车辆检测模拟',
-    role: '自动驾驶研发工程师 / 项目负责人',
-    intro: '我从事辅助驾驶研发，负责需求管理、实车验证与功能交付。',
+    role: '辅助驾驶研发 / 项目管理',
+    intro: '我曾在宝马集团北京研发中心负责实车测试，推动 L2 级辅助驾驶功能交付。',
     workAction: '查看工作经历', contactAction: '联系我',
     stats: [['25', '驾驶国家'], ['113+', '驾驶车型'], ['≈200,000', '累计里程 (km)']],
     experience: {
@@ -67,14 +71,18 @@ export const locales = {
           name: '吉林大学', place: '中国 · 长春',
           programs: [{
             degree: '工学学士', date: '2018.09 — 2022.06',
-            detail: '本科期间交换学习一年。曾任吉林大学电视台记者团团长、班长，也是 Enactus 创行协会成员。'
+            detail: [
+              '本科期间，我曾赴法国交换学习一年。我担任过班长和', { label: '吉林大学电视台', href: jluTV },
+              '记者团团长，还制作并公开放映了两部短片。在', { label: '创行（Enactus）', href: enactus },
+              '，我积累了最初的创业和商业运营经验。'
+            ]
           }]
         }
       ],
       earlier: {
         title: '早期教育',
         schools: [
-          ['高中', '中国人民大学附属中学', '担任北京市高中生模拟联合国协会组委成员、技术总监。'],
+          ['高中', '中国人民大学附属中学', ['担任', { label: '北京市高中生模拟联合国协会', href: bjmun }, '组委成员、技术总监。']],
           ['初中', '北京航空航天大学附属中学'],
           ['小学', '北京航空航天大学附属小学']
         ]
@@ -97,13 +105,13 @@ export const locales = {
   },
   en: {
     path: 'en', name: 'Pengfei Liu', localeName: 'English',
-    title: 'Pengfei Liu | ADAS Engineer & Project Lead',
-    description: 'Pengfei Liu is an ADAS engineer and project lead with experience in vehicle validation, requirements and feature delivery.',
+    title: 'Pengfei Liu | ADAS Development & Project Management',
+    description: 'Pengfei Liu’s experience in vehicle testing and feature delivery, including work on the BMW–Momenta Level 2 program while on assignment with BMW Group in Beijing through ARRK.',
     skip: 'Skip to content', navLabel: 'Main navigation', languageLabel: 'Site language',
     nav: ['Home', 'Experience', 'Education', 'Driving', 'Contact'],
     menu: 'Menu', mode: 'Perception mode', simulation: 'Vehicle detection demo',
-    role: 'ADAS Engineer & Project Lead',
-    intro: 'I turn driver assistance requirements into road tests and help bring features to production.',
+    role: 'ADAS R&D / Project Management',
+    intro: 'At BMW Group’s Beijing R&D center, I led vehicle testing and helped deliver a Level 2 driver assistance feature.',
     workAction: 'View experience', contactAction: 'Get in touch',
     stats: [['25', 'countries driven in'], ['113+', 'models driven'], ['≈200,000', 'kilometers driven']],
     experience: {
@@ -163,7 +171,11 @@ export const locales = {
           name: 'Jilin University', place: 'Changchun, China',
           programs: [{
             degree: 'Bachelor of Engineering', date: 'Sep 2018 — Jun 2022',
-            detail: 'Completed a one-year exchange. Led the reporting team at Jilin University TV, served as class representative and was a member of Enactus.'
+            detail: [
+              'I served as class representative and spent a year studying in France on exchange. Through ', { label: 'Enactus', href: enactus },
+              ', I gained my first hands-on experience in entrepreneurship and business operations. I also led the reporting team at ', { label: 'Jilin University TV', href: jluTV },
+              ' and produced two short films that I screened publicly.'
+            ]
           }]
         }
       ]
@@ -185,13 +197,13 @@ export const locales = {
   },
   fr: {
     path: 'fr', name: 'Pengfei Liu', localeName: 'Français',
-    title: 'Pengfei Liu | Ingénieur ADAS et chef de projet',
-    description: 'Pengfei Liu, ingénieur ADAS et chef de projet, spécialisé dans la validation sur véhicule, les exigences et la livraison de fonctionnalités.',
+    title: 'Pengfei Liu | Développement ADAS et gestion de projet',
+    description: 'Parcours de Pengfei Liu en essais sur véhicule et en gestion de projet. En mission pour ARRK chez BMW à Pékin, il a participé au développement du système BMW–Momenta de niveau 2.',
     skip: 'Aller au contenu', navLabel: 'Navigation principale', languageLabel: 'Langue du site',
     nav: ['Accueil', 'Expérience', 'Formation', 'Conduite', 'Contact'],
     menu: 'Menu', mode: 'Mode perception', simulation: 'Simulation de détection',
-    role: 'Ingénieur ADAS et chef de projet',
-    intro: 'Je travaille sur les aides à la conduite, des exigences aux essais sur route et à la mise en série.',
+    role: 'R&D ADAS / Gestion de projet',
+    intro: 'Chez BMW à Pékin, j’ai piloté les essais sur véhicule et la livraison d’une fonction d’aide à la conduite de niveau 2.',
     workAction: 'Mon parcours', contactAction: 'Me contacter',
     stats: [['25', 'pays parcourus'], ['113+', 'modèles conduits'], ['≈200 000', 'kilomètres parcourus']],
     experience: {
@@ -251,7 +263,11 @@ export const locales = {
           name: 'Université de Jilin', place: 'Changchun, Chine',
           programs: [{
             degree: 'Bachelor en ingénierie', date: 'Sept. 2018 — juin 2022',
-            detail: 'Une année d’échange universitaire. Responsable de l’équipe de reporters de la télévision de l’Université de Jilin, délégué de classe et membre d’Enactus.'
+            detail: [
+              'J’ai été délégué de classe et j’ai passé un an en France dans le cadre d’un échange universitaire. Avec ', { label: 'Enactus', href: enactus },
+              ', j’ai fait mes premiers pas dans l’entrepreneuriat et la gestion opérationnelle d’une entreprise. J’ai aussi dirigé l’équipe de reporters de la ', { label: 'télévision de l’Université de Jilin', href: jluTV },
+              ' et produit deux courts métrages que j’ai présentés en projection publique.'
+            ]
           }]
         }
       ]
