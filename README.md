@@ -45,6 +45,13 @@ flowchart LR
 
 语言栏用真实链接连接三个地址。[language.js](docs/assets/language.js) 根据视口顶部四分之一处经过的章节更新链接片段，滚到页底时优先选择联系区。因此在中文教育背景切换法语会进入 [`/fr/#education`](https://pliu2021.github.io/fr/#education)。跨语言保留的是章节，各版本可以有不同的文字长度。
 
+#### 悬浮导航与感知模式开关
+
+顶部导航和「感知模式」开关共用 [styles.css](docs/assets/styles.css) 的圆角、高光和 1 px 轻磨砂。滚动超过 50 px 后，导航底色加深，橙色下划线跟随当前章节。手机展开菜单使用 2 px 模糊。点击开关或聚焦后按空格，滑块向右移动，轨道变为橙色，`aria-checked` 同步更新。
+
+- **实时折射**。在支持 SVG 背景滤镜的浏览器中，[language.js](docs/assets/language.js) 为导航和开关分别生成位移图。`ResizeObserver` 在首次布局和尺寸变化时更新贴图，`feDisplacementMap` 随背景变化弯折边缘，文字和图标保持清晰。
+- **Safari 与辅助功能**。为避开 WebKit 偶发的磨砂层错位，Safari 使用原生 CSS 模糊，滚动时导航保持原位。系统开启减少动态效果或降低透明度时停用折射。降低透明度或浏览器不支持背景模糊时，控件使用不透明底色。
+
 ### 2. 从山路照片到感知画面
 
 ![感知模式下的轮廓、车辆框与扫描带](readme/scan.jpg)
@@ -89,19 +96,20 @@ y    = 20 + 390 × s
 
 `ResizeObserver` 根据显示宽度和设备像素比调整画布，放大倍数最多为 2，像素宽度最多为 1700。以宽 600 CSS 像素、像素比为 3 的跟车画布为例，实际分配 `1200 × 1020`，相比直接按三倍分配减少约 56% 的像素。这里比较的是像素数量，无法据此推算设备功耗。
 
-以 [`3a9218d`](https://github.com/pliu2021/pliu2021.github.io/commit/3a9218d) 为基准，使用 Node.js 24.22.3 逐文件测量原始字节数和 gzip 级别 9 的大小。表中包含所有按需模块，不含 HTML、图片、字体或 HTTP 头。线上压缩方式与缓存命中情况会改变实际传输量。
+使用 Node.js 24.24.0 逐文件测量原始字节数和 gzip 级别 9 的大小。表中包含所有按需模块，不含 HTML、图片、字体或 HTTP 头。线上压缩方式与缓存命中情况会改变实际传输量。
 
 | JS / CSS | B | gzip -9 (B) |
 | --- | ---: | ---: |
-| [language.js](docs/assets/language.js) | 5,428 | 1,961 |
+| [language.js](docs/assets/language.js) | 9,074 | 3,202 |
 | [drive.js](docs/assets/drive.js) | 7,409 | 2,985 |
 | [scan.js](docs/assets/scan.js) | 2,651 | 1,217 |
 | [perception.js](docs/assets/perception.js) | 5,611 | 2,372 |
 | [moment.js](docs/assets/moment.js) | 1,159 | 626 |
-| **Σ JS** | **22,258** | **9,161** |
-| [styles.css](docs/assets/styles.css) | 23,667 | 6,524 |
+| **Σ JS** | **25,904** | **10,402** |
+| [styles.css](docs/assets/styles.css) | 27,683 | 7,443 |
 | [moment.css](docs/assets/moment.css) | 1,634 | 667 |
-| **Σ CSS** | **25,301** | **7,191** |
+| [qualifications.css](docs/assets/qualifications.css) | 3,232 | 1,180 |
+| **Σ CSS** | **32,549** | **9,290** |
 
 首屏山路 WebP 为 142,626 字节，使用 `fetchpriority="high"`。下方赛道图使用 `loading="lazy"`、`srcset` 和 `sizes="90vw"`，由浏览器在 720 和 1440 像素宽的版本间选择。中文姓名使用仅含三个汉字的 2,632 字节字体子集。字体许可见 [Noto](docs/assets/fonts/pliu-noto-OFL.txt) 与 [Saira](docs/assets/fonts/pliu-saira-OFL.txt)。
 
@@ -117,7 +125,7 @@ y    = 20 + 390 × s
 
 ### 6. 本地运行、复查与发布
 
-在仓库根目录执行以下命令。此版本用 Node.js 24.22.3 验证，Python 3 仅用于本地 HTTP 预览。
+在仓库根目录执行以下命令。此版本用 Node.js 24.24.0 验证，Python 3 仅用于本地 HTTP 预览。
 
 ```sh
 node src/build.mjs
@@ -153,11 +161,12 @@ JS
 | 修改内容 | 维护位置与复查重点 |
 | --- | --- |
 | 履历或统计数字 | 同步更新 `src/content.mjs` 的三个语言对象，检查法语长文本和中文换行 |
+| 导航与感知开关 | 在 Safari 反复滚动并调整宽度，检查磨砂与外框是否对齐。在 Chrome 检查两个控件各自的折射、键盘切换和减少动态效果 |
 | 首屏车辆图片 | 一起校准 `build.mjs` 中的 SVG、`drive.js` 光迹与特征点、`styles.css` 的裁切位置 |
 | 微信二维码 | 替换 `docs/assets/wechat.png`，核对解码值与下载文件，确认英语和法语页面没有微信入口 |
 | 站点地址或新语言 | 检查 `site`、语言缩写、目录层级、canonical 与 `hreflang`，测试带章节片段的链接 |
 
-修改源码或资源后重新运行 `node src/build.mjs`，检查 `git diff -- docs` 和 `git diff --check`。本次复查连续构建两次，生成文件均与基准版本一致。浏览器测试也覆盖了三语禁用脚本、首次开启感知、反复切换及 WebGL 2 不可用的情况。
+修改源码或资源后重新运行 `node src/build.mjs`，检查 `git diff -- docs` 和 `git diff --check`。本次复查连续构建两次，两次输出一致。浏览器测试也覆盖了三语禁用脚本、首次开启感知、反复切换及 WebGL 2 不可用的情况。
 
 GitHub Pages 从 `main` 分支的 `/docs` 发布，`.nojekyll` 保留静态目录结构。提交时将源码、资源和生成的 HTML 一起纳入。推送后可对照线上页面和本地文件中的 `?v=`，再检查移动端滚动、切换语言、键盘操作和系统减少动态效果。本文截图位于 `readme/`，不会进入网站资源请求。
 
@@ -199,6 +208,13 @@ flowchart LR
 4. Each résumé has its own `lang`, title, description, canonical URL, alternate `hreflang` links and Open Graph metadata. The Chinese root is the `x-default` destination. Browsers, search crawlers and link previews can read the initial HTML directly.
 
 The language selector links to real URLs. [language.js](docs/assets/language.js) tracks the last section to cross a line one quarter of the way down the viewport. It selects Contact at the bottom of the page and updates the language links with the current fragment. Switching from Education to French therefore opens [`/fr/#education`](https://pliu2021.github.io/fr/#education). The section stays consistent even when a translation changes the page height.
+
+#### Floating navigation and the perception switch
+
+The navigation bar and **Perception mode** switch share rounded edges, highlights and a 1 px blur in [styles.css](docs/assets/styles.css). After 50 px of scrolling, the bar darkens. An orange underline tracks the current section. The open mobile menu uses a 2 px blur. Click the switch or focus it and press Space to turn perception on. The thumb moves right, the track turns orange and `aria-checked` changes to `true`.
+
+- **Live refraction.** Where SVG backdrop filters are supported, [language.js](docs/assets/language.js) builds a separate displacement map for each control. `ResizeObserver` updates the maps on initial layout and resize. As the background changes, `feDisplacementMap` bends it along the rim while labels and icons stay sharp.
+- **Safari and accessibility.** Safari uses native CSS blur and keeps the bar in place while scrolling to avoid intermittent blur misalignment in WebKit. Reduced motion or reduced transparency disables refraction. The controls use an opaque background when transparency is reduced or backdrop blur is unavailable.
 
 ### 2. Turning a road scene into a perception view
 
@@ -244,19 +260,20 @@ Loading and drawing have separate triggers. Each canvas has its own clock. Once 
 
 `ResizeObserver` sizes the drawing buffer from the displayed width and device pixel ratio. The scale tops out at 2× and the buffer width at 1,700 pixels. For a traffic scene displayed at 600 CSS pixels on a 3× screen, the buffer is `1200 × 1020`. That uses about 56% fewer pixels than a full 3× buffer. Energy use would require a separate measurement.
 
-At [`3a9218d`](https://github.com/pliu2021/pliu2021.github.io/commit/3a9218d), Node.js 24.22.3 measured each file separately, raw and compressed with gzip level 9. Totals include all optional modules and exclude HTML, images, fonts and HTTP headers. Actual network transfer depends on server compression and caching.
+Node.js 24.24.0 measured each file separately, raw and compressed with gzip level 9. Totals include all optional modules and exclude HTML, images, fonts and HTTP headers. Actual network transfer depends on server compression and caching.
 
 | JS / CSS | B | gzip -9 (B) |
 | --- | ---: | ---: |
-| [language.js](docs/assets/language.js) | 5,428 | 1,961 |
+| [language.js](docs/assets/language.js) | 9,074 | 3,202 |
 | [drive.js](docs/assets/drive.js) | 7,409 | 2,985 |
 | [scan.js](docs/assets/scan.js) | 2,651 | 1,217 |
 | [perception.js](docs/assets/perception.js) | 5,611 | 2,372 |
 | [moment.js](docs/assets/moment.js) | 1,159 | 626 |
-| **Σ JS** | **22,258** | **9,161** |
-| [styles.css](docs/assets/styles.css) | 23,667 | 6,524 |
+| **Σ JS** | **25,904** | **10,402** |
+| [styles.css](docs/assets/styles.css) | 27,683 | 7,443 |
 | [moment.css](docs/assets/moment.css) | 1,634 | 667 |
-| **Σ CSS** | **25,301** | **7,191** |
+| [qualifications.css](docs/assets/qualifications.css) | 3,232 | 1,180 |
+| **Σ CSS** | **32,549** | **9,290** |
 
 The 142,626-byte mountain WebP has `fetchpriority="high"`. The racetrack uses `loading="lazy"`, `srcset` and `sizes="90vw"` so the browser can choose between 720- and 1440-pixel sources. The Chinese name uses a 2,632-byte font subset containing three characters. See the [Noto](docs/assets/fonts/pliu-noto-OFL.txt) and [Saira](docs/assets/fonts/pliu-saira-OFL.txt) font licenses.
 
@@ -272,7 +289,7 @@ The 142,626-byte mountain WebP has `fetchpriority="high"`. The racetrack uses `l
 
 ### 6. Run, verify and publish
 
-Run these commands from the repository root. The build was verified with Node.js 24.22.3. Python 3 is only used to serve the local preview.
+Run these commands from the repository root. The build was verified with Node.js 24.24.0. Python 3 is only used to serve the local preview.
 
 ```sh
 node src/build.mjs
@@ -308,11 +325,12 @@ JS
 | Change | Files and checks |
 | --- | --- |
 | Résumé or statistics | Update all three locale objects in `src/content.mjs`. Check long French labels and Chinese line breaks. |
+| Navigation and perception switch | Scroll and resize repeatedly in Safari to check blur alignment. In Chrome, check each rim, keyboard toggling and reduced motion. |
 | Hero image | Realign the SVG in `build.mjs`, the light paths and points in `drive.js` and the crop in `styles.css`. |
 | WeChat QR code | Replace `docs/assets/wechat.png`, verify the decoded link and downloaded file, and check that English and French omit the button. |
 | Site address or new language | Review `site`, short labels, directory depth, canonical URLs and `hreflang`. Test links with section fragments. |
 
-After changing source or assets, run `node src/build.mjs` again, then inspect `git diff -- docs` and `git diff --check`. Two consecutive builds during this review matched the committed output. Browser checks also covered all three languages with JavaScript disabled, first activation, repeated toggles and a simulated lack of WebGL 2.
+After changing source or assets, run `node src/build.mjs` again, then inspect `git diff -- docs` and `git diff --check`. Two consecutive builds produced identical files. Browser checks also covered all three languages with JavaScript disabled, first activation, repeated toggles and a simulated lack of WebGL 2.
 
 GitHub Pages publishes `/docs` on `main` with `.nojekyll`. Commit source, assets and generated HTML together. After pushing, compare the live `?v=` values with the local output and check touch scrolling, language switching, keyboard access and reduced motion. Screenshots in `readme/` stay outside the published site.
 
@@ -354,6 +372,13 @@ flowchart LR
 4. Chaque CV définit son attribut `lang`, son titre, sa description, son URL canonique, ses liens `hreflang` et ses métadonnées Open Graph. La racine chinoise sert de destination `x-default`. Le HTML initial contient déjà le CV et les informations nécessaires aux aperçus de partage.
 
 Le sélecteur de langue utilise de vrais liens. [language.js](docs/assets/language.js) repère la dernière section ayant franchi une ligne située au quart de la hauteur de la fenêtre. En bas de page, la rubrique Contact est prioritaire. Le script reporte le fragment courant sur les liens de langue. Depuis la rubrique Formation en chinois, le passage au français ouvre donc [`/fr/#education`](https://pliu2021.github.io/fr/#education). La rubrique reste la même, quelle que soit la longueur de la traduction.
+
+#### Barre de navigation flottante et interrupteur du mode perception
+
+La barre et l’interrupteur **Mode perception** partagent les mêmes arrondis, reflets et flou léger de 1 px dans [styles.css](docs/assets/styles.css). Après 50 px de défilement, le fond de la barre s’assombrit. Un trait orange souligne la rubrique active. Sur mobile, le menu déplié utilise un flou de 2 px. Pour activer le mode, cliquer sur l’interrupteur ou lui donner le focus et appuyer sur Espace. Le curseur glisse à droite, le fond devient orange et `aria-checked` passe à `true`.
+
+- **Réfraction en temps réel.** Lorsque le navigateur prend en charge les filtres SVG d’arrière-plan, [language.js](docs/assets/language.js) crée une carte de déplacement pour chaque commande. `ResizeObserver` actualise ces cartes au premier affichage et au redimensionnement. Le filtre `feDisplacementMap` déforme le fond le long des bords tout en préservant la netteté des textes et des icônes.
+- **Safari et accessibilité.** Pour éviter un décalage intermittent du flou dans WebKit, Safari utilise le flou CSS natif et maintient la barre à la même hauteur pendant le défilement. La réduction des animations ou de la transparence désactive la réfraction. Le fond devient opaque si la transparence est réduite ou si le flou d’arrière-plan est indisponible.
 
 ### 2. De la route de montagne à la vue de perception
 
@@ -399,19 +424,20 @@ Le chargement et le dessin ont des déclencheurs distincts. Chaque canevas poss�
 
 `ResizeObserver` adapte la résolution à la largeur affichée et à la densité de pixels de l’écran. Le facteur d’échelle est plafonné à 2 et la largeur du tampon à 1 700 pixels. Pour une scène de suivi affichée sur 600 pixels CSS avec une densité de 3×, le tampon mesure `1200 × 1020` pixels. Cela représente environ 56 % de pixels en moins par rapport à un tampon à 3×. La consommation énergétique nécessiterait une mesure distincte.
 
-Les tailles de la version [`3a9218d`](https://github.com/pliu2021/pliu2021.github.io/commit/3a9218d) ont été mesurées fichier par fichier avec Node.js 24.22.3, avant et après compression gzip de niveau 9. Les totaux incluent tous les modules facultatifs et excluent le HTML, les images, les polices et les en-têtes HTTP. Le volume transféré dépend de la compression du serveur et du cache.
+Les tailles des fichiers du site ont été mesurées fichier par fichier avec Node.js 24.24.0, avant et après compression gzip de niveau 9. Les totaux incluent tous les modules facultatifs et excluent le HTML, les images, les polices et les en-têtes HTTP. Le volume transféré dépend de la compression du serveur et du cache.
 
 | JS / CSS | octets | gzip -9 (octets) |
 | --- | ---: | ---: |
-| [language.js](docs/assets/language.js) | 5 428 | 1 961 |
+| [language.js](docs/assets/language.js) | 9 074 | 3 202 |
 | [drive.js](docs/assets/drive.js) | 7 409 | 2 985 |
 | [scan.js](docs/assets/scan.js) | 2 651 | 1 217 |
 | [perception.js](docs/assets/perception.js) | 5 611 | 2 372 |
 | [moment.js](docs/assets/moment.js) | 1 159 | 626 |
-| **Σ JS** | **22 258** | **9 161** |
-| [styles.css](docs/assets/styles.css) | 23 667 | 6 524 |
+| **Σ JS** | **25 904** | **10 402** |
+| [styles.css](docs/assets/styles.css) | 27 683 | 7 443 |
 | [moment.css](docs/assets/moment.css) | 1 634 | 667 |
-| **Σ CSS** | **25 301** | **7 191** |
+| [qualifications.css](docs/assets/qualifications.css) | 3 232 | 1 180 |
+| **Σ CSS** | **32 549** | **9 290** |
 
 L’image WebP de montagne pèse 142 626 octets et porte l’attribut `fetchpriority="high"`. L’image du circuit utilise `loading="lazy"`, `srcset` et `sizes="90vw"`. Le navigateur choisit entre les versions de 720 et 1 440 pixels de large. La police du nom chinois ne contient que trois caractères et pèse 2 632 octets. Les licences des polices [Noto](docs/assets/fonts/pliu-noto-OFL.txt) et [Saira](docs/assets/fonts/pliu-saira-OFL.txt) sont incluses.
 
@@ -427,7 +453,7 @@ L’image WebP de montagne pèse 142 626 octets et porte l’attribut `fetchprio
 
 ### 6. Lancer, vérifier et publier
 
-Exécuter ces commandes à la racine du dépôt. La génération a été vérifiée avec Node.js 24.22.3. Python 3 sert uniquement à la prévisualisation locale.
+Exécuter ces commandes à la racine du dépôt. La génération a été vérifiée avec Node.js 24.24.0. Python 3 sert uniquement à la prévisualisation locale.
 
 ```sh
 node src/build.mjs
@@ -463,11 +489,12 @@ JS
 | Modification | Fichiers et vérifications |
 | --- | --- |
 | CV ou chiffres clés | Mettre à jour les trois langues dans `src/content.mjs`. Vérifier les libellés longs en français et les retours à la ligne en chinois. |
+| Navigation et interrupteur | Dans Safari, faire défiler et redimensionner plusieurs fois la fenêtre pour vérifier l’alignement du flou. Dans Chrome, vérifier la réfraction des deux commandes, le clavier et la réduction des animations. |
 | Image d’accueil | Recaler le SVG dans `build.mjs`, les trajectoires et les points dans `drive.js`, puis le cadrage dans `styles.css`. |
 | Code QR WeChat | Remplacer `docs/assets/wechat.png`, vérifier le lien décodé et le fichier téléchargé, puis contrôler l’absence du bouton en anglais et en français. |
 | Adresse du site ou langue supplémentaire | Vérifier `site`, les abréviations, la profondeur des dossiers, les URL canoniques et les liens `hreflang`. Tester les liens vers les sections. |
 
-Après toute modification du code ou des ressources, relancer `node src/build.mjs` puis examiner `git diff -- docs` et `git diff --check`. Lors de cette vérification, deux générations successives ont produit les mêmes fichiers que la version enregistrée. Les tests dans le navigateur ont aussi couvert les trois langues sans JavaScript, la première activation, les changements de mode répétés et l’indisponibilité simulée de WebGL 2.
+Après toute modification du code ou des ressources, relancer `node src/build.mjs` puis examiner `git diff -- docs` et `git diff --check`. Lors de cette vérification, deux générations successives ont produit des fichiers identiques. Les tests dans le navigateur ont aussi couvert les trois langues sans JavaScript, la première activation, les changements de mode répétés et l’indisponibilité simulée de WebGL 2.
 
 GitHub Pages publie le dossier `/docs` de la branche `main` avec le fichier `.nojekyll`. Enregistrer ensemble le code source, les ressources et les pages HTML générées. Après publication, comparer les valeurs `?v=` en ligne et en local, puis vérifier le défilement tactile, le changement de langue, le clavier et la réduction des animations. Les captures du dossier `readme/` restent hors du site publié.
 

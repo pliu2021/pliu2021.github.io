@@ -174,15 +174,23 @@ nearViewport('.mo-mq', async root => {
 });
 
 // A rounded glass rim bends the live backdrop. Only its geometry needs caching.
-const pane = header.querySelector('.nav-glass');
 const reduceGlass = matchMedia('(prefers-reduced-motion: reduce), (prefers-reduced-transparency: reduce)');
-const lens = 'blur(1px) saturate(155%) url("#nav-lens")';
+const lens = id => `blur(1px) saturate(155%) url("#${id}")`;
 // WebKit accepts the SVG syntax but intermittently offsets the blur on fixed elements.
 // Leave the pane entirely CSS-driven there, including after resize and page restore.
 const useNativeGlass = CSS.supports('-webkit-backdrop-filter', 'blur(1px)') ||
   CSS.supports('-webkit-touch-callout', 'none') || navigator.vendor === 'Apple Computer, Inc.';
-if (!useNativeGlass && CSS.supports('backdrop-filter', lens) && 'SVGFEDisplacementMapElement' in window) {
-  const map = pane.querySelector('feImage');
+if (!useNativeGlass && CSS.supports('backdrop-filter', lens('nav-lens')) && 'SVGFEDisplacementMapElement' in window) {
+  const navFilter = document.getElementById('nav-lens');
+  const modeFilter = navFilter.cloneNode(true);
+  modeFilter.id = 'mode-lens';
+  navFilter.after(modeFilter);
+  attachLens(header.querySelector('.nav-glass'), navFilter);
+  attachLens(mode, modeFilter);
+}
+
+function attachLens(pane, filter) {
+  const map = filter.querySelector('feImage');
   const canvas = document.createElement('canvas');
   const ctx = canvas.getContext('2d');
   const observer = new ResizeObserver(() => {
@@ -212,7 +220,7 @@ if (!useNativeGlass && CSS.supports('backdrop-filter', lens) && 'SVGFEDisplaceme
     }
     ctx.putImageData(pixels, 0, 0);
     map.setAttribute('href', canvas.toDataURL());
-    pane.style.backdropFilter = lens;
+    pane.style.backdropFilter = lens(filter.id);
     pane.classList.add('refracting');
   });
   function updateLens() {
