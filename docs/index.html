@@ -21,14 +21,22 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="./assets/mark.svg?v=78aa5632a469">
   <link rel="preload" href="./assets/fonts/pliu-saira.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="./assets/styles.css?v=7b59768f4db0">
+  <link rel="stylesheet" href="./assets/styles.css?v=1f64f2b68d5a">
   <link rel="stylesheet" href="./assets/moment.css?v=0e094bb115d1">
   <noscript><style>.header-inner .menu { display: none }</style></noscript>
-  <script type="module" src="./assets/language.js?v=f976e2409961" data-drive="./assets/drive.js?v=4ec8088df914" data-scan="./assets/scan.js?v=3c6277b3a93f" data-demo="./assets/perception.js?v=def2c03ba925" data-marquee="./assets/moment.js?v=5659031ee018"></script>
+  <script type="module" src="./assets/language.js?v=0c5f4fdc7980" data-drive="./assets/drive.js?v=4ec8088df914" data-scan="./assets/scan.js?v=3c6277b3a93f" data-demo="./assets/perception.js?v=def2c03ba925" data-marquee="./assets/moment.js?v=5659031ee018"></script>
 </head>
 <body id="top">
   <header class="nav">
     <div class="wrap header-inner">
+      <div class="nav-glass" aria-hidden="true">
+        <svg width="0" height="0">
+          <filter id="nav-lens" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+            <feImage preserveAspectRatio="none" result="normals"/>
+            <feDisplacementMap in="SourceGraphic" in2="normals" scale="36" xChannelSelector="R" yChannelSelector="G"/>
+          </filter>
+        </svg>
+      </div>
       <a class="skip-link" href="#main">跳到正文</a>
       <a class="brand" href="#top" aria-label="刘鹏飞"><img src="./assets/mark.svg?v=78aa5632a469" width="68" height="32" alt=""></a>
       <nav class="site-nav" id="navigation" aria-label="主导航">

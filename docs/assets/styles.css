@@ -50,29 +50,31 @@ main:focus-visible { outline-offset: -3px }
 }
 .nav.compact, .nav.expanded { --glass: rgb(12 17 24 / 78%) }
 .nav .header-inner { position: relative; isolation: isolate }
-.nav .header-inner::before {
-  content: "";
+.nav-glass {
   position: absolute;
   z-index: -1;
   inset: max(4px, 50% - 32px) calc(-1 * var(--overhang));
   border-radius: 999px;
   pointer-events: none;
 }
-.nav .header-inner::before, .expanded .site-nav {
+.nav-glass, .expanded .site-nav {
   background: linear-gradient(165deg, #ffffff1f, #ffffff04 48%, #ffffff0d), #151a21;
   border: 1px solid #ffffff30;
   box-shadow: var(--rim);
   transition: background-color .25s;
 }
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .nav .header-inner::before, .expanded .site-nav {
+  .nav-glass, .expanded .site-nav {
     background-color: var(--glass);
     -webkit-backdrop-filter: blur(20px) saturate(155%);
     backdrop-filter: blur(20px) saturate(155%);
   }
 }
 @media (prefers-reduced-transparency: reduce) {
-  .nav .header-inner::before, .expanded .site-nav { background: #151a21 }
+  .nav-glass, .expanded .site-nav { background: #151a21 }
+}
+.nav-glass.refracting {
+  box-shadow: var(--rim), inset 2px 2px 5px #ffffff18, inset -2px -2px 4px #c5e1ff12;
 }
 .nav .language-switch {
   background: #0003;

@@ -159,6 +159,14 @@ function renderPage(lang, page) {
 <body id="top">
   <header class="nav">
     <div class="wrap header-inner">
+      <div class="nav-glass" aria-hidden="true">
+        <svg width="0" height="0">
+          <filter id="nav-lens" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+            <feImage preserveAspectRatio="none" result="normals"/>
+            <feDisplacementMap in="SourceGraphic" in2="normals" scale="36" xChannelSelector="R" yChannelSelector="G"/>
+          </filter>
+        </svg>
+      </div>
       <a class="skip-link" href="#main">${escape(page.skip)}</a>
       <a class="brand" href="#top" aria-label="${escape(page.name)}"><img src="${asset('mark.svg')}" width="68" height="32" alt=""></a>
       <nav class="site-nav" id="navigation" aria-label="${escape(page.navLabel)}">
