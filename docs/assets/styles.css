@@ -66,14 +66,15 @@ main:focus-visible { outline-offset: -3px }
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .nav-glass, .expanded .site-nav {
     background-color: var(--glass);
-    -webkit-backdrop-filter: blur(20px) saturate(155%);
-    backdrop-filter: blur(20px) saturate(155%);
+    -webkit-backdrop-filter: blur(var(--glass-blur, 20px)) saturate(155%);
+    backdrop-filter: blur(var(--glass-blur, 20px)) saturate(155%);
   }
 }
 @media (prefers-reduced-transparency: reduce) {
   .nav-glass, .expanded .site-nav { background: #151a21 }
 }
-.nav-glass.refracting {
+.nav-glass {
+  --glass-blur: 8px;
   box-shadow: var(--rim), inset 2px 2px 5px #ffffff18, inset -2px -2px 4px #c5e1ff12;
 }
 .nav .language-switch {
@@ -92,7 +93,8 @@ main:focus-visible { outline-offset: -3px }
 .header-inner a { min-height: 44px }
 .skip-link { position: absolute; top: -150px; background: var(--bg); padding: 8px 20px; z-index: 2 }
 .skip-link:focus { top: 10px }
-.compact .header-inner { height: min(74px, var(--nav)) }
+/* Native glass stays at a fixed vertical position as the header darkens. */
+.compact .header-inner:has(.refracting) { height: min(74px, var(--nav)) }
 .brand img { width: 63px; height: auto; transition: transform .24s }
 .brand:hover img { transform: translateX(3px) }
 .site-nav {

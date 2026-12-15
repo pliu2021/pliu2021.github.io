@@ -177,8 +177,11 @@ nearViewport('.mo-mq', async root => {
 const pane = header.querySelector('.nav-glass');
 const reduceGlass = matchMedia('(prefers-reduced-motion: reduce), (prefers-reduced-transparency: reduce)');
 const lens = 'blur(4px) saturate(155%) url("#nav-lens")';
-const filterProperty = ['backdrop-filter', '-webkit-backdrop-filter'].find(name => CSS.supports(name, lens));
-if (filterProperty && 'SVGFEDisplacementMapElement' in window) {
+// WebKit accepts the SVG syntax but intermittently offsets the blur on fixed elements.
+// Leave the pane entirely CSS-driven there, including after resize and page restore.
+const useNativeGlass = CSS.supports('-webkit-backdrop-filter', 'blur(1px)') ||
+  CSS.supports('-webkit-touch-callout', 'none') || navigator.vendor === 'Apple Computer, Inc.';
+if (!useNativeGlass && CSS.supports('backdrop-filter', lens) && 'SVGFEDisplacementMapElement' in window) {
   const map = pane.querySelector('feImage');
   const canvas = document.createElement('canvas');
   const ctx = canvas.getContext('2d');
@@ -209,13 +212,13 @@ if (filterProperty && 'SVGFEDisplacementMapElement' in window) {
     }
     ctx.putImageData(pixels, 0, 0);
     map.setAttribute('href', canvas.toDataURL());
-    pane.style.setProperty(filterProperty, lens);
+    pane.style.backdropFilter = lens;
     pane.classList.add('refracting');
   });
   function updateLens() {
     if (reduceGlass.matches) {
       observer.disconnect();
-      pane.style.removeProperty(filterProperty);
+      pane.style.removeProperty('backdrop-filter');
       pane.classList.remove('refracting');
     } else {
       observer.observe(pane);
