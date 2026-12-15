@@ -224,6 +224,10 @@ summary::after {
 summary:hover::after, details[open] summary::after { color: var(--orange); border-color: currentColor }
 details[open] summary::after { transform: rotate(45deg) }
 .company { color: var(--ink) }
+.job:first-child .date { color: var(--orange) }
+.job + .job summary { padding-block: 18px; gap: 3px }
+.job + .job .company { font-size: clamp(20px,1.55vw,28px) }
+.job-copy strong { display: block; color: var(--ink); font-weight: 600 }
 .date, .program-date { font: 500 14px/1.5 ui-monospace, monospace; letter-spacing: -.04em }
 .job-copy, .strengths ul { color: #caced4 }
 .job-copy { padding-bottom: 32px }

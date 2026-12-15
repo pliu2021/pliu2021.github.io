@@ -53,7 +53,10 @@ function renderPage(lang, page) {
 
   const jobs = page.experience.jobs.map((job, index) => {
     const details = job.points
-      ? `<ul class="details">${job.points.map(point => `<li>${escape(point)}</li>`).join('')}</ul>`
+      ? `<ul class="details">${job.points.map(([title, text]) =>
+          `\n              <li><strong>${escape(title)}</strong> ${escape(text)}</li>`
+        ).join('')}
+            </ul>`
       : '';
     return `<details class="job"${index === 0 ? ' open' : ''}>
           <summary>

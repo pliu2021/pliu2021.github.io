@@ -14,29 +14,30 @@ export const locales = {
       title: '工作经历',
       jobs: [
         {
-          company: 'ARRK Engineering', role: 'ADAS 项目负责人', period: '2025.01 — 2026.11',
-          place: '北京 · 宝马集团研发中心',
-          body: '任职期间由 ARRK 派驻宝马集团北京研发中心，兼任 ADAS 项目主管和实车测试工程师。',
+          company: 'ARRK Engineering', role: 'ADAS 项目主管兼实车测试工程师', period: '2025.01 — 2026.11',
+          place: '宝马集团北京研发中心',
+          body: '由总部位于德国慕尼黑的工程咨询公司 ARRK 派驻宝马集团北京研发中心，负责辅助驾驶功能交付与中国市场实车验证。',
           points: [
-            '负责 BMW M 与劳斯莱斯相关辅助驾驶功能在中国的实车验证，协调季节性和耐久路测、数据分析及缺陷跟踪。',
-            '参与 BMW Neue Klasse 的辅助驾驶开发与交付，带领需求规格团队编写测试设计和测试用例。',
-            '协调驾驶体验团队的第三方人员与测试资源。'
+            ['BMW–Momenta L2 级端到端辅助驾驶', '参与宝马新世代（Neue Klasse）辅助驾驶项目的完整开发周期。围绕端到端模型，负责一项行车功能的需求管理，协调开发、验证与缺陷修复，推动功能交付。'],
+            ['宝马自研栈在华测试', '统筹中国区全部测试工作，覆盖 2027–2030 年部分 BMW M 和劳斯莱斯车型。组织并执行冬测、夏测和耐久路试，负责数据合规、数据分析和缺陷管理，验证功能是否符合宝马标准与中国法规。项目团队直接向宝马中国副总裁汇报。'],
+            ['需求规格与团队管理', '担任需求规格团队主管，主持编写测试设计规格和测试用例规格。另负责宝马中国驾驶体验部门 20 名第三方人员的任务分配、资源调度及日常管理。'],
+            ['驾驶与高压作业资质', '取得宝马内部驾驶执照（E0/E1、B0/B1）及高压作业许可（ELF）。']
           ]
         },
         {
           company: 'Renault', role: 'ADAS 研发实习生', period: '2024.04 — 2024.09',
           place: '法国 · 巴黎',
-          body: '优化视觉与激光雷达的信号处理和传感器融合，参与实车路测及供应商标定，开发研发工具并编写内部手册。'
+          body: '在雷诺巴黎研发总部实习 6 个月，优化摄像头与激光雷达的信号处理及融合算法，开展实车路测并与供应商协作标定参数。开发工具提升研发效率，为全球研发团队编写操作手册。工作语言为法语和英语。'
         },
         {
-          company: 'Orange', role: '工学院咨询项目', period: '2023.09 — 2024.03',
-          place: '留尼汪 · 马约特市场',
-          body: '评估留尼汪与马约特的云托管服务商，对比服务可用性、性能及服务等级协议，并为 Orange 撰写咨询报告。'
+          company: 'Orange', role: '课程设计 · 云托管市场咨询', period: '2023.09 — 2024.03',
+          place: '法国 · 海外领地 · 远程',
+          body: '主导留尼汪和马约特的云托管市场调研，基于可用率和性能数据对标当地服务商，比较基础设施方案及服务等级协议（SLA）。向 Orange 提交咨询报告，提出区域市场策略建议。工作语言为法语。'
         },
         {
           company: '北京奔驰', role: '数字化实习生', period: '2023.06 — 2023.08',
-          place: '北京 · 发动机工厂',
-          body: '为发动机工厂开发基于 SQL 的全栈生产响应工具，打通生产数据，支持工厂的工业 4.0 转型。'
+          place: '北京奔驰发动机工厂',
+          body: '主导工厂内部创新项目，负责定制化快速响应工具的全栈开发。通过 SQL 整合分散的生产数据，提升生产效率与准确性，支持工厂向工业 4.0 转型。'
         }
       ]
     },
@@ -92,29 +93,30 @@ export const locales = {
       title: 'Experience',
       jobs: [
         {
-          company: 'ARRK Engineering', role: 'ADAS Project Lead', period: 'Jan 2025 — Nov 2026',
+          company: 'ARRK Engineering', role: 'ADAS Project Lead & Vehicle Test Engineer', period: 'Jan 2025 — Nov 2026',
           place: 'Beijing · BMW Group R&D Center',
-          body: 'Seconded by ARRK to BMW Group’s Beijing R&D center as an ADAS project lead and vehicle test engineer.',
+          body: 'Munich-based engineering consultancy ARRK assigned me to BMW Group’s Beijing R&D center to lead ADAS feature delivery and vehicle validation in China.',
           points: [
-            'Led in-vehicle validation in China for driver assistance features on BMW M and Rolls-Royce programs, coordinating seasonal and endurance testing, data analysis and defect tracking.',
-            'Supported driver assistance development and delivery for BMW Neue Klasse and led the requirements specification team in writing test designs and test cases.',
-            'Coordinated contractor staffing and test resources for the driving experience team.'
+            ['BMW–Momenta Level 2 driver assistance', 'Worked across the full development cycle of the L2 system for BMW’s Neue Klasse, built on an end-to-end model. Managed requirements for one driving feature and coordinated development, validation and issue resolution through delivery.'],
+            ['China testing for BMW’s in-house ADAS stack', 'Led all testing in China, including validation for selected 2027–2030 BMW M and Rolls-Royce models. Planned and ran winter, summer and endurance road tests. Managed data compliance, analysis and defect resolution against BMW standards and Chinese regulations. The project team reported directly to a BMW China vice president.'],
+            ['Requirements and team leadership', 'Led the requirements team in writing test design specifications and test case specifications. Managed 20 contractors in BMW China’s Driving Experience department, allocating staff across projects and overseeing daily work.'],
+            ['BMW qualifications', 'Earned internal driving licenses (E0/E1 and B0/B1) and authorization for high-voltage work (ELF).']
           ]
         },
         {
           company: 'Renault', role: 'ADAS R&D Intern', period: 'Apr 2024 — Sep 2024',
           place: 'Paris, France',
-          body: 'Improved camera and lidar signal processing and sensor fusion, supported road tests and calibration with suppliers, and developed engineering tools and internal documentation.'
+          body: 'During a six-month internship at Renault’s Paris R&D headquarters, improved camera and lidar signal processing and sensor fusion algorithms. Ran road tests, calibrated parameters with suppliers, built tools to streamline development and wrote manuals for global R&D teams. Worked in French and English.'
         },
         {
-          company: 'Orange', role: 'Engineering School Consulting Project', period: 'Sep 2023 — Mar 2024',
-          place: 'Réunion and Mayotte markets',
-          body: 'Benchmarked cloud hosting providers in Réunion and Mayotte on uptime, performance and service-level agreements, then delivered a consulting report to Orange.'
+          company: 'Orange', role: 'Cloud Hosting Consulting Project · Coursework', period: 'Sep 2023 — Mar 2024',
+          place: 'France · Overseas territories · Remote',
+          body: 'Led a market study of cloud hosting in Réunion and Mayotte. Benchmarked providers on uptime and performance, compared infrastructure options and service-level agreements (SLAs), and delivered a report with strategic recommendations for Orange. Worked in French.'
         },
         {
           company: 'Beijing Benz', role: 'Digitalization Intern', period: 'Jun 2023 — Aug 2023',
-          place: 'Beijing · Engine plant',
-          body: 'Built a full-stack, SQL-based production response tool for the engine plant, connecting production data to support its Industry 4.0 transition.'
+          place: 'Beijing Benz Engine Plant',
+          body: 'Led an internal innovation project and developed a custom SQL-based rapid response tool across the full stack. Connected previously separate production data sources to improve efficiency and accuracy as part of the plant’s Industry 4.0 initiative.'
         }
       ]
     },
@@ -170,29 +172,30 @@ export const locales = {
       title: 'Expérience',
       jobs: [
         {
-          company: 'ARRK Engineering', role: 'Chef de projet ADAS', period: 'Janv. 2025 — nov. 2026',
+          company: 'ARRK Engineering', role: 'Chef de projet ADAS et ingénieur essais véhicule', period: 'Janv. 2025 — nov. 2026',
           place: 'Pékin · Centre R&D de BMW Group',
-          body: 'En mission pour ARRK au centre R&D de BMW Group à Pékin, j’ai piloté des projets ADAS et réalisé des essais sur véhicule.',
+          body: 'ARRK, société de conseil en ingénierie basée à Munich, m’a détaché au centre R&D de BMW Group à Pékin pour piloter la livraison de fonctions ADAS et les essais sur véhicule en Chine.',
           points: [
-            'Piloter la validation en Chine des aides à la conduite pour des programmes BMW M et Rolls-Royce, en coordonnant les essais saisonniers et d’endurance, l’analyse des données et le suivi des anomalies.',
-            'Contribuer au développement et à la livraison des aides à la conduite de BMW Neue Klasse et encadrer la rédaction des plans et cas de test par l’équipe chargée des exigences.',
-            'Coordonner les prestataires et les moyens d’essai de l’équipe chargée de l’expérience de conduite.'
+            ['Aide à la conduite BMW–Momenta', 'J’ai participé à tout le cycle de développement du système de niveau 2 (L2) fondé sur un modèle de bout en bout pour la Neue Klasse de BMW. Pour l’une des fonctions de conduite, j’ai géré les exigences et coordonné le développement, la validation et la résolution des anomalies jusqu’à la livraison.'],
+            ['Essais en Chine du système ADAS développé par BMW', 'J’ai piloté tous les essais en Chine, notamment pour certains modèles BMW M et Rolls-Royce de 2027 à 2030. J’ai organisé et réalisé les essais routiers d’hiver, d’été et d’endurance, assuré la conformité et l’analyse des données et suivi les anomalies pour vérifier le respect des normes BMW et de la réglementation chinoise. L’équipe projet rendait directement compte à un vice-président de BMW Chine.'],
+            ['Spécifications et encadrement', 'J’ai dirigé l’équipe chargée des exigences et supervisé la rédaction des spécifications de conception des tests et des cas de test. J’ai aussi réparti les missions et encadré au quotidien 20 prestataires du département Expérience de conduite de BMW Chine.'],
+            ['Habilitations BMW', 'J’ai obtenu les permis de conduite internes (E0/E1 et B0/B1) et l’habilitation électrique pour les travaux en haute tension (ELF).']
           ]
         },
         {
           company: 'Renault', role: 'Stagiaire R&D ADAS', period: 'Avr. 2024 — sept. 2024',
-          place: 'Paris, France',
-          body: 'Optimisation du traitement des signaux caméra et lidar et de la fusion de capteurs. Participation aux essais routiers et à la calibration avec les fournisseurs, développement d’outils et rédaction de documentation interne.'
+          place: 'Guyancourt, France',
+          body: 'Pendant six mois au centre R&D de Renault, j’ai optimisé les algorithmes de traitement et de fusion des signaux caméra et lidar, réalisé des essais routiers et calibré les paramètres avec les fournisseurs. J’ai développé des outils pour faciliter la R&D et rédigé des guides pour les équipes du monde entier. J’ai travaillé en français et en anglais.'
         },
         {
-          company: 'Orange', role: 'Projet de conseil en école d’ingénieurs', period: 'Sept. 2023 — mars 2024',
-          place: 'Marchés de La Réunion et de Mayotte',
-          body: 'Comparaison de prestataires d’hébergement cloud à La Réunion et à Mayotte selon la disponibilité, les performances et les engagements de niveau de service. Remise d’un rapport de conseil à Orange.'
+          company: 'Orange', role: 'Projet académique de conseil en hébergement cloud', period: 'Sept. 2023 — mars 2024',
+          place: 'France · Outre-mer · À distance',
+          body: 'J’ai piloté une étude du marché de l’hébergement cloud à La Réunion et à Mayotte. J’ai comparé les taux de disponibilité, les performances, les infrastructures et les accords de niveau de service (SLA) des prestataires, puis remis à Orange un rapport de recommandations stratégiques. Projet mené en français.'
         },
         {
           company: 'Beijing Benz', role: 'Stagiaire en transformation numérique', period: 'Juin 2023 — août 2023',
-          place: 'Pékin · Usine de moteurs',
-          body: 'Développement d’un outil full stack basé sur SQL pour accélérer la réponse aux incidents de production et relier les données de l’usine dans le cadre de sa transition vers l’industrie 4.0.'
+          place: 'Usine de moteurs de Beijing Benz',
+          body: 'J’ai piloté un projet d’innovation interne et assuré le développement full stack d’un outil de réponse rapide sur mesure basé sur SQL. L’intégration de données de production jusque-là dispersées a amélioré l’efficacité et la précision des opérations dans le cadre de la transition vers l’industrie 4.0.'
         }
       ]
     },
