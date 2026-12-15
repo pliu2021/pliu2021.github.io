@@ -234,7 +234,7 @@ function renderPage(lang, page) {
         <div class="strengths">
           <div>
             <h3>${escape(page.qualifications.drivingTitle)}</h3>
-            <ul class="details">${page.qualifications.driving.map(item => `\n              <li>${escape(item)}</li>`).join('')}
+            <ul class="details">${page.qualifications.driving.map(item => `\n              <li>${linkedText(item)}</li>`).join('')}
             </ul>
           </div>
           <div>

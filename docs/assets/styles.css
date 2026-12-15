@@ -286,6 +286,8 @@ details[open] summary::after { transform: rotate(45deg) }
 .earlier-education p { font-size: 14px; margin-top: 3px }
 .circuit { width: 100%; height: clamp(240px,27vw,500px); object-fit: cover; object-position: 63% 50%; display: block }
 .strengths { grid-template-columns: 53% 37%; margin-top: 56px }
+.strengths a { text-decoration: underline; text-underline-offset: .2em }
+.strengths a:hover { color: var(--ink) }
 .spoken-languages { margin-top: 16px }
 .spoken-languages div { display: flex; gap: 20px; justify-content: space-between; padding-block: 12px; border-top: 1px solid var(--line) }
 .spoken-languages dd { color: var(--muted); text-align: right }

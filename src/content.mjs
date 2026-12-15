@@ -286,6 +286,12 @@ export const locales = {
       drivingTitle: 'Conduite et essais sur véhicule',
       driving: [
         'Permis chinois C1D. Expérience sur route, sur piste et au volant de prototypes dans plusieurs pays.',
+        [
+          'Échange possible contre un permis français de ',
+          { label: 'catégories B et A2', href: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F1460' },
+          ' dès l’établissement de la résidence normale en France, sous réserve des conditions de l’',
+          { label: 'accord franco-chinois', href: 'https://www.legifrance.gouv.fr/jorf/id/JORFSCTA000043944879' }, '.'
+        ],
         'Habilitations BMW E0/E1 et B0/B1 pour les manœuvres d’urgence, le gymkhana, le drift et la conduite sur circuit.',
         'Habilitation électrique ELF / HV-1 pour les véhicules électriques.',
         'Victoire à une course interne de karting du centre R&D de BMW Group.'
