@@ -10,7 +10,7 @@ const github = 'https://github.com/pliu2021';
 const languages = { 'zh-CN': '中文', en: 'EN', fr: 'FR', ja: 'JA', de: 'DE', es: 'ES' };
 const anchors = ['top', 'experience', 'education', 'driving', 'contact'];
 const assets = Object.fromEntries(await Promise.all(
-  ['mark.svg', 'styles.css', 'qualifications.css', 'language.js', 'perception.js', 'scan.js', 'drive.js', 'alpine.webp', 'circuit.webp', 'circuit-small.webp', 'horizon.svg', 'wechat.png', 'moment.js', 'moment.css'].map(async name => {
+  ['mark.svg', 'styles.css', 'qualifications.css', 'language.js', 'language-menu.js', 'perception.js', 'scan.js', 'drive.js', 'alpine.webp', 'circuit.webp', 'circuit-small.webp', 'horizon.svg', 'wechat.png', 'moment.js', 'moment.css'].map(async name => {
     const path = `assets/${name}`;
     const bytes = await readFile(new URL(`../docs/${path}`, import.meta.url));
     const hash = createHash('sha256').update(bytes).digest('hex').slice(0, 12);
@@ -30,14 +30,37 @@ function linkedText(content) {
   ).join('');
 }
 
+const moreLabels = {
+  'zh-CN': '更多语言', en: 'More languages', fr: 'Autres langues',
+  ja: 'その他の言語', de: 'Weitere Sprachen', es: 'Más idiomas'
+};
+const notices = {
+  ja: 'この日本語版は人による確認を経ておらず、翻訳の正確性は保証できません。',
+  de: 'Diese Übersetzung wurde nicht von einem Menschen geprüft. Ihre Richtigkeit ist nicht gewährleistet.',
+  es: 'Esta traducción no ha sido revisada por una persona y no se garantiza su exactitud.'
+};
+
+function translationNote(lang) {
+  return notices[lang] ? `<small class="translation-note">${escape(notices[lang])}</small>` : '';
+}
+
 function languageLinks(lang, root, filename = '') {
-  return Object.entries(locales).map(([code, locale]) => {
+  const primary = [];
+  const extra = [];
+  for (const [code, locale] of Object.entries(locales)) {
     const href = (locale.path ? root + locale.path + '/' : root) + filename;
     const current = lang === code ? ' aria-current="page"' : '';
-    const label = code === 'zh-CN' ? languages[code] :
+    const label = notices[code] ? locale.localeName : code === 'zh-CN' ? languages[code] :
       `<span class="full">${locale.localeName}</span><span class="short">${languages[code]}</span>`;
-    return `<a href="${href}" lang="${code}" hreflang="${code}" aria-label="${locale.localeName}"${current}>${label}</a>`;
-  }).join('\n          ');
+    const group = notices[code] ? extra : primary;
+    group.push(`<a href="${href}" lang="${code}" hreflang="${code}" aria-label="${locale.localeName}"${current}>${label}</a>`);
+  }
+  const title = moreLabels[lang];
+  return `${primary.join('\n          ')}
+          <details class="more-languages">
+            <summary aria-label="${title}" title="${title}">${notices[lang] ? languages[lang] : ''}</summary>
+            <div class="language-options">${extra.join('\n              ')}</div>
+          </details>`;
 }
 
 function renderPage(lang, page) {
@@ -155,6 +178,7 @@ function renderPage(lang, page) {
   <link rel="stylesheet" href="${asset('moment.css')}">
   <noscript><style>.header-inner .menu { display: none }</style></noscript>
   <script type="module" src="${asset('language.js')}" data-drive="${asset('drive.js')}" data-scan="${asset('scan.js')}" data-demo="${asset('perception.js')}" data-marquee="${asset('moment.js')}"></script>
+  <script type="module" src="${asset('language-menu.js')}"></script>
 </head>
 <body id="top">
   <header class="nav">
@@ -201,7 +225,7 @@ function renderPage(lang, page) {
           <div class="kicker">${zh ? 'Pengfei Liu' : '刘鹏飞'}</div>
           <h1 id="name">${escape(page.name)}</h1>
           <p class="role">${escape(page.role).replace(' / ', ' <i>/</i> ')}</p>
-          <p class="hero__lead">${intro}</p>
+          <p class="hero__lead">${intro}</p>${translationNote(lang)}
           <div class="actions">
             <a class="btn primary" href="#experience">${escape(page.workAction)}${icon('down')}</a>
             <a class="btn secondary" href="#contact">${escape(page.contactAction)}${icon('message')}</a>
@@ -346,6 +370,7 @@ function renderGuide(lang, page) {
   <link rel="icon" type="image/svg+xml" href="${asset('mark.svg')}">
   <link rel="stylesheet" href="${asset('styles.css')}">
   <link rel="stylesheet" href="${asset('qualifications.css')}">
+  <script type="module" src="${asset('language-menu.js')}"></script>
 </head>
 <body class="guide">
   <header class="wrap header-inner">
@@ -360,7 +385,7 @@ function renderGuide(lang, page) {
       <div class="wrap">
         ${back}
         <h1>${escape(guide.title)}</h1>
-        <p>${escape(guide.intro)}</p>
+        <p>${escape(guide.intro)}</p>${translationNote(lang)}
       </div>
     </div>
     <div class="wrap">

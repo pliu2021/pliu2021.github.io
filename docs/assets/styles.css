@@ -453,10 +453,10 @@ html:has(.contact-dialog[open]) { overflow: hidden }
   h1:lang(zh) { font-size: clamp(76px,12vw,130px) }
   .role { font-size: clamp(18px,3vw,26px) }
 }
-@media (min-width: 761px) {
+@media (min-width: 761px) and (max-width: 1299px) {
   .site-nav { position: static; transform: none }
 }
-@media (max-width: 1250px) {
+@media (min-width: 761px) and (max-width: 940px), (max-width: 399px) {
   .language-switch a { min-width: 40px; padding-inline: 5px }
   .language-switch .full { display: none }
   .language-switch .short { display: inline }
@@ -586,10 +586,53 @@ html:has(.contact-dialog[open]) { overflow: hidden }
   *, *::before, *::after { transition: none !important }
 }
 
-@media (max-width: 440px) {
-  .language-switch { --inset: 3px; font-size: 12px }
-  .language-switch a { min-width: 0; width: min(9.4vw, 39px); padding: 0 }
+:lang(de):is(h1,h2,h3,h4,h5,p,li) { hyphens: auto; overflow-wrap: anywhere }
+
+.guide .header-inner { position: relative; z-index: 1 }
+.more-languages { position: relative }
+.more-languages summary {
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  min-width: 42px;
+  min-height: 44px;
+  padding: 0 8px;
+  gap: 6px;
+  color: inherit;
+  border: var(--inset) solid transparent;
+  background-clip: padding-box;
+  border-radius: 999px;
+}
+.more-languages summary:hover { background-color: #ffffff24 }
+.more-languages summary:not(:empty) { background-color: var(--orange); color: #080808 }
+.more-languages summary::after {
+  position: static;
+  width: 7px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  transform: translateY(-2px) rotate(45deg);
+}
+.more-languages[open] summary::after { transform: translateY(2px) rotate(225deg); color: inherit }
+.language-options {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 10px);
+  padding: 5px;
+  min-width: 138px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: #151a21;
+  box-shadow: 0 8px 26px #02071055;
+}
+.language-options a { border-radius: 999px; justify-content: start; padding-inline: 14px }
+.translation-note { display: block; margin-top: 10px; font-size: 12px; line-height: 1.5; color: #bec4ca; max-width: 62ch }
+@media (max-width: 399px) {
   .menu { margin-left: 4px }
   .brand img { width: 12vw }
+  .language-switch > a { min-width: 38px; padding-inline: 3px }
+  .more-languages summary { padding-inline: 5px }
 }
-:lang(de):is(h1,h2,h3,h4,h5,p,li) { hyphens: auto; overflow-wrap: anywhere }
