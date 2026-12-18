@@ -167,5 +167,80 @@ export const guides = {
         comparison: 'Formación de Porsche en seguridad eléctrica. En Alemania, el marco de la DGUV contempla el nivel 1E para desarrollo y producción y el 1S para servicio técnico.'
       }
     }
+  },
+  'zh-Hant': {
+    link: '查看資格說明',
+    back: '返回駕駛資格',
+    title: '駕駛與高壓電作業資格',
+    intro: 'BMW 測試駕駛資格（B1、E1）及電動車高壓電作業資格（ELF / HV-1）。',
+    comparison: '類似訓練',
+    sources: '延伸閱讀',
+    entries: {
+      B1: {
+        title: '試車場駕駛',
+        scope: '訓練車輛操控與緊急應變。透過繞錐、煞車閃避及連續兩次變換車道，掌握車輛動態，包括轉向不足與轉向過度。',
+        comparison: 'Daimler T1、Bosch CAR011、Porsche Basistraining 與 Volkswagen Grundkurs C / B。'
+      },
+      E1: {
+        title: '原型車故障模擬',
+        scope: '在模擬故障時，辨識原型車或駕駛輔助系統的非預期反應，並及時介入以維持對車輛的控制。',
+        comparison: '豐田研究院在封閉場地透過故障模擬與緊急應變演練培訓安全駕駛員。'
+      },
+      'HV-1': {
+        title: '電動車高壓電作業',
+        scope: '辨識高壓電元件、電氣危害及防護措施。高壓電系統與元件的相關作業須在專業人員指導與監督下進行。',
+        comparison: '保時捷電氣安全訓練。德國 DGUV 體系將研發與生產列為 1E 級，維修服務列為 1S 級。'
+      }
+    }
+  },
+  it: {
+    link: 'Vedi le qualifiche',
+    back: 'Torna alle qualifiche di guida',
+    title: 'Qualifiche di guida e per lavori ad alta tensione',
+    intro: 'Qualifiche BMW per collaudatori (B1 ed E1) e per lavori ad alta tensione sui veicoli elettrici (ELF / HV-1).',
+    comparison: 'Formazione analoga',
+    sources: 'Approfondimenti',
+    entries: {
+      B1: {
+        title: 'Guida su pista di prova',
+        scope: 'Controllo del veicolo e manovre di emergenza. Slalom, frenate con manovra di scarto e doppi cambi di corsia aiutano a riconoscere la dinamica del veicolo, inclusi sottosterzo e sovrasterzo.',
+        comparison: 'Daimler T1, Bosch CAR011, Porsche Basistraining e Volkswagen Grundkurs C / B.'
+      },
+      E1: {
+        title: 'Simulazione di guasti sui prototipi',
+        scope: 'Riconoscere reazioni impreviste del prototipo o dei suoi sistemi di assistenza alla guida e intervenire per mantenere il controllo durante la simulazione di guasti.',
+        comparison: 'Il Toyota Research Institute forma i conducenti di sicurezza con simulazioni di guasti ed esercitazioni di emergenza su circuiti chiusi.'
+      },
+      'HV-1': {
+        title: 'Lavori ad alta tensione sui veicoli elettrici',
+        scope: 'Identificare componenti ad alta tensione, rischi elettrici e misure di protezione. I lavori su sistemi e componenti ad alta tensione richiedono la guida e la supervisione di personale qualificato.',
+        comparison: 'Formazione Porsche sulla sicurezza elettrica. In Germania il quadro DGUV prevede il livello 1E per sviluppo e produzione e il livello 1S per l’assistenza.'
+      }
+    }
+  },
+  sv: {
+    link: 'Visa behörigheter',
+    back: 'Tillbaka till förarbehörigheter',
+    title: 'Förarbehörigheter och behörigheter för högvoltsarbete',
+    intro: 'BMW:s behörigheter för provförare (B1 och E1) och för arbete med högvoltssystem i elfordon (ELF / HV-1).',
+    comparison: 'Liknande utbildningar',
+    sources: 'Vidare läsning',
+    entries: {
+      B1: {
+        title: 'Körning på provbana',
+        scope: 'Fordonskontroll och manövrer i nödsituationer. Slalom, bromsning med undanmanöver och dubbla körfältsbyten tränar förmågan att känna igen fordonets dynamik, bland annat understyrning och överstyrning.',
+        comparison: 'Daimler T1, Bosch CAR011, Porsche Basistraining och Volkswagen Grundkurs C / B.'
+      },
+      E1: {
+        title: 'Simulering av fel i prototyper',
+        scope: 'Att känna igen oväntade reaktioner från en prototyp eller dess förarstödssystem och ingripa för att behålla kontrollen vid simulerade fel.',
+        comparison: 'Toyota Research Institute utbildar säkerhetsförare med simulerade fel och övningar i nödsituationer på avlysta banor.'
+      },
+      'HV-1': {
+        title: 'Arbete med högvoltssystem i elfordon',
+        scope: 'Identifiera högvoltskomponenter, elektriska risker och skyddsåtgärder. Arbete med högvoltssystem och tillhörande komponenter kräver ledning och tillsyn av en fackkunnig person.',
+        comparison: 'Porsches utbildning i elsäkerhet. I det tyska DGUV-systemet omfattar nivå 1E utveckling och produktion och nivå 1S service.'
+      }
+    }
   }
 };

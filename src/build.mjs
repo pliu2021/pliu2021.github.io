@@ -7,7 +7,7 @@ import { guides, references } from './qualifications.mjs';
 const site = 'https://pliu2021.github.io/';
 const email = 'bhliupengfei@icloud.com';
 const github = 'https://github.com/pliu2021';
-const languages = { 'zh-CN': '中文', en: 'EN', fr: 'FR', ja: 'JA', de: 'DE', es: 'ES' };
+const languages = { 'zh-CN': '中文', en: 'EN', fr: 'FR', ja: 'JA', de: 'DE', es: 'ES', 'zh-Hant': '繁', it: 'IT', sv: 'SV' };
 const anchors = ['top', 'experience', 'education', 'driving', 'contact'];
 const assets = Object.fromEntries(await Promise.all(
   ['mark.svg', 'styles.css', 'qualifications.css', 'language.js', 'language-menu.js', 'perception.js', 'scan.js', 'drive.js', 'alpine.webp', 'circuit.webp', 'circuit-small.webp', 'horizon.svg', 'wechat.png', 'moment.js', 'moment.css'].map(async name => {
@@ -32,9 +32,13 @@ function linkedText(content) {
 
 const moreLabels = {
   'zh-CN': '更多语言', en: 'More languages', fr: 'Autres langues',
-  ja: 'その他の言語', de: 'Weitere Sprachen', es: 'Más idiomas'
+  ja: 'その他の言語', de: 'Weitere Sprachen', es: 'Más idiomas',
+  'zh-Hant': '更多語言', it: 'Altre lingue', sv: 'Fler språk'
 };
 const notices = {
+  'zh-Hant': '此繁體中文版未經人工校對，無法保證翻譯的準確性。',
+  it: 'Questa traduzione non è stata revisionata da una persona. Non se ne garantisce l’accuratezza.',
+  sv: 'Den svenska översättningen har inte granskats av en människa. Det finns ingen garanti för att den är korrekt.',
   ja: 'この日本語版は人による確認を経ておらず、翻訳の正確性は保証できません。',
   de: 'Diese Übersetzung wurde nicht von einem Menschen geprüft. Ihre Richtigkeit ist nicht gewährleistet.',
   es: 'Esta traducción no ha sido revisada por una persona y no se garantiza su exactitud.'
@@ -222,7 +226,7 @@ function renderPage(lang, page) {
       </div>
       <div class="wrap">
         <div class="hero-text">
-          <div class="kicker">${zh ? 'Pengfei Liu' : '刘鹏飞'}</div>
+          <div class="kicker">${zh || lang === 'zh-Hant' ? 'Pengfei Liu' : '刘鹏飞'}</div>
           <h1 id="name">${escape(page.name)}</h1>
           <p class="role">${escape(page.role).replace(' / ', ' <i>/</i> ')}</p>
           <p class="hero__lead">${intro}</p>${translationNote(lang)}
@@ -411,7 +415,7 @@ const revision = Object.fromEntries(Object.entries(sections).map(([key, value]) 
   [key, createHash('sha256').update(JSON.stringify(value)).digest('hex').slice(0, 16)]
 ));
 const reviewed = process.argv.slice(2).filter(arg => arg.startsWith('--reviewed='));
-for (const lang of ['ja', 'de', 'es']) {
+for (const lang of Object.keys(notices)) {
   if (reviewed.includes('--reviewed=' + lang)) reviews[lang] = revision;
   const pending = Object.keys(revision).filter(key => reviews[lang]?.[key] !== revision[key]);
   if (pending.length) {
