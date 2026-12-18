@@ -84,7 +84,7 @@ main:focus-visible { outline-offset: -3px }
   border-color: #ffffff24;
   box-shadow: inset 0 1px 3px #0002;
 }
-.nav .language-switch > a[aria-current] {
+.nav .language-switch > a[aria-current], .nav .more-languages summary:not(:empty) {
   background-image: linear-gradient(#ffffff30, transparent 80%);
 }
 .header-inner, .language-switch, .site-nav, .brand, .header-inner a {
@@ -104,10 +104,14 @@ main:focus-visible { outline-offset: -3px }
   left: 50%;
   transform: translateX(-50%);
   gap: clamp(25px,3vw,60px);
-  font-size: 15px;
   white-space: nowrap;
 }
-:is(.site-nav, .language-options) a { position: relative; font-weight: 500; letter-spacing: .02em }
+.site-nav, .language-switch, .language-options {
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: .02em;
+}
+:is(.site-nav, .language-options) a { position: relative }
 :is(.site-nav, .language-options) a::after {
   content: "";
   position: absolute;
@@ -120,12 +124,11 @@ main:focus-visible { outline-offset: -3px }
 }
 :is(.site-nav, .language-options) a:is(:hover, [aria-current])::after { transform: scaleX(1) }
 .language-switch {
+  position: relative;
   --inset: 4px;
   border: 1px solid #ffffff50;
   border-radius: 999px;
   background: #080c12cf;
-  font-size: 14px;
-  font-weight: 600;
   white-space: nowrap;
 }
 .language-switch > a {
@@ -137,9 +140,9 @@ main:focus-visible { outline-offset: -3px }
   background-clip: padding-box;
   transition: background-color .18s, color .18s;
 }
-.language-switch > a:hover { background-color: #ffffff24 }
-.language-switch > a[aria-current] { background-color: var(--orange); color: #080808 }
-.language-switch > a:focus-visible { outline-offset: 0 }
+.language-switch > a:hover, .more-languages summary:hover { background-color: #ffffff24 }
+.language-switch > a[aria-current], .more-languages summary:not(:empty) { background-color: var(--orange); color: #080808 }
+.language-switch > a:focus-visible, .more-languages summary:focus-visible { outline-offset: 0 }
 .language-switch .short { display: none }
 .menu { display: none }
 
@@ -405,7 +408,8 @@ html:has(.contact-dialog[open]) { overflow: hidden }
 }
 @media (max-width: 1150px) {
   :root { --gut: 5vw; --nav: 74px }
-  .site-nav { font-size: 14px; gap: 24px }
+  .site-nav, .language-switch, .language-options { font-size: 14px }
+  .site-nav { gap: 24px }
   .btn { font-size: 15px; padding: 0 20px; gap: 14px; min-height: 50px }
   .hero__lead { font-size: 16px }
   .split { grid-template-columns: 39% 55% }
@@ -414,8 +418,8 @@ html:has(.contact-dialog[open]) { overflow: hidden }
   .stat + .stat::before { right: calc(100% + 2.5vw) }
 }
 @media (max-width: 940px) {
-  .site-nav { gap: 16px; font-size: 13px; left: 46% }
-  .language-switch { font-size: 13px }
+  .site-nav { gap: 16px; left: 46% }
+  .site-nav, .language-switch, .language-options { font-size: 13px }
   .language-switch > a { padding-inline: 7px }
   .split { grid-template-columns: 1fr; gap: 40px }
   .work-head { position: static }
@@ -460,18 +464,15 @@ html:has(.contact-dialog[open]) { overflow: hidden }
 }
 .language-options, .expanded .site-nav {
   position: absolute;
-  top: calc(100% + 4px);
-  right: calc(-1 * var(--overhang, 12px));
-  border-radius: 26px;
-  padding: 8px 22px;
   max-height: calc(100svh - var(--nav) - 16px);
   overflow: auto;
 }
-.language-options { min-width: 176px }
-.language-options a, .expanded .site-nav a {
-  font-size: 19px;
-  min-height: 56px;
-  width: 100%;
+.language-options {
+  top: calc(100% + 14px);
+  right: -1px;
+  min-width: 138px;
+  border-radius: 22px;
+  padding: 5px 18px;
 }
 .language-options a::after, .expanded .site-nav a::after { right: auto; width: 28px }
 @media (max-width: 760px) {
@@ -481,9 +482,16 @@ html:has(.contact-dialog[open]) { overflow: hidden }
   .menu { display: grid; width: 44px; height: 44px; place-content: center; margin: 0 -10px 0 12px }
   .menu .icon { width: 23px; height: 23px }
   .language-switch { margin-left: auto }
+  .language-options, .site-nav { font-size: 19px }
+  .language-options { top: calc(100% + 10px) }
   .site-nav { display: none; transform: none }
-  .expanded .site-nav { display: block }
-  .language-options, .site-nav { left: calc(-1 * var(--overhang, 12px)) }
+  .expanded .site-nav {
+    display: block;
+    inset: calc(100% + 4px) calc(-1 * var(--overhang)) auto;
+    border-radius: 26px;
+    padding: 8px 22px;
+  }
+  .expanded .site-nav a { min-height: 56px; width: 100% }
   .expanded .menu .icon { transform: rotate(90deg) }
   .hero-text { padding-top: clamp(32px,5svh,54px) }
   .kicker { font-size: 15px; gap: 12px }
@@ -605,19 +613,19 @@ html:has(.contact-dialog[open]) { overflow: hidden }
   flex-direction: row;
   align-items: center;
   justify-content: center;
-  min-width: 42px;
+  width: 56px;
   min-height: 44px;
-  padding: 0 8px;
+  padding: 0 4px;
   gap: 6px;
   color: inherit;
   border: var(--inset) solid transparent;
   background-clip: padding-box;
   border-radius: 999px;
+  transition: background-color .18s, color .18s;
 }
-.more-languages summary:hover { background-color: #ffffff24 }
-.more-languages summary:not(:empty) { background-color: var(--orange); color: #080808 }
 .more-languages summary::after {
   position: static;
+  flex: none;
   width: 7px;
   height: 7px;
   border: solid currentColor;
@@ -633,5 +641,5 @@ html:has(.contact-dialog[open]) { overflow: hidden }
   .menu { margin-left: 4px }
   .brand img { width: 12vw }
   .language-switch > a { min-width: 38px; padding-inline: 3px }
-  .more-languages summary { padding-inline: 5px }
+  .more-languages summary { width: 48px; padding-inline: 3px; gap: 4px }
 }
