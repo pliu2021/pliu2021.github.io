@@ -7,7 +7,7 @@ import { guides, references } from './qualifications.mjs';
 const site = 'https://pliu2021.github.io/';
 const email = 'bhliupengfei@icloud.com';
 const github = 'https://github.com/pliu2021';
-const languages = { 'zh-CN': '中文', en: 'EN', fr: 'FR' };
+const languages = { 'zh-CN': '中文', en: 'EN', fr: 'FR', ja: 'JA', de: 'DE', es: 'ES' };
 const anchors = ['top', 'experience', 'education', 'driving', 'contact'];
 const assets = Object.fromEntries(await Promise.all(
   ['mark.svg', 'styles.css', 'qualifications.css', 'language.js', 'perception.js', 'scan.js', 'drive.js', 'alpine.webp', 'circuit.webp', 'circuit-small.webp', 'horizon.svg', 'wechat.png', 'moment.js', 'moment.css'].map(async name => {
@@ -377,9 +377,27 @@ function renderGuide(lang, page) {
 `;
 }
 
+// After reviewing a complete translation, run e.g. node src/build.mjs --reviewed=ja
+const reviewFile = new URL('./translation-reviews.json', import.meta.url);
+const reviews = JSON.parse(await readFile(reviewFile, 'utf8'));
+const { experience, education, qualifications, contact, ...general } = locales.en;
+const sections = { general, experience, education, qualifications, contact, bmw: guides.en };
+const revision = Object.fromEntries(Object.entries(sections).map(([key, value]) =>
+  [key, createHash('sha256').update(JSON.stringify(value)).digest('hex').slice(0, 16)]
+));
+const reviewed = process.argv.slice(2).filter(arg => arg.startsWith('--reviewed='));
+for (const lang of ['ja', 'de', 'es']) {
+  if (reviewed.includes('--reviewed=' + lang)) reviews[lang] = revision;
+  const pending = Object.keys(revision).filter(key => reviews[lang]?.[key] !== revision[key]);
+  if (pending.length) {
+    console.warn(`[${lang}] 英文内容已变更，待更新译文：${pending.join(', ')}。全部复核后运行 node src/build.mjs --reviewed=${lang}`);
+  }
+}
+
 for (const [lang, page] of Object.entries(locales)) {
   const folder = new URL(`../docs/${page.path ? page.path + '/' : ''}`, import.meta.url);
   await mkdir(folder, { recursive: true });
   await writeFile(new URL('index.html', folder), renderPage(lang, page));
   await writeFile(new URL('bmw.html', folder), renderGuide(lang, page));
 }
+if (reviewed.length) await writeFile(reviewFile, JSON.stringify(reviews, null, 2) + '\n');

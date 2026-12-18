@@ -92,5 +92,80 @@ export const guides = {
         comparison: 'Formation à la sécurité électrique chez Porsche. En Allemagne, le référentiel DGUV distingue le niveau 1E en développement et production du niveau 1S en après-vente.'
       }
     }
+  },
+  ja: {
+    link: '資格の詳細を見る',
+    back: '運転資格に戻る',
+    title: '運転資格と高電圧作業資格',
+    intro: 'BMWの試験ドライバー資格（B1、E1）と電気自動車の高電圧作業資格（ELF / HV-1）。',
+    comparison: '類似の研修',
+    sources: '参考資料',
+    entries: {
+      B1: {
+        title: 'テストコースでの運転',
+        scope: '車両制御と緊急時の操作を訓練。スラローム、制動を伴う回避、ダブルレーンチェンジを通じて、アンダーステアやオーバーステアなどの車両挙動を体感する。',
+        comparison: 'ダイムラーT1、ボッシュCAR011、ポルシェBasistraining、フォルクスワーゲンGrundkurs C / B。'
+      },
+      E1: {
+        title: '試作車の故障シミュレーション',
+        scope: '模擬故障時に試作車や運転支援システムの予期しない挙動を認識し、車両の制御を維持するために介入する訓練。',
+        comparison: 'Toyota Research Instituteでは、閉鎖コースで模擬故障や緊急時の対応訓練を行い、セーフティドライバーを育成している。'
+      },
+      'HV-1': {
+        title: '電気自動車の高電圧作業',
+        scope: '高電圧部品、電気的な危険と保護対策を識別する。高電圧システムや部品の作業には専門家の指導と監督が必要。',
+        comparison: 'ポルシェの電気安全研修。ドイツのDGUVの体系では、開発・生産はレベル1E、整備はレベル1Sに該当する。'
+      }
+    }
+  },
+  de: {
+    link: 'Qualifikationen ansehen',
+    back: 'Zurück zu den Fahrerqualifikationen',
+    title: 'Fahrer- und Hochvoltqualifikationen',
+    intro: 'BMW-Qualifikationen für Versuchsfahrer (B1 und E1) und für Hochvoltarbeiten an Elektrofahrzeugen (ELF / HV-1).',
+    comparison: 'Ähnliche Schulungen',
+    sources: 'Weiterführende Quellen',
+    entries: {
+      B1: {
+        title: 'Fahren auf dem Prüfgelände',
+        scope: 'Fahrzeugbeherrschung und Notmanöver. Slalom, Ausweichbremsungen und doppelte Spurwechsel schärfen das Gespür für die Fahrdynamik, insbesondere für Unter- und Übersteuern.',
+        comparison: 'Daimler T1, Bosch CAR011, Porsche Basistraining und Volkswagen Grundkurs C / B.'
+      },
+      E1: {
+        title: 'Fehlersimulation an Prototypen',
+        scope: 'Bei simulierten Fehlern unerwartete Reaktionen eines Prototyps oder seiner Fahrerassistenzsysteme erkennen und gezielt eingreifen, um die Kontrolle über das Fahrzeug zu behalten.',
+        comparison: 'Das Toyota Research Institute schult Sicherheitsfahrer mit simulierten Fehlern und Notfallübungen auf abgesperrten Strecken.'
+      },
+      'HV-1': {
+        title: 'Hochvoltarbeiten an Elektrofahrzeugen',
+        scope: 'Hochvoltkomponenten, elektrische Gefahren und Schutzmaßnahmen erkennen. Arbeiten an Hochvoltsystemen und -komponenten erfordern fachkundige Leitung und Aufsicht.',
+        comparison: 'Schulung zur elektrischen Sicherheit bei Porsche. In Deutschland sieht die DGUV für Entwicklung und Produktion die Stufe 1E und für den Service die Stufe 1S vor.'
+      }
+    }
+  },
+  es: {
+    link: 'Ver acreditaciones',
+    back: 'Volver a las acreditaciones de conducción',
+    title: 'Acreditaciones de conducción y alta tensión',
+    intro: 'Acreditaciones de BMW para pilotos de pruebas (B1 y E1) y para trabajos de alta tensión en vehículos eléctricos (ELF / HV-1).',
+    comparison: 'Formación similar',
+    sources: 'Más información',
+    entries: {
+      B1: {
+        title: 'Conducción en pista de pruebas',
+        scope: 'Control del vehículo y maniobras de emergencia. El eslalon, la frenada con esquiva y el doble cambio de carril ayudan a reconocer la dinámica del vehículo, incluidos el subviraje y el sobreviraje.',
+        comparison: 'Daimler T1, Bosch CAR011, Porsche Basistraining y Volkswagen Grundkurs C / B.'
+      },
+      E1: {
+        title: 'Simulación de fallos en prototipos',
+        scope: 'Reconocer reacciones inesperadas de un prototipo o de sus sistemas de asistencia a la conducción e intervenir para mantener el control durante la simulación de fallos.',
+        comparison: 'Toyota Research Institute forma a sus conductores de seguridad mediante fallos simulados y ejercicios de emergencia en circuitos cerrados.'
+      },
+      'HV-1': {
+        title: 'Trabajos de alta tensión en vehículos eléctricos',
+        scope: 'Identificar componentes de alta tensión, riesgos eléctricos y medidas de protección. El trabajo en sistemas y componentes de alta tensión requiere orientación y supervisión profesional.',
+        comparison: 'Formación de Porsche en seguridad eléctrica. En Alemania, el marco de la DGUV contempla el nivel 1E para desarrollo y producción y el 1S para servicio técnico.'
+      }
+    }
   }
 };

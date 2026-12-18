@@ -453,7 +453,11 @@ html:has(.contact-dialog[open]) { overflow: hidden }
   h1:lang(zh) { font-size: clamp(76px,12vw,130px) }
   .role { font-size: clamp(18px,3vw,26px) }
 }
-@media (min-width: 761px) and (max-width: 860px), (max-width: 374px) {
+@media (min-width: 761px) {
+  .site-nav { position: static; transform: none }
+}
+@media (max-width: 1250px) {
+  .language-switch a { min-width: 40px; padding-inline: 5px }
   .language-switch .full { display: none }
   .language-switch .short { display: inline }
 }
@@ -581,3 +585,11 @@ html:has(.contact-dialog[open]) { overflow: hidden }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important }
 }
+
+@media (max-width: 440px) {
+  .language-switch { --inset: 3px; font-size: 12px }
+  .language-switch a { min-width: 0; width: min(9.4vw, 39px); padding: 0 }
+  .menu { margin-left: 4px }
+  .brand img { width: 12vw }
+}
+:lang(de):is(h1,h2,h3,h4,h5,p,li) { hyphens: auto; overflow-wrap: anywhere }

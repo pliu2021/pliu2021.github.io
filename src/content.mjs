@@ -310,5 +310,299 @@ export const locales = {
       address: 'Adresse e-mail', copy: 'Copier l’adresse', copied: 'Adresse copiée', manual: 'Copier manuellement', openMail: 'Ouvrir la messagerie', close: 'Fermer'
     },
     back: 'Retour en haut'
+  },
+  ja: {
+    path: 'ja', name: 'Pengfei Liu', localeName: '日本語',
+    title: 'Pengfei Liu｜ADASプロジェクトリーダー・車両試験エンジニア',
+    description: 'ADASプロジェクトリーダー兼車両試験エンジニアのPengfei Liu。中国とフランスで工学を学び、BMWとルノーでADAS開発に従事。25か国での総走行距離は約20万km。',
+    skip: '本文へ', navLabel: 'メインナビゲーション', languageLabel: '表示言語',
+    nav: ['ホーム', '職歴', '学歴', '運転経験', 'お問い合わせ'],
+    menu: 'メニュー', mode: '認識モード', simulation: '車両検出デモ',
+    role: 'ADASプロジェクトリーダー / 車両試験エンジニア',
+    intro: '中国とフランスで工学を学び、BMWとルノーでADASの研究開発に従事。試作車の公道試験やサーキット走行を経験。',
+    workAction: '職歴を見る', contactAction: 'お問い合わせ',
+    stats: [['25', '運転した国の数'], ['113+', '運転した車種数'], ['≈200,000', '総走行距離（km）']],
+    experience: {
+      title: '職歴',
+      jobs: [
+        {
+          company: 'ARRK Engineering', role: 'ADASプロジェクトリーダー兼車両試験エンジニア', period: '2025年1月 — 2026年11月',
+          place: '北京 · BMWグループ研究開発センター',
+          body: 'ミュンヘンに本社を置く技術コンサルティング会社ARRKからBMWグループの北京研究開発センターに出向。中国でのADAS機能の開発・納入と実車検証を統括。',
+          points: [
+            ['BMWとMomentaのレベル2運転支援システム', 'BMWのノイエ・クラッセ向けに、エンドツーエンドモデルを採用したL2システムの開発全工程に参加。運転支援機能の一つで要件管理を担当し、納入まで開発・検証・不具合対応を調整。'],
+            ['BMW自社開発ADASの中国国内試験', '2027～2030年モデルのBMW Mとロールス・ロイスの一部車種の検証を含め、中国での全試験を統括。冬季・夏季の公道試験と耐久走行試験を計画・実施し、BMWの社内基準と中国の法規に沿ってデータ管理の適合性確認、分析、不具合対応を指揮。プロジェクトチームはBMW中国の副総裁に直接報告。'],
+            ['要件の仕様化', '要件チームを率いてテスト設計仕様書とテストケース仕様書を作成。'],
+            ['チーム運営', 'BMW中国のDriving Experience部門で外部スタッフ20名を管理し、各プロジェクトへの人員配置と日常業務の監督を担当。'],
+            ['BMW社内資格', '試験ドライバー資格（B0/B1、E0/E1）と高電圧作業資格（ELF / HV-1）を取得。']
+          ]
+        },
+        {
+          company: 'Renault', role: 'ADAS研究開発インターン', period: '2024年4月 — 2024年9月',
+          place: 'フランス・パリ',
+          body: 'ルノーのパリ研究開発本部で6か月間、カメラとLiDARの信号処理およびセンサーフュージョンのアルゴリズムを改良。公道試験、サプライヤーとのパラメーター調整、開発効率化ツールの作成、世界各地の研究開発チーム向けマニュアルの執筆を担当。業務ではフランス語と英語を使用。'
+        },
+        {
+          company: 'Orange', role: 'クラウドホスティングのコンサルティングプロジェクト（授業課題）', period: '2023年9月 — 2024年3月',
+          place: 'フランス海外領土 · リモート',
+          body: 'レユニオン島とマヨット島のクラウドホスティング市場調査を主導。各社の稼働率と性能を評価し、インフラ構成案とサービスレベル契約（SLA）を比較。戦略提言をまとめた報告書をOrangeに提出。業務言語はフランス語。'
+        },
+        {
+          company: 'Beijing Benz', role: 'デジタル化推進インターン', period: '2023年6月 — 2023年8月',
+          place: '北京ベンツ エンジン工場',
+          body: '社内の技術革新プロジェクトを率い、SQLを用いた独自の迅速対応ツールをフロントエンドからバックエンドまで開発。工場のインダストリー4.0施策の一環として、分散していた生産データを連携させ、業務効率と精度を向上。'
+        }
+      ]
+    },
+    education: {
+      title: '学歴',
+      schools: [
+        {
+          name: 'Centrale Nantes', place: 'フランス・ナント',
+          programs: [
+            {
+              degree: 'フランス国家認定技師号（総合工学）', date: '2022年9月 — 2024年12月',
+              tracks: [
+                ['推進システム', '内燃機関、水素自動車、電気自動車、ハイブリッド車、ゼロエミッション技術を専攻。バッテリー、電動モーター、熱管理のほか、航空機・船舶・ロケットの推進技術を学習。航空宇宙エンジン、タービンとノズル、数値流体力学、機械学習も履修。'],
+                ['国際ビジネス', '起業、経営、マーケティング、財務、法律、交渉、営業を履修。']
+              ]
+            },
+            { degree: '修士課程準備コース', date: '2021年9月 — 2022年6月', detail: 'プログラミング、ビッグデータ、データベース、建築構造設計、産業モデリング、ビジネスの基礎を履修。' }
+          ],
+          projectsTitle: '在学中のプロジェクト',
+          projects: [
+            ['bus', '水素燃料電池バス', '全長18mの連節路線バスについて、燃料の製造から走行までのCO₂排出量を評価。'],
+            ['truck', '合成燃料ハイブリッドトラック', 'ロッテルダムとマルセイユ間で合成燃料を使用する大型ハイブリッドトラックの輸送費とCO₂排出量を分析。'],
+            ['car', 'プジョー208のパワートレイン', 'GT-SuiteとSimcenter Amesimを用いて車両性能をシミュレーションし、最適化。']
+          ]
+        },
+        {
+          name: '吉林大学', place: '中国・長春',
+          programs: [{
+            degree: '工学学士', date: '2018年9月 — 2022年6月',
+            detail: 'フランスに1年間交換留学。',
+            activities: [
+              'クラス代表を務める',
+              [{ label: '吉林大学テレビ局', href: jluTV }, 'で取材チームを率いる'],
+              [{ label: 'Enactus', href: enactus }, 'のプロジェクトで起業と事業運営を初めて経験'],
+              '短編アート映画2作品を制作し、一般公開'
+            ]
+          }]
+        }
+      ]
+    },
+    qualifications: {
+      title: '運転経験と言語',
+      drivingTitle: '運転・車両試験',
+      driving: [
+        '中国のC1D運転免許を保有。複数の国で公道走行、試作車の運転、サーキット走行を経験。',
+        'BMW社内運転資格B0/B1、E0/E1を保有。緊急回避、ジムカーナ、ドリフト、サーキット走行の訓練を受講。',
+        '電気自動車の高電圧作業資格（ELF / HV-1）を保有。',
+        'BMWグループ研究開発センターの社内カートレースで優勝。'
+      ],
+      languagesTitle: '言語',
+      languages: [['中国語（普通話）', '母語'], ['英語', '上級・業務で使用'], ['フランス語', 'B2']]
+    },
+    contact: {
+      title: 'お問い合わせ', body: 'ADAS開発、車両試験、プロジェクト管理に関する採用や協業のご相談は、メールでご連絡ください。', email: 'メールを送る',
+      address: 'メールアドレス', copy: 'アドレスをコピー', copied: 'コピーしました', manual: '手動でコピー', openMail: 'メールアプリを開く', close: '閉じる'
+    },
+    back: 'ページ上部へ'
+  },
+  de: {
+    path: 'de', name: 'Pengfei Liu', localeName: 'Deutsch',
+    title: 'Pengfei Liu – ADAS-Projektleiter und Versuchsingenieur für Fahrzeuge',
+    description: 'Pengfei Liu, ADAS-Projektleiter und Versuchsingenieur für Fahrzeuge. Ingenieurstudium in China und Frankreich, ADAS-Entwicklung bei BMW und Renault, knapp 200.000 km in 25 Ländern gefahren.',
+    skip: 'Zum Inhalt', navLabel: 'Hauptnavigation', languageLabel: 'Sprache der Website',
+    nav: ['Start', 'Beruf', 'Studium', 'Fahrpraxis', 'Kontakt'],
+    menu: 'Menü', mode: 'Sensormodus', simulation: 'Demo zur Fahrzeugerkennung',
+    role: 'ADAS-Projektleiter / Versuchsingenieur für Fahrzeuge',
+    intro: 'Ingenieurstudium in China und Frankreich. ADAS-Forschung und -Entwicklung bei BMW und Renault, Straßenerprobung von Prototypen und Fahrpraxis auf Rennstrecken.',
+    workAction: 'Berufserfahrung', contactAction: 'Kontakt',
+    stats: [['25', 'Länder am Steuer'], ['113+', 'gefahrene Modelle'], ['≈200.000', 'gefahrene Kilometer']],
+    experience: {
+      title: 'Berufspraxis',
+      jobs: [
+        {
+          company: 'ARRK Engineering', role: 'ADAS-Projektleiter und Versuchsingenieur für Fahrzeuge', period: 'Jan. 2025 — Nov. 2026',
+          place: 'Peking · Forschungs- und Entwicklungszentrum der BMW Group',
+          body: 'Vom Münchner Ingenieurdienstleister ARRK an das Pekinger Entwicklungszentrum der BMW Group entsandt. Dort verantwortete ich die Umsetzung und Auslieferung von ADAS-Funktionen sowie die Fahrzeugvalidierung in China.',
+          points: [
+            ['Level-2-Fahrerassistenz von BMW und Momenta', 'Ich begleitete den gesamten Entwicklungszyklus des L2-Systems für die Neue Klasse von BMW auf Basis eines End-to-End-Modells. Für eine Fahrfunktion verantwortete ich das Anforderungsmanagement und koordinierte Entwicklung, Validierung und Fehlerbehebung bis zur Auslieferung.'],
+            ['Erprobung des BMW-eigenen ADAS-Systems in China', 'Ich leitete sämtliche Tests in China, darunter die Validierung ausgewählter Modelle von BMW M und Rolls-Royce der Modelljahre 2027 bis 2030. Ich plante und leitete Winter-, Sommer- und Dauerlauferprobungen auf der Straße und verantwortete Datenkonformität, Analyse und Fehlerbehebung nach BMW-Standards und chinesischen Vorschriften. Das Projektteam berichtete direkt an einen Vizepräsidenten von BMW China.'],
+            ['Anforderungsspezifikation', 'Ich leitete das Anforderungsteam bei der Erstellung von Testdesign- und Testfallspezifikationen.'],
+            ['Teamleitung', 'In der Abteilung Driving Experience von BMW China führte ich 20 externe Mitarbeitende, plante ihren Einsatz in den Projekten und betreute das Tagesgeschäft.'],
+            ['BMW-Qualifikationen', 'Ich erwarb die BMW-Fahrerqualifikationen für die Erprobung (B0/B1 und E0/E1) sowie die Qualifikationen für Hochvoltarbeiten (ELF / HV-1).']
+          ]
+        },
+        {
+          company: 'Renault', role: 'Praktikum in der ADAS-Forschung und -Entwicklung', period: 'Apr. 2024 — Sept. 2024',
+          place: 'Paris, Frankreich',
+          body: 'Während meines sechsmonatigen Praktikums in der Pariser Forschungs- und Entwicklungszentrale von Renault verbesserte ich die Verarbeitung von Kamera- und Lidarsignalen sowie Algorithmen zur Sensorfusion. Ich führte Straßenversuche durch, stimmte Parameter mit Zulieferern ab, entwickelte Werkzeuge für effizientere Abläufe und schrieb Handbücher für die weltweiten Entwicklungsteams. Arbeitssprachen waren Französisch und Englisch.'
+        },
+        {
+          company: 'Orange', role: 'Beratungsprojekt zum Cloud-Hosting · Studienprojekt', period: 'Sept. 2023 — März 2024',
+          place: 'Französische Überseegebiete · Remote',
+          body: 'Ich leitete eine Marktstudie zum Cloud-Hosting auf La Réunion und Mayotte. Ich verglich Verfügbarkeit und Leistung der Anbieter, bewertete Infrastrukturoptionen und Service-Level-Agreements (SLAs) und legte Orange einen Bericht mit strategischen Empfehlungen vor. Arbeitssprache war Französisch.'
+        },
+        {
+          company: 'Beijing Benz', role: 'Praktikum im Bereich Digitalisierung', period: 'Juni 2023 — Aug. 2023',
+          place: 'Motorenwerk von Beijing Benz',
+          body: 'Ich leitete ein internes Innovationsprojekt und entwickelte eine maßgeschneiderte SQL-Anwendung für schnelle Reaktionen im Betrieb, vom Backend bis zum Frontend. Im Rahmen der Industrie-4.0-Initiative des Werks verknüpfte ich zuvor getrennte Produktionsdatenquellen und verbesserte so Effizienz und Genauigkeit.'
+        }
+      ]
+    },
+    education: {
+      title: 'Studium',
+      schools: [
+        {
+          name: 'Centrale Nantes', place: 'Nantes, Frankreich',
+          programs: [
+            {
+              degree: 'Diplôme d’ingénieur im allgemeinen Ingenieurwesen', date: 'Sept. 2022 — Dez. 2024',
+              tracks: [
+                ['Antriebssysteme', 'Schwerpunkte waren Verbrennungsmotoren, Wasserstoff-, Batterie- und Hybridfahrzeuge sowie emissionsfreie Technologien. Das Studium umfasste Batterien, Elektromotoren und Thermomanagement sowie Flugzeug-, Schiffs- und Raketenantriebe. Weitere Fächer waren Luft- und Raumfahrttriebwerke, Turbinen und Düsen, numerische Strömungsmechanik und maschinelles Lernen.'],
+                ['Internationale Betriebswirtschaft', 'Unternehmensgründung, Management, Marketing, Finanzen, Recht, Verhandlungsführung und Vertrieb.']
+              ]
+            },
+            { degree: 'Vorbereitungsjahr für das Masterstudium', date: 'Sept. 2021 — Juni 2022', detail: 'Programmierung, Big Data, Datenbanken, Tragwerksplanung im Hochbau, industrielle Modellierung und betriebswirtschaftliche Grundlagen.' }
+          ],
+          projectsTitle: 'Studienprojekte',
+          projects: [
+            ['bus', 'Wasserstoffbus mit Brennstoffzelle', 'Ich bilanzierte die CO₂-Emissionen eines 18 Meter langen Stadtgelenkbusses von der Energiebereitstellung bis zum Fahrbetrieb.'],
+            ['truck', 'Hybrid-Lkw mit E-Fuels', 'Ich analysierte Transportkosten und CO₂-Emissionen eines schweren Hybrid-Lkw mit synthetischem Kraftstoff auf der Strecke Rotterdam–Marseille.'],
+            ['car', 'Antriebsstrang des Peugeot 208', 'Ich simulierte und optimierte die Fahrleistungen mit GT-Suite und Simcenter Amesim.']
+          ]
+        },
+        {
+          name: 'Jilin-Universität', place: 'Changchun, China',
+          programs: [{
+            degree: 'Bachelor of Engineering', date: 'Sept. 2018 — Juni 2022',
+            detail: 'Einjähriger Studienaufenthalt in Frankreich im Rahmen eines Austauschprogramms.',
+            activities: [
+              'Klassensprecher',
+              ['Leitung des Reporterteams bei ', { label: 'Jilin University TV', href: jluTV }],
+              ['Erste Erfahrungen in Unternehmensgründung und Betriebsführung durch Projekte von ', { label: 'Enactus', href: enactus }],
+              'Produktion und öffentliche Vorführung zweier künstlerischer Kurzfilme'
+            ]
+          }]
+        }
+      ]
+    },
+    qualifications: {
+      title: 'Fahrpraxis und Sprachen',
+      drivingTitle: 'Fahrpraxis und Fahrzeugerprobung',
+      driving: [
+        'Chinesischer Führerschein der Klasse C1D, Fahrpraxis auf öffentlichen Straßen, mit Prototypen und auf Rennstrecken in mehreren Ländern.',
+        'BMW-interne Fahrerqualifikationen B0/B1 und E0/E1. Training in Notmanövern, Gymkhana, Driften und Fahren auf Rennstrecken.',
+        'Qualifikationen für Hochvoltarbeiten an Elektrofahrzeugen (ELF / HV-1).',
+        'Sieger eines internen Kartrennens im Forschungs- und Entwicklungszentrum der BMW Group.'
+      ],
+      languagesTitle: 'Sprachen',
+      languages: [['Mandarin', 'Muttersprache'], ['Englisch', 'Fortgeschritten, Arbeitssprache'], ['Französisch', 'B2']]
+    },
+    contact: {
+      title: 'Kontakt', body: 'Für Stellenangebote oder eine Zusammenarbeit in der ADAS-Entwicklung, der Fahrzeugerprobung oder im Projektmanagement erreichen Sie mich per E-Mail.', email: 'E-Mail senden',
+      address: 'E-Mail-Adresse', copy: 'Adresse kopieren', copied: 'Kopiert', manual: 'Manuell kopieren', openMail: 'E-Mail-App öffnen', close: 'Schließen'
+    },
+    back: 'Nach oben'
+  },
+  es: {
+    path: 'es', name: 'Pengfei Liu', localeName: 'Español',
+    title: 'Pengfei Liu – Responsable de proyectos ADAS e ingeniero de pruebas de vehículos',
+    description: 'Pengfei Liu, responsable de proyectos ADAS e ingeniero de pruebas de vehículos. Formación en ingeniería en China y Francia, desarrollo de ADAS en BMW y Renault y casi 200.000 km al volante en 25 países.',
+    skip: 'Saltar al contenido', navLabel: 'Navegación principal', languageLabel: 'Idioma del sitio',
+    nav: ['Inicio', 'Experiencia', 'Formación', 'Conducción', 'Contacto'],
+    menu: 'Menú', mode: 'Modo de percepción', simulation: 'Demostración de detección de vehículos',
+    role: 'Responsable de proyectos ADAS / Ingeniero de pruebas de vehículos',
+    intro: 'Formación en ingeniería en China y Francia. I+D de ADAS en BMW y Renault, pruebas de prototipos en carretera y conducción en circuito.',
+    workAction: 'Experiencia', contactAction: 'Contacto',
+    stats: [['25', 'países al volante'], ['113+', 'modelos conducidos'], ['≈200.000', 'kilómetros recorridos']],
+    experience: {
+      title: 'Experiencia',
+      jobs: [
+        {
+          company: 'ARRK Engineering', role: 'Responsable de proyectos ADAS e ingeniero de pruebas de vehículos', period: 'Ene 2025 — Nov 2026',
+          place: 'Pekín · Centro de I+D de BMW Group',
+          body: 'La consultora de ingeniería ARRK, con sede en Múnich, me destinó al centro de I+D de BMW Group en Pekín para dirigir la entrega de funciones ADAS y la validación de vehículos en China.',
+          points: [
+            ['Asistencia a la conducción de nivel 2 de BMW y Momenta', 'Participé en todo el ciclo de desarrollo del sistema L2 de la Neue Klasse de BMW, basado en un modelo de extremo a extremo. Gestioné los requisitos de una función de conducción y coordiné su desarrollo, validación y resolución de incidencias hasta la entrega.'],
+            ['Pruebas en China del sistema ADAS propio de BMW', 'Dirigí todas las pruebas en China, incluida la validación de determinados modelos de BMW M y Rolls-Royce de los años 2027 a 2030. Planifiqué y ejecuté pruebas en carretera de invierno, verano y resistencia. Supervisé el cumplimiento normativo en materia de datos, el análisis y la resolución de defectos conforme a los estándares de BMW y la normativa china. El equipo del proyecto respondía directamente ante un vicepresidente de BMW China.'],
+            ['Especificación de requisitos', 'Dirigí al equipo de requisitos en la redacción de las especificaciones de diseño de pruebas y de casos de prueba.'],
+            ['Gestión de equipos', 'Dirigí a 20 profesionales externos en el departamento Driving Experience de BMW China, asigné personal a los proyectos y supervisé el trabajo diario.'],
+            ['Acreditaciones de BMW', 'Obtuve las acreditaciones de BMW para pilotos de pruebas (B0/B1 y E0/E1) y para trabajos de alta tensión (ELF / HV-1).']
+          ]
+        },
+        {
+          company: 'Renault', role: 'Prácticas en I+D de ADAS', period: 'Abr 2024 — Sep 2024',
+          place: 'París, Francia',
+          body: 'Durante seis meses de prácticas en la sede de I+D de Renault en París, mejoré el procesamiento de señales de cámaras y lidar y los algoritmos de fusión de sensores. Realicé pruebas en carretera, calibré parámetros con proveedores, desarrollé herramientas para agilizar el desarrollo y redacté manuales para los equipos de I+D de todo el mundo. Trabajé en francés e inglés.'
+        },
+        {
+          company: 'Orange', role: 'Consultoría sobre alojamiento en la nube · Proyecto académico', period: 'Sep 2023 — Mar 2024',
+          place: 'Territorios franceses de ultramar · En remoto',
+          body: 'Dirigí un estudio de mercado sobre alojamiento en la nube en Reunión y Mayotte. Evalué la disponibilidad y el rendimiento de los proveedores, comparé opciones de infraestructura y acuerdos de nivel de servicio (SLA) y entregué a Orange un informe con recomendaciones estratégicas. Trabajé en francés.'
+        },
+        {
+          company: 'Beijing Benz', role: 'Prácticas en digitalización', period: 'Jun 2023 — Ago 2023',
+          place: 'Planta de motores de Beijing Benz',
+          body: 'Dirigí un proyecto interno de innovación y desarrollé tanto la interfaz como el servidor de una herramienta de respuesta rápida a medida basada en SQL. Integré fuentes de datos de producción antes aisladas para mejorar la eficiencia y la precisión dentro de la iniciativa de Industria 4.0 de la planta.'
+        }
+      ]
+    },
+    education: {
+      title: 'Formación',
+      schools: [
+        {
+          name: 'Centrale Nantes', place: 'Nantes, Francia',
+          programs: [
+            {
+              degree: 'Diplôme d’ingénieur en Ingeniería General', date: 'Sep 2022 — Dic 2024',
+              tracks: [
+                ['Sistemas de propulsión', 'Estudié motores de combustión interna, vehículos de hidrógeno, eléctricos de batería e híbridos y tecnologías de cero emisiones. La formación abarcó baterías, motores eléctricos, gestión térmica y propulsión de aviones, barcos y cohetes. También cursé asignaturas de motores aeroespaciales, turbinas y toberas, dinámica de fluidos computacional y aprendizaje automático.'],
+                ['Negocios internacionales', 'Emprendimiento, gestión, marketing, finanzas, derecho, negociación y ventas.']
+              ]
+            },
+            { degree: 'Curso preparatorio para el máster', date: 'Sep 2021 — Jun 2022', detail: 'Programación, macrodatos, bases de datos, diseño estructural de edificios, modelado industrial y fundamentos de gestión empresarial.' }
+          ],
+          projectsTitle: 'Proyectos académicos',
+          projects: [
+            ['bus', 'Autobús de pila de combustible de hidrógeno', 'Evalué las emisiones de carbono de un autobús urbano articulado de 18 metros desde la producción del combustible hasta su uso en el vehículo.'],
+            ['truck', 'Camión híbrido con combustible sintético', 'Analicé los costes de transporte y las emisiones de carbono de un camión pesado híbrido con combustible sintético entre Róterdam y Marsella.'],
+            ['car', 'Grupo motopropulsor del Peugeot 208', 'Simulé y optimicé las prestaciones del vehículo con GT-Suite y Simcenter Amesim.']
+          ]
+        },
+        {
+          name: 'Universidad de Jilin', place: 'Changchun, China',
+          programs: [{
+            degree: 'Grado en Ingeniería', date: 'Sep 2018 — Jun 2022',
+            detail: 'Completé un año de intercambio en Francia.',
+            activities: [
+              'Fui delegado de clase',
+              ['Dirigí el equipo de reporteros de ', { label: 'Jilin University TV', href: jluTV }],
+              ['Adquirí mi primera experiencia en emprendimiento y gestión empresarial a través de proyectos de ', { label: 'Enactus', href: enactus }],
+              'Produje dos cortometrajes artísticos y los proyecté en público'
+            ]
+          }]
+        }
+      ]
+    },
+    qualifications: {
+      title: 'Conducción e idiomas',
+      drivingTitle: 'Conducción y pruebas de vehículos',
+      driving: [
+        'Permiso de conducir chino C1D y experiencia de conducción en carretera, con prototipos y en circuito en varios países.',
+        'Acreditaciones internas de conducción de BMW B0/B1 y E0/E1. Formación en maniobras de emergencia, gymkhana, derrape controlado y conducción en circuito.',
+        'Acreditaciones para trabajos de alta tensión en vehículos eléctricos (ELF / HV-1).',
+        'Gané una carrera interna de karting en el centro de I+D de BMW Group.'
+      ],
+      languagesTitle: 'Idiomas',
+      languages: [['Chino mandarín', 'Lengua materna'], ['Inglés', 'Avanzado, idioma de trabajo'], ['Francés', 'B2']]
+    },
+    contact: {
+      title: 'Contacto', body: 'Para ofertas de empleo o propuestas de colaboración en desarrollo de ADAS, pruebas de vehículos o gestión de proyectos, escríbeme por correo electrónico.', email: 'Enviar correo',
+      address: 'Correo electrónico', copy: 'Copiar dirección', copied: 'Copiada', manual: 'Copiar manualmente', openMail: 'Abrir aplicación de correo', close: 'Cerrar'
+    },
+    back: 'Volver arriba'
   }
 };
