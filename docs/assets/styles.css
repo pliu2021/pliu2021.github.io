@@ -46,11 +46,11 @@ main:focus-visible { outline-offset: -3px }
   z-index: 5;
   --overhang: clamp(16px, 2vw, 32px);
 }
-.nav, .mode {
+.nav, .mode, .guide .header-inner {
   --glass: rgb(13 20 29 / 54%);
   --rim: 0 8px 26px #02071030, inset 0 1px #ffffff36, inset 0 -1px #ffffff0d;
 }
-.nav.compact, .nav.expanded { --glass: rgb(12 17 24 / 78%) }
+.nav.compact, .nav.expanded, .language-options, .nav:has(.more-languages[open]) { --glass: rgb(12 17 24 / 78%) }
 .nav .header-inner { position: relative; isolation: isolate }
 .nav-glass {
   position: absolute;
@@ -59,21 +59,21 @@ main:focus-visible { outline-offset: -3px }
   border-radius: 999px;
   pointer-events: none;
 }
-.nav-glass, .mode, .expanded .site-nav {
+.nav-glass, .mode, .expanded .site-nav, .language-options {
   background: linear-gradient(165deg, #ffffff1f, #ffffff04 48%, #ffffff0d), #151a21;
   border: 1px solid #ffffff30;
   box-shadow: var(--rim);
   transition: background-color .25s;
 }
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .nav-glass, .mode, .expanded .site-nav {
+  .nav-glass, .mode, .expanded .site-nav, .language-options {
     background-color: var(--glass);
     -webkit-backdrop-filter: blur(var(--glass-blur, 2px)) saturate(155%);
     backdrop-filter: blur(var(--glass-blur, 2px)) saturate(155%);
   }
 }
 @media (prefers-reduced-transparency: reduce) {
-  .nav-glass, .mode, .expanded .site-nav { background: #151a21 }
+  .nav-glass, .mode, .expanded .site-nav, .language-options { background: #151a21 }
 }
 .nav-glass, .mode {
   --glass-blur: 1px;
@@ -84,7 +84,7 @@ main:focus-visible { outline-offset: -3px }
   border-color: #ffffff24;
   box-shadow: inset 0 1px 3px #0002;
 }
-.nav .language-switch a[aria-current] {
+.nav .language-switch > a[aria-current] {
   background-image: linear-gradient(#ffffff30, transparent 80%);
 }
 .header-inner, .language-switch, .site-nav, .brand, .header-inner a {
@@ -107,8 +107,8 @@ main:focus-visible { outline-offset: -3px }
   font-size: 15px;
   white-space: nowrap;
 }
-.site-nav a { position: relative; font-weight: 500; letter-spacing: .02em }
-.site-nav a::after {
+:is(.site-nav, .language-options) a { position: relative; font-weight: 500; letter-spacing: .02em }
+:is(.site-nav, .language-options) a::after {
   content: "";
   position: absolute;
   inset: auto 0 3px;
@@ -118,7 +118,7 @@ main:focus-visible { outline-offset: -3px }
   transform: scaleX(0);
   transition: transform .25s var(--ease);
 }
-.site-nav a:hover::after, .site-nav [aria-current]::after { transform: scaleX(1) }
+:is(.site-nav, .language-options) a:is(:hover, [aria-current])::after { transform: scaleX(1) }
 .language-switch {
   --inset: 4px;
   border: 1px solid #ffffff50;
@@ -128,7 +128,7 @@ main:focus-visible { outline-offset: -3px }
   font-weight: 600;
   white-space: nowrap;
 }
-.language-switch a {
+.language-switch > a {
   justify-content: center;
   min-width: 50px;
   padding: 0 10px;
@@ -137,9 +137,9 @@ main:focus-visible { outline-offset: -3px }
   background-clip: padding-box;
   transition: background-color .18s, color .18s;
 }
-.language-switch a:hover { background-color: #ffffff24 }
-.language-switch a[aria-current] { background-color: var(--orange); color: #080808 }
-.language-switch a:focus-visible { outline-offset: 0 }
+.language-switch > a:hover { background-color: #ffffff24 }
+.language-switch > a[aria-current] { background-color: var(--orange); color: #080808 }
+.language-switch > a:focus-visible { outline-offset: 0 }
 .language-switch .short { display: none }
 .menu { display: none }
 
@@ -400,9 +400,6 @@ html:has(.contact-dialog[open]) { overflow: hidden }
   .landscape { background: #101721 }
   .frame { mask-image: linear-gradient(transparent, black 8%, black 92%, transparent) }
 }
-@media (min-width: 761px) {
-  .expanded .site-nav { background: none; border: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none }
-}
 @media (min-width: 761px) and (max-width: 1240px) {
   .site-nav { position: static; transform: none }
 }
@@ -419,7 +416,7 @@ html:has(.contact-dialog[open]) { overflow: hidden }
 @media (max-width: 940px) {
   .site-nav { gap: 16px; font-size: 13px; left: 46% }
   .language-switch { font-size: 13px }
-  .language-switch a { padding-inline: 7px }
+  .language-switch > a { padding-inline: 7px }
   .split { grid-template-columns: 1fr; gap: 40px }
   .work-head { position: static }
   .perception { width: min(100%,540px); margin: -26px auto -28px; justify-self: center }
@@ -457,10 +454,26 @@ html:has(.contact-dialog[open]) { overflow: hidden }
   .site-nav { position: static; transform: none }
 }
 @media (min-width: 761px) and (max-width: 940px), (max-width: 399px) {
-  .language-switch a { min-width: 40px; padding-inline: 5px }
+  .language-switch > a { min-width: 40px; padding-inline: 5px }
   .language-switch .full { display: none }
   .language-switch .short { display: inline }
 }
+.language-options, .expanded .site-nav {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: calc(-1 * var(--overhang, 12px));
+  border-radius: 26px;
+  padding: 8px 22px;
+  max-height: calc(100svh - var(--nav) - 16px);
+  overflow: auto;
+}
+.language-options { min-width: 176px }
+.language-options a, .expanded .site-nav a {
+  font-size: 19px;
+  min-height: 56px;
+  width: 100%;
+}
+.language-options a::after, .expanded .site-nav a::after { right: auto; width: 28px }
 @media (max-width: 760px) {
   :root { --nav: 64px; --gut: clamp(20px,6.1vw,36px) }
   .nav { --overhang: 12px }
@@ -468,10 +481,9 @@ html:has(.contact-dialog[open]) { overflow: hidden }
   .menu { display: grid; width: 44px; height: 44px; place-content: center; margin: 0 -10px 0 12px }
   .menu .icon { width: 23px; height: 23px }
   .language-switch { margin-left: auto }
-  .site-nav { display: none; position: absolute; inset: calc(var(--nav) + 4px) calc(-1 * var(--overhang)) auto; transform: none; border-radius: 26px; padding: 8px 22px }
-  .expanded .site-nav { display: block; max-height: calc(100svh - var(--nav) - 16px); overflow: auto }
-  .expanded .site-nav a { font-size: 19px; min-height: 56px; width: 100% }
-  .expanded .site-nav a::after { right: auto; width: 28px }
+  .site-nav { display: none; transform: none }
+  .expanded .site-nav { display: block }
+  .language-options, .site-nav { left: calc(-1 * var(--overhang, 12px)) }
   .expanded .menu .icon { transform: rotate(90deg) }
   .hero-text { padding-top: clamp(32px,5svh,54px) }
   .kicker { font-size: 15px; gap: 12px }
@@ -589,7 +601,6 @@ html:has(.contact-dialog[open]) { overflow: hidden }
 :lang(de):is(h1,h2,h3,h4,h5,p,li) { hyphens: auto; overflow-wrap: anywhere }
 
 .guide .header-inner { position: relative; z-index: 1 }
-.more-languages { position: relative }
 .more-languages summary {
   flex-direction: row;
   align-items: center;
@@ -617,18 +628,6 @@ html:has(.contact-dialog[open]) { overflow: hidden }
   transform: translateY(-2px) rotate(45deg);
 }
 .more-languages[open] summary::after { transform: translateY(2px) rotate(225deg); color: inherit }
-.language-options {
-  position: absolute;
-  right: 0;
-  top: calc(100% + 10px);
-  padding: 5px;
-  min-width: 138px;
-  border: 1px solid var(--line);
-  border-radius: 22px;
-  background: #151a21;
-  box-shadow: 0 8px 26px #02071055;
-}
-.language-options a { border-radius: 999px; justify-content: start; padding-inline: 14px }
 .translation-note { display: block; margin-top: 10px; font-size: 12px; line-height: 1.5; color: #bec4ca; max-width: 62ch }
 @media (max-width: 399px) {
   .menu { margin-left: 4px }

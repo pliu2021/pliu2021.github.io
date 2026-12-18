@@ -10,6 +10,7 @@ function setMenu(open) {
   header.classList.toggle('expanded', open);
   menu.setAttribute('aria-expanded', String(open));
 }
+matchMedia('(max-width: 760px)').addEventListener('change', () => setMenu(false));
 menu.addEventListener('click', event => {
   const opening = !header.classList.contains('expanded');
   setMenu(opening);
