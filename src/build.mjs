@@ -67,12 +67,48 @@ function languageLinks(lang, root, filename = '') {
           </details>`;
 }
 
+// Both deployments publish the same files. Keep every search URL on GitHub Pages.
+function canonical(page, file = '') {
+  return site + (page.path ? page.path + '/' : '') + file;
+}
+
+function searchLinks(page, file = '') {
+  const versions = { ...locales, 'x-default': locales['zh-CN'] };
+  return [
+    `<link rel="canonical" href="${canonical(page, file)}">`,
+    ...Object.entries(versions).map(([code, locale]) =>
+      `<link rel="alternate" hreflang="${code}" href="${canonical(locale, file)}">`
+    )
+  ].join('\n  ');
+}
+
+function profileData(lang, page) {
+  const names = new Set(Object.values(locales).map(locale => locale.name));
+  names.delete(page.name);
+  const profile = {
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    url: canonical(page),
+    inLanguage: lang,
+    name: page.title,
+    description: page.description,
+    mainEntity: {
+      '@type': 'Person',
+      '@id': site + '#person',
+      name: page.name,
+      alternateName: [...names],
+      jobTitle: page.role,
+      url: site,
+      sameAs: [github],
+      knowsAbout: ['ADAS', 'Vehicle testing', 'Driver assistance system validation']
+    }
+  };
+  return JSON.stringify(profile, null, 2).replaceAll('<', '\\u003c');
+}
+
 function renderPage(lang, page) {
   const root = page.path ? '../' : './';
-  const pageUrl = new URL(page.path ? page.path + '/' : './', site);
-  const links = Object.entries(locales).map(([code, locale]) =>
-    `<link rel="alternate" hreflang="${code}" href="${site}${locale.path ? locale.path + '/' : ''}">`
-  ).join('\n  ');
+  const verification = page.path ? '' : '\n  <meta name="google-site-verification" content="lpTDiGlbfwCmDmzYUKfWckI76BESUoHNRqNrmM5K02s" />';
   if (page.nav.length !== anchors.length) throw new Error('Incomplete navigation for ' + lang);
   const siteNavigation = page.nav.map((label, index) =>
     `<a href="#${anchors[index]}">${escape(label)}</a>`
@@ -167,13 +203,12 @@ function renderPage(lang, page) {
   <meta name="page-type" content="product">
   <meta name="site-kind" content="tech">
   <title>${escape(page.title)}</title>
-  <link rel="canonical" href="${pageUrl}">
-  ${links}
-  <link rel="alternate" hreflang="x-default" href="${site}">
+  ${searchLinks(page)}${verification}
+  <script type="application/ld+json">${profileData(lang, page)}</script>
   <meta property="og:type" content="website">
   <meta property="og:title" content="${escape(page.title)}">
   <meta property="og:description" content="${escape(page.description)}">
-  <meta property="og:url" content="${pageUrl}">
+  <meta property="og:url" content="${canonical(page)}">
   <meta property="og:image" content="${site}assets/alpine.webp">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="${asset('mark.svg')}">
@@ -336,7 +371,7 @@ function renderGuide(lang, page) {
   const guide = guides[lang];
   const root = page.path ? '../' : './';
   const asset = name => root + assets[name];
-  const url = locale => site + (locale.path ? locale.path + '/' : '') + 'bmw.html';
+  const title = escape(page.name + ' | BMW · ' + guide.title);
   const back = `<a class="guide-link" href="./#driving">${icon('right')}${escape(guide.back)}</a>`;
   const rows = Object.entries(guide.entries).map(([code, entry]) => {
     return `<section class="qualification" id="${code}" aria-labelledby="heading-${code}">
@@ -359,18 +394,15 @@ function renderGuide(lang, page) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>${escape(page.name)} | ${escape(guide.title)}</title>
+  <title>${title}</title>
   <meta name="description" content="${escape(guide.intro)}">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="${escape(page.name)} | ${escape(guide.title)}">
+  <meta property="og:title" content="${title}">
   <meta property="og:description" content="${escape(guide.intro)}">
-  <meta property="og:url" content="${url(page)}">
+  <meta property="og:url" content="${canonical(page, 'bmw.html')}">
   <meta property="og:image" content="${site}assets/circuit.webp">
-  <link rel="canonical" href="${url(page)}">
-  ${Object.entries(locales).map(([code, locale]) =>
-    `<link rel="alternate" hreflang="${code}" href="${url(locale)}">`
-  ).join('\n  ')}
-  <link rel="alternate" hreflang="x-default" href="${site}bmw.html">
+  <meta name="twitter:card" content="summary_large_image">
+  ${searchLinks(page, 'bmw.html')}
   <link rel="icon" type="image/svg+xml" href="${asset('mark.svg')}">
   <link rel="stylesheet" href="${asset('styles.css')}">
   <link rel="stylesheet" href="${asset('qualifications.css')}">
@@ -430,3 +462,13 @@ for (const [lang, page] of Object.entries(locales)) {
   await writeFile(new URL('bmw.html', folder), renderGuide(lang, page));
 }
 if (reviewed.length) await writeFile(reviewFile, JSON.stringify(reviews, null, 2) + '\n');
+
+const urls = Object.values(locales).flatMap(page => [canonical(page), canonical(page, 'bmw.html')]);
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map(url => `  <url><loc>${escape(url)}</loc></url>`).join('\n')}
+</urlset>
+`;
+await writeFile(new URL('../docs/sitemap.xml', import.meta.url), sitemap);
+await writeFile(new URL('../docs/robots.txt', import.meta.url),
+  `User-agent: *\nAllow: /\n\nSitemap: ${site}sitemap.xml\n`);

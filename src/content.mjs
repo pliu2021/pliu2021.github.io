@@ -5,8 +5,8 @@ const bjmun = 'https://www.yuque.com/bjmun-public';
 export const locales = {
   'zh-CN': {
     path: '', name: '刘鹏飞', localeName: '简体中文',
-    title: '刘鹏飞｜自动驾驶项目主管与实车测试工程师',
-    description: '刘鹏飞，中法工程教育背景，具备宝马与雷诺辅助驾驶研发经验。参与 BMW–Momenta L2 级辅助驾驶全周期开发，累计驾驶约 20 万公里，覆盖 25 个国家。',
+    title: '刘鹏飞 Pengfei Liu｜ADAS 自动驾驶项目主管与实车测试工程师',
+    description: '刘鹏飞（Pengfei Liu），自动驾驶项目主管与实车测试工程师。曾参与宝马与雷诺的 ADAS 研发，负责 BMW–Momenta L2 辅助驾驶项目中一项行车功能的需求管理，协调开发与验证。',
     skip: '跳到正文', navLabel: '主导航', languageLabel: '网站语言',
     nav: ['首页', '工作经历', '教育背景', '驾驶资质', '联系方式'],
     menu: '菜单', mode: '感知模式', simulation: '车辆检测模拟',
@@ -112,7 +112,7 @@ export const locales = {
   en: {
     path: 'en', name: 'Pengfei Liu', localeName: 'English',
     title: 'Pengfei Liu | ADAS Project Lead & Vehicle Test Engineer',
-    description: 'Pengfei Liu, ADAS project lead and vehicle test engineer. Engineering education in China and France, ADAS development at BMW and Renault, and nearly 200,000 km driven across 25 countries.',
+    description: 'Pengfei Liu is an ADAS project lead and vehicle test engineer with experience at BMW and Renault, including work on BMW–Momenta Level 2 driver assistance.',
     skip: 'Skip to content', navLabel: 'Main navigation', languageLabel: 'Site language',
     nav: ['Home', 'Experience', 'Education', 'Driving', 'Contact'],
     menu: 'Menu', mode: 'Perception mode', simulation: 'Vehicle detection demo',
@@ -209,8 +209,8 @@ export const locales = {
   },
   fr: {
     path: 'fr', name: 'Pengfei Liu', localeName: 'Français',
-    title: 'Pengfei Liu | Chef de projet ADAS et ingénieur essais véhicule',
-    description: 'Pengfei Liu, chef de projet ADAS et ingénieur essais véhicule. Formation en Chine et en France, R&D chez BMW et Renault et près de 200 000 km parcourus dans 25 pays.',
+    title: 'Pengfei Liu | Chef de projet ADAS et ingénieur d’essais automobiles',
+    description: 'Pengfei Liu, chef de projet ADAS et ingénieur d’essais, a travaillé chez BMW et Renault, notamment sur l’aide à la conduite de niveau 2 de BMW et Momenta.',
     skip: 'Aller au contenu', navLabel: 'Navigation principale', languageLabel: 'Langue du site',
     nav: ['Accueil', 'Expérience', 'Formation', 'Conduite', 'Contact'],
     menu: 'Menu', mode: 'Mode perception', simulation: 'Simulation de détection',
@@ -314,7 +314,7 @@ export const locales = {
   ja: {
     path: 'ja', name: 'Pengfei Liu', localeName: '日本語',
     title: 'Pengfei Liu｜ADASプロジェクトリーダー・車両試験エンジニア',
-    description: 'ADASプロジェクトリーダー兼車両試験エンジニアのPengfei Liu。中国とフランスで工学を学び、BMWとルノーでADAS開発に従事。25か国での総走行距離は約20万km。',
+    description: 'ADASプロジェクトリーダー兼車両試験エンジニアのPengfei Liu。BMWとルノーで運転支援システムの開発に携わり、BMWとMomentaのレベル2運転支援プロジェクトで機能の要件管理と検証の調整を担当。',
     skip: '本文へ', navLabel: 'メインナビゲーション', languageLabel: '表示言語',
     nav: ['ホーム', '職歴', '学歴', '運転経験', 'お問い合わせ'],
     menu: 'メニュー', mode: '認識モード', simulation: '車両検出デモ',
@@ -411,8 +411,8 @@ export const locales = {
   },
   de: {
     path: 'de', name: 'Pengfei Liu', localeName: 'Deutsch',
-    title: 'Pengfei Liu – ADAS-Projektleiter und Versuchsingenieur für Fahrzeuge',
-    description: 'Pengfei Liu, ADAS-Projektleiter und Versuchsingenieur für Fahrzeuge. Ingenieurstudium in China und Frankreich, ADAS-Entwicklung bei BMW und Renault, knapp 200.000 km in 25 Ländern gefahren.',
+    title: 'Pengfei Liu – ADAS-Projektleiter und Versuchsingenieur',
+    description: 'Pengfei Liu, ADAS-Projektleiter und Versuchsingenieur, war bei BMW und Renault tätig und arbeitete an der Level-2-Fahrerassistenz von BMW und Momenta mit.',
     skip: 'Zum Inhalt', navLabel: 'Hauptnavigation', languageLabel: 'Sprache der Website',
     nav: ['Start', 'Beruf', 'Studium', 'Fahrpraxis', 'Kontakt'],
     menu: 'Menü', mode: 'Sensormodus', simulation: 'Demo zur Fahrzeugerkennung',
@@ -509,8 +509,8 @@ export const locales = {
   },
   es: {
     path: 'es', name: 'Pengfei Liu', localeName: 'Español',
-    title: 'Pengfei Liu – Responsable de proyectos ADAS e ingeniero de pruebas de vehículos',
-    description: 'Pengfei Liu, responsable de proyectos ADAS e ingeniero de pruebas de vehículos. Formación en ingeniería en China y Francia, desarrollo de ADAS en BMW y Renault y casi 200.000 km al volante en 25 países.',
+    title: 'Pengfei Liu – Responsable de proyectos ADAS e ingeniero de pruebas',
+    description: 'Pengfei Liu, responsable de proyectos ADAS e ingeniero de pruebas, trabajó en BMW y Renault y participó en el desarrollo del sistema de nivel 2 de BMW y Momenta.',
     skip: 'Saltar al contenido', navLabel: 'Navegación principal', languageLabel: 'Idioma del sitio',
     nav: ['Inicio', 'Experiencia', 'Formación', 'Conducción', 'Contacto'],
     menu: 'Menú', mode: 'Modo de percepción', simulation: 'Demostración de detección de vehículos',
@@ -607,8 +607,8 @@ export const locales = {
   },
   'zh-Hant': {
     path: 'zh-hant', name: '劉鵬飛', localeName: '繁體中文',
-    title: '劉鵬飛｜ADAS 專案主管與實車測試工程師',
-    description: '劉鵬飛，ADAS 專案主管兼實車測試工程師。曾在中國與法國接受工程教育，參與 BMW 與雷諾的先進駕駛輔助系統研發，累計在 25 個國家行駛近 20 萬公里。',
+    title: '劉鵬飛 Pengfei Liu｜ADAS 專案主管與實車測試工程師',
+    description: '劉鵬飛（Pengfei Liu），ADAS 專案主管兼實車測試工程師。曾參與 BMW 與雷諾的駕駛輔助系統研發，在 BMW–Momenta L2 專案中負責一項行車功能的需求管理，協調開發與驗證。',
     skip: '跳至主要內容', navLabel: '主導覽列', languageLabel: '網站語言',
     nav: ['首頁', '工作經歷', '教育背景', '駕駛資格', '聯絡方式'],
     menu: '選單', mode: '感知模式', simulation: '車輛偵測示範',
@@ -705,8 +705,8 @@ export const locales = {
   },
   it: {
     path: 'it', name: 'Pengfei Liu', localeName: 'Italiano',
-    title: 'Pengfei Liu – Responsabile di progetti ADAS e ingegnere di collaudo veicoli',
-    description: 'Pengfei Liu, responsabile di progetti ADAS e ingegnere di collaudo veicoli. Studi di ingegneria in Cina e Francia, sviluppo di sistemi ADAS in BMW e Renault e quasi 200.000 km percorsi in 25 paesi.',
+    title: 'Pengfei Liu – Responsabile di progetti ADAS e ingegnere di collaudo',
+    description: 'Pengfei Liu, responsabile di progetti ADAS e ingegnere di collaudo, ha lavorato in BMW e Renault e ha contribuito al sistema di livello 2 di BMW e Momenta.',
     skip: 'Vai al contenuto', navLabel: 'Navigazione principale', languageLabel: 'Lingua del sito',
     nav: ['Home', 'Esperienza', 'Formazione', 'Guida', 'Contatti'],
     menu: 'Menu', mode: 'Modalità percezione', simulation: 'Dimostrazione del rilevamento dei veicoli',
@@ -804,7 +804,7 @@ export const locales = {
   sv: {
     path: 'sv', name: 'Pengfei Liu', localeName: 'Svenska',
     title: 'Pengfei Liu – Projektledare för ADAS och provningsingenjör för fordon',
-    description: 'Pengfei Liu, projektledare för ADAS och provningsingenjör för fordon. Ingenjörsutbildning i Kina och Frankrike, ADAS-utveckling på BMW och Renault och närmare 200 000 km bakom ratten i 25 länder.',
+    description: 'Pengfei Liu är projektledare inom ADAS och provningsingenjör med erfarenhet från BMW och Renault. Han har arbetat med BMW:s och Momentas förarstöd på nivå 2.',
     skip: 'Hoppa till innehållet', navLabel: 'Huvudmeny', languageLabel: 'Webbplatsens språk',
     nav: ['Start', 'Erfarenhet', 'Utbildning', 'Körning', 'Kontakt'],
     menu: 'Meny', mode: 'Perceptionsläge', simulation: 'Demonstration av fordonsdetektering',
