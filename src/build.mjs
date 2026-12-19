@@ -108,7 +108,9 @@ function profileData(lang, page) {
 
 function renderPage(lang, page) {
   const root = page.path ? '../' : './';
-  const verification = page.path ? '' : '\n  <meta name="google-site-verification" content="lpTDiGlbfwCmDmzYUKfWckI76BESUoHNRqNrmM5K02s" />';
+  const verification = page.path ? '' : `
+  <meta name="google-site-verification" content="lpTDiGlbfwCmDmzYUKfWckI76BESUoHNRqNrmM5K02s" />
+  <meta name="msvalidate.01" content="CCBEA8DB993E5073A897D5BE31BCC30D" />`;
   if (page.nav.length !== anchors.length) throw new Error('Incomplete navigation for ' + lang);
   const siteNavigation = page.nav.map((label, index) =>
     `<a href="#${anchors[index]}">${escape(label)}</a>`
