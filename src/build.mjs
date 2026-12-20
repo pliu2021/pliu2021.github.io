@@ -110,6 +110,7 @@ function renderPage(lang, page) {
   const root = page.path ? '../' : './';
   const verification = page.path ? '' : `
   <meta name="google-site-verification" content="lpTDiGlbfwCmDmzYUKfWckI76BESUoHNRqNrmM5K02s" />
+  <meta name="google-site-verification" content="AiQ0878-uzwft4OLBVIVpm_91F5yw6C1phqP7uA_Uq4" />
   <meta name="msvalidate.01" content="CCBEA8DB993E5073A897D5BE31BCC30D" />`;
   if (page.nav.length !== anchors.length) throw new Error('Incomplete navigation for ' + lang);
   const siteNavigation = page.nav.map((label, index) =>
