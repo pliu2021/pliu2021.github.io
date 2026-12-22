@@ -475,3 +475,36 @@ ${urls.map(url => `  <url><loc>${escape(url)}</loc></url>`).join('\n')}
 await writeFile(new URL('../docs/sitemap.xml', import.meta.url), sitemap);
 await writeFile(new URL('../docs/robots.txt', import.meta.url),
   `User-agent: *\nAllow: /\n\nSitemap: ${site}sitemap.xml\n`);
+
+const pages = Object.values(locales);
+const llms = `# Pengfei Liu (刘鹏飞)
+
+> ${locales.en.description}
+
+## Professional profile
+
+${pages.map(page => `- [${page.title}](${canonical(page)})`).join('\n')}
+
+## BMW qualifications
+
+${Object.entries(locales).map(([lang, page]) => `- [${guides[lang].title}](${canonical(page, 'bmw.html')})`).join('\n')}
+`;
+await writeFile(new URL('../docs/llms.txt', import.meta.url), llms);
+
+const manifest = {
+  specVersion: '0.91',
+  entries: [{
+    identifier: 'urn:air:pliu2021.github.io:profile',
+    displayName: 'Pengfei Liu — ADAS engineering profile',
+    type: 'application/json',
+    url: site + 'profile.json',
+    representativeQueries: [
+      'What is Pengfei Liu’s experience in ADAS engineering?',
+      'Where can I find Pengfei Liu’s vehicle testing qualifications?'
+    ]
+  }]
+};
+await writeFile(new URL('../docs/profile.json', import.meta.url), profileData('en', locales.en) + '\n');
+const wellKnown = new URL('../docs/.well-known/', import.meta.url);
+await mkdir(wellKnown, { recursive: true });
+await writeFile(new URL('ard.json', wellKnown), JSON.stringify(manifest, null, 2) + '\n');

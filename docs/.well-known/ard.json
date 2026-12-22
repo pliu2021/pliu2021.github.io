@@ -1,0 +1,15 @@
+{
+  "specVersion": "0.91",
+  "entries": [
+    {
+      "identifier": "urn:air:pliu2021.github.io:profile",
+      "displayName": "Pengfei Liu — ADAS engineering profile",
+      "type": "application/json",
+      "url": "https://pliu2021.github.io/profile.json",
+      "representativeQueries": [
+        "What is Pengfei Liu’s experience in ADAS engineering?",
+        "Where can I find Pengfei Liu’s vehicle testing qualifications?"
+      ]
+    }
+  ]
+}
