@@ -3,8 +3,8 @@
   "@type": "ProfilePage",
   "url": "https://pliu2021.github.io/en/",
   "inLanguage": "en",
-  "name": "Pengfei Liu | ADAS Project Lead & Vehicle Test Engineer",
-  "description": "Pengfei Liu is an ADAS project lead and vehicle test engineer with experience at BMW and Renault, including work on BMW–Momenta Level 2 driver assistance.",
+  "name": "Pengfei Liu | ADAS R&D · Test Engineer · Project Lead",
+  "description": "Pengfei Liu is a Centrale Nantes engineering graduate working in ADAS R&D, test engineering and project leadership, with end-to-end ADAS testing and delivery experience serving BMW in Beijing and ADAS validation experience at Renault.",
   "mainEntity": {
     "@type": "Person",
     "@id": "https://pliu2021.github.io/#person",
@@ -13,7 +13,7 @@
       "刘鹏飞",
       "劉鵬飛"
     ],
-    "jobTitle": "ADAS Project Lead / Vehicle Test Engineer",
+    "jobTitle": "ADAS R&D · Test Engineer / Project Lead",
     "url": "https://pliu2021.github.io/",
     "sameAs": [
       "https://github.com/pliu2021"
