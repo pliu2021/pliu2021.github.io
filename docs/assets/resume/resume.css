@@ -1,0 +1,84 @@
+/* ==========================================================================
+   A4 resume sheet layout, scoped under .sheet.
+   Adapted from the CV site (resume/styles/base.css + print.css) so the
+   homepage styles in styles.css stay untouched.
+   ========================================================================== */
+
+.sheet {
+  display: grid;
+  grid-template-columns: 151.5mm 58.5mm;
+  width: 210mm;
+  min-height: 297mm;
+  background: #fff;
+  color: #17191c;
+  font-synthesis: none;
+}
+.sheet h1, .sheet h2, .sheet h3, .sheet p, .sheet ul { margin: 0; padding: 0 }
+.sheet main { padding: 10.4mm 6.4mm 9.2mm 10.6mm }
+.sheet aside {
+  padding: 0 6.8mm 9.2mm 6.4mm;
+  background:
+    radial-gradient(ellipse 104% 35% at 108% -2%, #9adeda 0%, #d1f4e980 61%, transparent 100%),
+    radial-gradient(ellipse 117% 26% at 113% 14%, #d5f7df 0%, transparent 88%),
+    radial-gradient(ellipse 165% 20% at 28% 106%, #cfe4fd 0%, #e1f6fc 40%, transparent 92%),
+    #f8f9fa;
+}
+.sheet header { display: flex; align-items: center; gap: 4.7mm; height: 19mm; margin-bottom: 5.7mm }
+.sheet .portrait { width: 19mm; height: 19mm; border-radius: 50% }
+.sheet h1, .sheet h2, .sheet h3, .sheet strong { color: #0e1013 }
+.sheet h1 { font-size: 20pt; line-height: 1.13; font-weight: 800; letter-spacing: .065em; max-width: none; margin: 0 }
+.sheet h1::after { display: none; content: none }
+.sheet header p { font-size: 10.2pt; line-height: 1.3; font-weight: 500; letter-spacing: .055em; margin-top: 1.7mm; color: #484d52 }
+.sheet h2 { font-size: 12pt; font-weight: 800; line-height: 1.25; letter-spacing: .04em; margin-bottom: 1.55mm }
+.sheet main section + section { margin-top: 4.8mm }
+.sheet article + article { margin-top: 3.4mm }
+.sheet .entry-head { display: grid; grid-template-columns: minmax(0, 1fr) 40mm 25mm; column-gap: 2mm; align-items: baseline; line-height: 1.32 }
+.sheet .entry-title { white-space: nowrap }
+.sheet h3 { font-weight: 700; font-size: 9.55pt }
+.sheet .location { grid-column: 2; font-size: 7.65pt; color: #53616b; white-space: nowrap }
+.sheet .location svg { width: 2.8mm; height: 2.8mm; margin-right: .8mm; vertical-align: -.15em }
+.sheet time { grid-column: 3; text-align: right; color: #444b53; font-size: 8.4pt; letter-spacing: .015em; font-variant-numeric: tabular-nums; white-space: nowrap }
+.sheet .brand { display: inline-block; width: 4.3mm; height: 4.3mm; object-fit: contain; vertical-align: middle; margin-right: 1.8mm; transition: none }
+.sheet .ARRK_Engineering { width: 9.1mm; height: 3mm }
+.sheet .Renault { width: 3.65mm }
+.sheet .Orange { width: 4mm; height: 4mm }
+.sheet .client, .sheet .degree { margin-top: .45mm; font-weight: 500; color: #363b40 }
+.sheet .client { margin-left: 10.9mm }
+.sheet ul, .sheet .description { list-style: none; margin-top: 1.45mm; padding: 0 }
+.sheet li { padding-left: 3.55mm; text-indent: -3.55mm }
+.sheet li::before { content: ""; display: inline-block; vertical-align: .22em; margin: 0 2.1mm 0 .65mm; width: .8mm; height: .8mm; background: #34383a; border-radius: 50% }
+.sheet li + li { margin-top: .72mm }
+.sheet strong { font-weight: 700 }
+.sheet .keep { white-space: nowrap }
+.sheet .module { display: grid; grid-template-columns: 27mm 1fr; padding-left: 0; text-indent: 0 }
+.sheet .module::before { display: none }
+.sheet .module strong { font-weight: 500 }
+.sheet .module > strong { font-weight: 700; text-align: left; white-space: nowrap }
+.sheet aside { padding-top: 35.1mm; padding-bottom: 14.8mm; display: flex; flex-direction: column; justify-content: space-between }
+.sheet aside section + section { margin-top: 5mm }
+.sheet aside h2 { margin-bottom: 4.7mm }
+.sheet .contact + .contact { margin-top: 4mm }
+.sheet .contact strong, .sheet .value { display: block }
+.sheet .contact strong { font-size: 8.85pt; margin-bottom: .42mm }
+.sheet a { color: inherit; text-decoration: none }
+/* The homepage uses .primary for orange buttons; inside the sheet it only marks the main job. */
+.sheet .primary { background: none; color: inherit }
+.sheet .contact a { white-space: nowrap }
+.sheet .contact a[href^="mailto:"] { font-size: 8.25pt }
+.sheet .qr { display: block; width: 31.5mm; height: 31.5mm; margin: 1mm 0 0 -2.85mm }
+.sheet .homepage { font-size: 8.25pt }
+.sheet .backup { margin-top: .7mm; font-size: 7.55pt; white-space: nowrap }
+.sheet .backup small { margin-left: .62mm; white-space: nowrap; color: #52616a; font-size: 7pt }
+.sheet .languages p + p { margin-top: 3mm }
+.sheet .credential + .credential { margin-top: 3.35mm }
+.sheet .credential strong { display: block; font-size: 8.85pt; margin-bottom: .5mm }
+.sheet .detail { font-size: 8.05pt; line-height: 1.54; white-space: nowrap; font-variant-numeric: tabular-nums }
+
+/* ---------- A4 print ---------- */
+@page { size: 210mm 297mm; margin: 0 }
+@media print {
+  html, body { width: 210mm; margin: 0; background: #fff; print-color-adjust: exact; -webkit-print-color-adjust: exact }
+  .sheet { margin: 0; box-shadow: none }
+  .sheet h2, .sheet h3, .sheet .entry-head { break-after: avoid }
+  .sheet li, .sheet .contact { break-inside: avoid }
+}

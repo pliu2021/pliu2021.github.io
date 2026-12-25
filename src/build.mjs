@@ -1,16 +1,35 @@
 import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { icon } from './icons.mjs';
 import { locales } from './content.mjs';
 import { guides, references } from './qualifications.mjs';
+import { resumeUI } from './resume/ui.mjs';
 
 const site = 'https://pliu2021.github.io/';
-const email = 'bhliupengfei@icloud.com';
+const email = 'liupengfei.career@icloud.com';
 const github = 'https://github.com/pliu2021';
 const languages = { 'zh-CN': '中文', en: 'EN', fr: 'FR', ja: 'JA', de: 'DE', es: 'ES', 'zh-Hant': '繁', it: 'IT', sv: 'SV' };
 const anchors = ['top', 'experience', 'education', 'driving', 'contact'];
+// The CV exists in Chinese, English and French only. Other locales link to the English CV.
+const resumeLocales = ['zh-CN', 'en', 'fr'];
+const resumes = Object.fromEntries(resumeLocales.map(lang =>
+  [lang, JSON.parse(readFileSync(new URL(`./resume/${lang}.json`, import.meta.url), 'utf8'))]
+));
+const resumeAssets = resumeLocales.flatMap(lang => [
+  `resume/${lang}.css`,
+  `resume/files/${resumeUI[lang].pdf}`
+]);
 const assets = Object.fromEntries(await Promise.all(
-  ['mark.svg', 'styles.css', 'qualifications.css', 'language.js', 'language-menu.js', 'perception.js', 'scan.js', 'drive.js', 'alpine.webp', 'circuit.webp', 'circuit-small.webp', 'horizon.svg', 'wechat.png', 'moment.js', 'moment.css'].map(async name => {
+  [
+    'mark.svg', 'styles.css', 'qualifications.css', 'language.js', 'language-menu.js', 'perception.js',
+    'scan.js', 'drive.js', 'alpine.webp', 'circuit.webp', 'circuit-small.webp', 'horizon.svg', 'wechat.png',
+    'moment.js', 'moment.css',
+    'resume/resume.css', 'resume/page.css', 'resume/resume.js',
+    'resume/img/portrait.jpg', 'resume/img/logo-arrk.svg', 'resume/img/logo-renault.svg',
+    'resume/img/logo-orange.svg', 'resume/img/logo-mercedes.webp', 'resume/img/wechat-qr.webp',
+    ...resumeAssets
+  ].map(async name => {
     const path = `assets/${name}`;
     const bytes = await readFile(new URL(`../docs/${path}`, import.meta.url));
     const hash = createHash('sha256').update(bytes).digest('hex').slice(0, 12);
@@ -106,6 +125,180 @@ function profileData(lang, page) {
   return JSON.stringify(profile, null, 2).replaceAll('<', '\\u003c');
 }
 
+// Resume sheet markup follows the CV site template (resume/scripts/template.cjs)
+// so the three existing locales stay identical to their A4 PDFs.
+const resumeKeep = /(?:黑河|冬测|红绿灯启停|并编写|用户手册|缺陷管理|交付经验|驾驶|电动车|数据分析|测试用例规格|测试设计规格|效率与准确性|软件部署|工作语言|启停|单车型|闭环|高压作业资质|性能指标|准确性|测试计划|正式咨询|团队|使用|数据查询|按计划推进|全法语|BMW M|V-model|e-Fuel|GT-Suite|Diplôme d’Ingénieur|ELF \/ HV-1|E0 \/ E1|B0 \/ B1|\d{4}\.\d\d–\d{4}\.\d\d|\d{4}–\d{4}|\d+ (?:万公里|万余个|余条|余个|款|人|个|天|周|米|年|万|公里))/gu;
+const resumeLogos = {
+  ARRK_Engineering: 'resume/img/logo-arrk.svg',
+  Renault: 'resume/img/logo-renault.svg',
+  Orange: 'resume/img/logo-orange.svg',
+  'Mercedes-Benz': 'resume/img/logo-mercedes.webp'
+};
+const resumePin = '<svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45"><path d="M8 15c-1.6-2-5.3-5.8-5.3-9A5.3 5.3 0 0 1 13.3 6c0 3.2-3.7 7-5.3 9Z"/><circle cx="8" cy="6" r="1.85"/></svg>';
+
+function resumeEscape(value) {
+  return value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+}
+
+function resumeText(value) {
+  return resumeEscape(value).replace(resumeKeep, match => `<span class="keep">${match}</span>`);
+}
+
+function resumePoint(value, emphasis) {
+  const sep = value.includes('：') ? '：' : ':';
+  const index = value.indexOf(sep);
+  if (!emphasis || index <= 0) return resumeText(value);
+  if (sep === '：') return `<strong>${resumeText(value.slice(0, index))}</strong>${resumeText(value.slice(index))}`;
+  return `<strong>${resumeText(value.slice(0, index + 1))}</strong>${resumeText(value.slice(index + 1))}`;
+}
+
+function resumeEntry(entry, asset) {
+  const employer = Boolean(entry.logo);
+  const primary = entry.logo === 'ARRK_Engineering';
+  if (employer && !resumeLogos[entry.logo]) throw new Error('Unknown resume logo: ' + entry.logo);
+  const title = `<h3 class="entry-title">${employer ? `<img class="brand ${entry.logo}" alt="" src="${asset(resumeLogos[entry.logo])}">` : ''}${resumeText(entry.title)}</h3>`;
+  const place = entry.location ? `<span class="location">${resumePin}${resumeEscape(entry.location)}</span>` : '';
+  const head = `<div class="entry-head">${[title, place, `<time>${resumeEscape(entry.date)}</time>`].filter(Boolean).join(' ')}</div>`;
+  const detail = entry.client ? `<div class="client">${resumeText(entry.client)}</div>`
+    : entry.degree ? `<div class="degree">${resumeText(entry.degree)}</div>` : '';
+  if (entry.points.length === 1 && typeof entry.points[0] === 'string') {
+    return `<article>${head}${detail}<p class="description">${resumePoint(entry.points[0], primary)}</p></article>`;
+  }
+  const list = entry.points.map(point => typeof point === 'string'
+    ? `<li>${resumePoint(point, primary)}</li>`
+    : `<li class="module"><strong>${resumeText(point.label)}</strong><div>${point.items.map(item => `<div>${resumePoint(item, true)}</div>`).join('')}</div></li>`
+  ).join('');
+  return `<article${primary ? ' class="primary"' : ''}>${head}${detail}<ul>${list}</ul></article>`;
+}
+
+function resumeContacts(contact, ui, asset) {
+  const link = (url, caption) => `<a href="${resumeEscape(url)}">${resumeText(caption)}</a>`;
+  const field = (text, format) => {
+    const sep = text.includes('：') ? '：' : ':';
+    const index = text.indexOf(sep) + sep.length;
+    return `<div class="contact"><strong>${resumeEscape(text.slice(0, index))}</strong><div class="value">${format(text.slice(index).trim())}</div></div>`;
+  };
+  return field(contact.phone, value =>
+    link('tel:' + value.replaceAll(' ', ''), value) +
+    (contact.phone2 ? ' ' + link('tel:' + contact.phone2.replaceAll(' ', ''), contact.phone2) : '')) +
+    field(contact.email, value => link('mailto:' + value, value)) +
+    (contact.wechat ? field(contact.wechat, value =>
+      `${resumeText(value)}<img class="qr" alt="${resumeEscape(ui.qrAlt)}" src="${asset('resume/img/wechat-qr.webp')}" width="736" height="736">`) : '') +
+    field(contact.homepage, value =>
+      `<div class="homepage">${link(value, value)}</div>` +
+      (contact.backup ? `<div class="backup">${link(contact.backup.url, contact.backup.url)}<small> ${resumeEscape(contact.backup.label)}</small></div>` : ''));
+}
+
+function resumeCredential(item) {
+  const detail = line => {
+    const parts = line.split('　');
+    if (parts.length === 1) return `<div class="detail">${resumeText(line)}</div>`;
+    return `<div class="detail"><span class="grade">${resumeText(parts[0])}</span> ${resumeText(parts[1])}</div>`;
+  };
+  return `<div class="credential"><strong>${resumeEscape(item.label)}</strong>${item.details.map(detail).join('')}</div>`;
+}
+
+function renderResumeSheet(lang, asset) {
+  const data = resumes[lang];
+  const ui = resumeUI[lang];
+  const header = `<header><img class="portrait" src="${asset('resume/img/portrait.jpg')}" alt="${resumeEscape(ui.portraitAlt)}" width="384" height="384"><div><h1>${resumeEscape(data.name)}</h1><p>${resumeEscape(data.role)}</p></div></header>`;
+  const main = header +
+    `<section class="intro"><h2>${resumeEscape(data.intro.title)}</h2><p>${resumeText(data.intro.text)}</p></section>` +
+    [...data.history, data.education].map(group =>
+      `<section class="${group === data.education ? 'education' : 'history'}"><h2>${resumeEscape(group.title)}</h2>${group.entries.map(entry => resumeEntry(entry, asset)).join('')}</section>`
+    ).join('');
+  const languages = data.languages.items.map(item => {
+    const body = resumePoint(item, true);
+    return `<p>${lang === 'zh-CN' ? body.replace('，', '，<br>') : body}</p>`;
+  }).join('');
+  const aside = `<section class="contacts"><h2>${resumeEscape(data.contactTitle)}</h2>${resumeContacts(data.contact, ui, asset)}</section>` +
+    `<section class="languages"><h2>${resumeEscape(data.languages.title)}</h2>${languages}</section>` +
+    `<section class="driving"><h2>${resumeEscape(data.driving.title)}</h2>${data.driving.items.map(resumeCredential).join('')}</section>`;
+  return `<article class="sheet" id="resume" tabindex="-1" aria-label="${resumeEscape(ui.resumeLabel)}"><main>${main}</main><aside>${aside}</aside></article>`;
+}
+
+// Language menu on CV pages: only the three languages that have a CV.
+function resumeLanguageMenu(lang, root, ui) {
+  return resumeLocales.map(code => {
+    const locale = locales[code];
+    const href = (locale.path ? root + locale.path + '/' : root) + 'resume.html';
+    const current = lang === code;
+    const native = code === 'zh-CN' ? '中文' : locale.localeName;
+    return `<a class="lang-option${current ? ' is-active' : ''}" href="${href}" lang="${code}" hreflang="${code}"${current ? ' aria-current="page"' : ''}>
+            <span class="lang-copy"><span class="lang-native">${escape(native)}</span><span class="lang-desc">${escape(ui.langDescs[code])}</span></span>${current ? icon('check') : ''}
+          </a>`;
+  }).join('\n          ');
+}
+
+function resumeSearchLinks(page) {
+  const versions = { ...Object.fromEntries(resumeLocales.map(code => [code, locales[code]])), 'x-default': locales['zh-CN'] };
+  return [
+    `<link rel="canonical" href="${canonical(page, 'resume.html')}">`,
+    ...Object.entries(versions).map(([code, locale]) =>
+      `<link rel="alternate" hreflang="${code}" href="${canonical(locale, 'resume.html')}">`
+    )
+  ].join('\n  ');
+}
+
+function renderResume(lang, page) {
+  const root = page.path ? '../' : './';
+  const asset = name => root + assets[name];
+  const ui = resumeUI[lang];
+  const locale = locales[lang];
+  const title = escape(ui.title);
+  const currentLanguage = lang === 'zh-CN' ? '中文'
+    : `<span class="full">${locale.localeName}</span><span class="short">${languages[lang]}</span>`;
+  const chevron = icon('chevron').replace('class="icon"', 'class="icon chevron"');
+  const saveLabel = ui.saveShort
+    ? `<span class="label-full">${escape(ui.save)}</span><span class="label-short" aria-hidden="true">${escape(ui.saveShort)}</span>`
+    : `<span>${escape(ui.save)}</span>`;
+  return `<!doctype html>
+<html lang="${lang}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>${title}</title>
+  <meta name="description" content="${escape(ui.description)}">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0c0e11">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="${title}">
+  <meta property="og:description" content="${escape(ui.description)}">
+  <meta property="og:url" content="${canonical(page, 'resume.html')}">
+  <meta property="og:image" content="${site}assets/resume/img/portrait.jpg">
+  <meta name="twitter:card" content="summary">
+  ${resumeSearchLinks(page)}
+  <link rel="icon" type="image/svg+xml" href="${asset('mark.svg')}">
+  <link rel="preload" href="${root}assets/resume/fonts/${lang}/roboto-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="${root}assets/resume/fonts/${lang}/puhui-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="${asset('styles.css')}">
+  <link rel="stylesheet" href="${asset('resume/resume.css')}">
+  <link rel="stylesheet" href="${asset(`resume/${lang}.css`)}">
+  <link rel="stylesheet" href="${asset('resume/page.css')}">
+  <script type="module" src="${asset('language-menu.js')}"></script>
+  <script type="module" src="${asset('resume/resume.js')}"></script>
+</head>
+<body class="resume-page">
+  <a class="skip-link" href="#resume">${escape(ui.skip)}</a>
+  <div class="floating-actions" role="group" aria-label="${escape(ui.actionsLabel)}">
+    <a class="glass-btn back-btn" href="./#contact" aria-label="${escape(ui.back)}" title="${escape(ui.back)}">${icon('right')}<span>${escape(ui.backText)}</span></a>
+    <details class="lang-switch">
+      <summary class="glass-btn lang-trigger" aria-label="${escape(ui.langSwitch + locale.localeName)}" title="${escape(ui.langSwitch + locale.localeName)}">${icon('globe')}<span class="lang-current">${currentLanguage}</span>${chevron}</summary>
+      <nav class="lang-menu" aria-label="${escape(ui.langMenu)}">
+          ${resumeLanguageMenu(lang, root, ui)}
+      </nav>
+    </details>
+    <button type="button" class="glass-btn" id="print-btn" title="${escape(ui.printHint)}">${icon('print')}<span>${escape(ui.print)}</span></button>
+    <a class="glass-btn${ui.saveShort ? ' has-short' : ''}" id="save-pdf-btn" href="${asset('resume/files/' + ui.pdf)}" download="${escape(ui.download)}" type="application/pdf" aria-label="${escape(ui.save)}" title="${escape(ui.saveHint)}">${icon('download')}${saveLabel}</a>
+  </div>
+  <div class="page-stage">
+    ${renderResumeSheet(lang, asset)}
+  </div>
+</body>
+</html>
+`;
+}
+
 function renderPage(lang, page) {
   const root = page.path ? '../' : './';
   const verification = page.path ? '' : `
@@ -120,6 +313,9 @@ function renderPage(lang, page) {
   const asset = name => root + assets[name];
   const zh = lang === 'zh-CN';
   const { contact } = page;
+  const resumeLink = resumes[lang]
+    ? `<a class="btn secondary" href="resume.html">${icon('file')}${escape(contact.resume)}</a>`
+    : `<a class="btn secondary" href="../en/resume.html" hreflang="en">${icon('file')}${escape(contact.resume)}</a>`;
   const intro = escape(page.intro).replace('。', '。<wbr>');
   const stats = page.stats.map(([value, label]) => `<div class="stat">
           <dt>${escape(label)}</dt>
@@ -338,6 +534,7 @@ function renderPage(lang, page) {
         <div class="actions">
           <button type="button" class="btn primary" commandfor="email" command="show-modal" aria-haspopup="dialog" aria-controls="email">${icon('mail')}${escape(contact.email)}</button>${zh ? `
           <button type="button" class="btn secondary" commandfor="wechat" command="show-modal" aria-haspopup="dialog" aria-controls="wechat">${icon('chat')}微信</button>` : ''}
+          ${resumeLink}
           <a class="btn secondary" href="${github}">GitHub ${icon('github')}</a>
         </div>
         <dialog id="email" class="contact-dialog" aria-labelledby="email-title" aria-describedby="email-address">
@@ -463,6 +660,7 @@ for (const [lang, page] of Object.entries(locales)) {
   await mkdir(folder, { recursive: true });
   await writeFile(new URL('index.html', folder), renderPage(lang, page));
   await writeFile(new URL('bmw.html', folder), renderGuide(lang, page));
+  if (resumes[lang]) await writeFile(new URL('resume.html', folder), renderResume(lang, page));
 }
 if (reviewed.length) await writeFile(reviewFile, JSON.stringify(reviews, null, 2) + '\n');
 

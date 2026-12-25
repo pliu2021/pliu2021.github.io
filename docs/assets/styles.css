@@ -362,7 +362,7 @@ details[open] summary::after { transform: rotate(45deg) }
 .contact-inner, .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 32px }
 .contact-inner h2 { margin-bottom: 20px }
 .contact-inner p { color: var(--muted); font-size: 18px; max-width: 52ch }
-.contact-inner .actions { margin: 0 }
+.contact-inner .actions { margin: 0; flex-wrap: wrap }
 html:has(.contact-dialog[open]) { overflow: hidden }
 .contact-dialog {
   width: min(332px, 100% - 32px);

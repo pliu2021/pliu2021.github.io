@@ -27,23 +27,32 @@ flowchart LR
   A["content.mjs"] --> B["build.mjs"]
   I["icons.mjs"] --> B
   Q["qualifications.mjs"] --> B
+  J["src/resume/*.json"] --> B
   R["docs/assets"] -->|SHA-256| B
   B --> Z["docs/index.html"]
   B --> E["docs/en/index.html"]
   B --> F["docs/fr/index.html"]
   B --> G["bmw.html × 3"]
+  B --> H["resume.html × 3"]
   Z --> P["GitHub Pages"]
   G --> P
+  H --> P
   E --> P
   F --> P
 ```
 
-1. [content.mjs](src/content.mjs) 将履历按语言组织。[qualifications.mjs](src/qualifications.mjs) 管理[宝马资质说明页](https://pliu2021.github.io/bmw.html)的三语内容和来源。工作经历、学校、学位和在校项目保留各自的层级。例如，项目挂在所属学校下，模板据此决定是否输出项目区。
-2. [build.mjs](src/build.mjs) 只用 Node.js 内置模块和仓库内的源码。它校验每种语言的导航项数量，对正文中的 HTML 特殊字符转义，用 [icons.mjs](src/icons.mjs) 输出内联 SVG，为每种语言生成履历和资质说明页。整个过程无需安装 npm 包或启动应用服务器。
-3. 构建器并行读取清单中的 14 个资源，把文件内容的 SHA-256 前 12 个十六进制字符写入 `?v=`。CSS、脚本或图片改动后，相关引用随之更新。动态导入的地址也通过入口脚本的 `data-*` 属性获得相同版本信息。字体 URL 单独在 CSS 和预加载标签中维护，不在这份清单内。
+1. [content.mjs](src/content.mjs) 将履历按语言组织。[qualifications.mjs](src/qualifications.mjs) 管理[宝马资质说明页](https://pliu2021.github.io/bmw.html)的三语内容和来源。[src/resume](src/resume) 存放中、英、法三份简历数据和界面文案。工作经历、学校、学位和在校项目保留各自的层级。例如，项目挂在所属学校下，模板据此决定是否输出项目区。
+2. [build.mjs](src/build.mjs) 只用 Node.js 内置模块和仓库内的源码。它校验每种语言的导航项数量，对正文中的 HTML 特殊字符转义，用 [icons.mjs](src/icons.mjs) 输出内联 SVG，为每种语言生成履历和资质说明页，并为中、英、法三种语言生成简历子页。整个过程无需安装 npm 包或启动应用服务器。
+3. 构建器并行读取清单中的 30 个资源，把文件内容的 SHA-256 前 12 个十六进制字符写入 `?v=`。CSS、脚本、图片或 PDF 改动后，相关引用随之更新。动态导入的地址也通过入口脚本的 `data-*` 属性获得相同版本信息。字体 URL 单独在 CSS 和预加载标签中维护，不在这份清单内。
 4. 每份履历都有自己的 `lang`、标题、描述、canonical、`hreflang` 互链和 Open Graph 信息。`x-default` 指向中文根页。浏览器拿到 HTML 就能展示履历，搜索引擎和分享服务也能直接读取页面元数据。
 
 语言栏用真实链接连接三个地址。[language.js](docs/assets/language.js) 根据视口顶部四分之一处经过的章节更新链接片段，滚到页底时优先选择联系区。因此在中文教育背景切换法语会进入 [`/fr/#education`](https://pliu2021.github.io/fr/#education)。跨语言保留的是章节，各版本可以有不同的文字长度。
+
+#### 简历子页
+
+联系方式一栏的「查看简历」按钮打开对应语言的简历子页：中文 [resume.html](https://pliu2021.github.io/resume.html)、英文 [en/resume.html](https://pliu2021.github.io/en/resume.html)、法文 [fr/resume.html](https://pliu2021.github.io/fr/resume.html)。简历只提供这三种语言；日语、德语、西班牙语、繁体中文、意大利语和瑞典语页面的按钮统一指向英文简历。
+
+简历子页沿用 CV 站点的 A4 纸张版式：桌面显示 210 × 297 mm 单页，手机改为单栏卡片。页面不设顶部导航栏，只保留右上角（手机端为底部居中）的四个悬浮按钮：返回联系方式、切换语言、打印、导出 PDF。按钮沿用主站的黑、白、橙配色：50% 白色背景、1 px 原生背景模糊（Safari 使用 `-webkit-backdrop-filter`）、无阴影；悬停与展开状态变为橙色，语言菜单为深色面板并高亮当前语言。打印时隐藏按钮并锁定单张 A4。正文由 [src/resume](src/resume) 中的 JSON 经 [build.mjs](src/build.mjs) 渲染，版式与 CV 项目的 `resume/scripts/template.cjs` 一致，三页正文标记与 CV 站点输出一致。字体为按正文提取的 WOFF2 子集，位于 `docs/assets/resume/fonts/`；图片与三份单页 PDF 位于 `docs/assets/resume/`。简历页带有 `noindex, nofollow`，不进入 `sitemap.xml` 和 `llms.txt`；页面内的语言切换只列出中、英、法三种简历语言。
 
 #### 悬浮导航与感知模式开关
 
@@ -111,6 +120,8 @@ y    = 20 + 390 × s
 | [qualifications.css](docs/assets/qualifications.css) | 3,232 | 1,180 |
 | **Σ CSS** | **32,549** | **9,290** |
 
+简历子页资源位于 `docs/assets/resume/`，不在上表统计范围内：`resume.css`、`page.css`、三个语言样式与 `resume.js` 原始共 23,270 B，gzip -9 共 7,227 B；15 个字体子集共 219,460 B。
+
 首屏山路 WebP 为 142,626 字节，使用 `fetchpriority="high"`。下方赛道图使用 `loading="lazy"`、`srcset` 和 `sizes="90vw"`，由浏览器在 720 和 1440 像素宽的版本间选择。中文姓名使用仅含三个汉字的 2,632 字节字体子集。字体许可见 [Noto](docs/assets/fonts/pliu-noto-OFL.txt) 与 [Saira](docs/assets/fonts/pliu-saira-OFL.txt)。
 
 ### 5. 手机、触控与无障碍
@@ -164,6 +175,7 @@ JS
 | 导航与感知开关 | 在 Safari 反复滚动并调整宽度，检查磨砂与外框是否对齐。在 Chrome 检查两个控件各自的折射、键盘切换和减少动态效果 |
 | 首屏车辆图片 | 一起校准 `build.mjs` 中的 SVG、`drive.js` 光迹与特征点、`styles.css` 的裁切位置 |
 | 微信二维码 | 替换 `docs/assets/wechat.png`，核对解码值与下载文件，确认英语和法语页面没有微信入口 |
+| 简历子页 | 从 CV 项目同步 `resume/content/{zh-CN,en,fr}.json` 与 `output/pdf/` 到 `src/resume/`、`docs/assets/resume/files/`，重新提取 `docs/assets/resume/fonts/` 子集后运行构建；检查联系方式按钮在 320–390 px 宽度下换行，打印预览为单页 A4 |
 | 站点地址或新语言 | 检查 `site`、语言缩写、目录层级、canonical 与 `hreflang`，测试带章节片段的链接 |
 
 修改源码或资源后重新运行 `node src/build.mjs`，检查 `git diff -- docs` 和 `git diff --check`。本次复查连续构建两次，两次输出一致。浏览器测试也覆盖了三语禁用脚本、首次开启感知、反复切换及 WebGL 2 不可用的情况。
@@ -191,23 +203,32 @@ flowchart LR
   A["content.mjs"] --> B["build.mjs"]
   I["icons.mjs"] --> B
   Q["qualifications.mjs"] --> B
+  J["src/resume/*.json"] --> B
   R["docs/assets"] -->|SHA-256| B
   B --> Z["docs/index.html"]
   B --> E["docs/en/index.html"]
   B --> F["docs/fr/index.html"]
   B --> G["bmw.html × 3"]
+  B --> H["resume.html × 3"]
   Z --> P["GitHub Pages"]
   G --> P
+  H --> P
   E --> P
   F --> P
 ```
 
-1. [content.mjs](src/content.mjs) groups the résumé by locale. [qualifications.mjs](src/qualifications.mjs) holds the three translations and sources for the [BMW qualifications guide](https://pliu2021.github.io/en/bmw.html). Jobs, schools, degrees and projects retain their relationships. For example, each project belongs to a school, so the template can render a project section only where it applies.
-2. [build.mjs](src/build.mjs) uses Node.js built-ins and local modules. It checks the number of navigation entries per locale, escapes special HTML characters in the copy and inserts inline SVGs from [icons.mjs](src/icons.mjs). No npm installation or application server is required.
-3. The builder reads 14 assets in parallel. Each URL gets a `?v=` suffix containing the first 12 hexadecimal characters of the file’s SHA-256 digest. A changed file gets a new reference. The entry script passes versioned module URLs to dynamic imports through `data-*` attributes. Fonts are referenced separately in CSS and the preload tag, outside this manifest.
+1. [content.mjs](src/content.mjs) groups the résumé by locale. [qualifications.mjs](src/qualifications.mjs) holds the three translations and sources for the [BMW qualifications guide](https://pliu2021.github.io/en/bmw.html). [src/resume](src/resume) stores the Chinese, English and French CV data and interface copy. Jobs, schools, degrees and projects retain their relationships. For example, each project belongs to a school, so the template can render a project section only where it applies.
+2. [build.mjs](src/build.mjs) uses Node.js built-ins and local modules. It checks the number of navigation entries per locale, escapes special HTML characters in the copy and inserts inline SVGs from [icons.mjs](src/icons.mjs). It writes the résumé and qualifications guide for every locale and the CV subpage for Chinese, English and French. No npm installation or application server is required.
+3. The builder reads 30 assets in parallel. Each URL gets a `?v=` suffix containing the first 12 hexadecimal characters of the file’s SHA-256 digest. A changed CSS file, script, image or PDF gets a new reference. The entry script passes versioned module URLs to dynamic imports through `data-*` attributes. Fonts are referenced separately in CSS and the preload tag, outside this manifest.
 4. Each résumé has its own `lang`, title, description, canonical URL, alternate `hreflang` links and Open Graph metadata. The Chinese root is the `x-default` destination. Browsers, search crawlers and link previews can read the initial HTML directly.
 
 The language selector links to real URLs. [language.js](docs/assets/language.js) tracks the last section to cross a line one quarter of the way down the viewport. It selects Contact at the bottom of the page and updates the language links with the current fragment. Switching from Education to French therefore opens [`/fr/#education`](https://pliu2021.github.io/fr/#education). The section stays consistent even when a translation changes the page height.
+
+#### CV subpages
+
+The **View CV** button in the contact section opens the CV subpage for that language: Chinese [resume.html](https://pliu2021.github.io/resume.html), English [en/resume.html](https://pliu2021.github.io/en/resume.html) and French [fr/resume.html](https://pliu2021.github.io/fr/resume.html). The CV is only offered in these three languages; on the Japanese, German, Spanish, Traditional Chinese, Italian and Swedish pages the button links to the English CV.
+
+The subpages keep the A4 sheet layout of the CV site: a single 210 × 297 mm page on desktop and a single-column card on phones. There is no top navigation bar; four floating glass buttons sit at the top right (bottom centre on phones): back to contact, language switch, print and export PDF. They use the site palette of black, white and orange: a 50% white background, 1 px native backdrop blur (`-webkit-backdrop-filter` in Safari) and no shadow; hover and open states turn orange, and the language menu is a dark panel highlighting the current language. Printing hides the buttons and locks the output to one A4 page. The body is rendered by [build.mjs](src/build.mjs) from the JSON files in [src/resume](src/resume), following `resume/scripts/template.cjs` in the CV project; the markup matches the CV site output. Fonts are per-locale WOFF2 subsets in `docs/assets/resume/fonts/`; images and the three single-page PDFs sit in `docs/assets/resume/`. CV pages carry `noindex, nofollow` and stay out of `sitemap.xml` and `llms.txt`; their language switch lists only Chinese, English and French.
 
 #### Floating navigation and the perception switch
 
@@ -275,6 +296,8 @@ Node.js 24.24.0 measured each file separately, raw and compressed with gzip leve
 | [qualifications.css](docs/assets/qualifications.css) | 3,232 | 1,180 |
 | **Σ CSS** | **32,549** | **9,290** |
 
+CV subpage assets live in `docs/assets/resume/` and are not part of the table above: `resume.css`, `page.css`, the three locale stylesheets and `resume.js` total 23,270 B raw and 7,227 B with gzip -9; the 15 font subsets total 219,460 B.
+
 The 142,626-byte mountain WebP has `fetchpriority="high"`. The racetrack uses `loading="lazy"`, `srcset` and `sizes="90vw"` so the browser can choose between 720- and 1440-pixel sources. The Chinese name uses a 2,632-byte font subset containing three characters. See the [Noto](docs/assets/fonts/pliu-noto-OFL.txt) and [Saira](docs/assets/fonts/pliu-saira-OFL.txt) font licenses.
 
 ### 5. Responsive design, touch and accessibility
@@ -328,6 +351,7 @@ JS
 | Navigation and perception switch | Scroll and resize repeatedly in Safari to check blur alignment. In Chrome, check each rim, keyboard toggling and reduced motion. |
 | Hero image | Realign the SVG in `build.mjs`, the light paths and points in `drive.js` and the crop in `styles.css`. |
 | WeChat QR code | Replace `docs/assets/wechat.png`, verify the decoded link and downloaded file, and check that English and French omit the button. |
+| CV subpages | Sync `resume/content/{zh-CN,en,fr}.json` and `output/pdf/` from the CV project to `src/resume/` and `docs/assets/resume/files/`, regenerate the subsets in `docs/assets/resume/fonts/` and rebuild. Check that the contact button wraps at 320–390 px and that print preview is one A4 page. |
 | Site address or new language | Review `site`, short labels, directory depth, canonical URLs and `hreflang`. Test links with section fragments. |
 
 After changing source or assets, run `node src/build.mjs` again, then inspect `git diff -- docs` and `git diff --check`. Two consecutive builds produced identical files. Browser checks also covered all three languages with JavaScript disabled, first activation, repeated toggles and a simulated lack of WebGL 2.
@@ -355,23 +379,32 @@ flowchart LR
   A["content.mjs"] --> B["build.mjs"]
   I["icons.mjs"] --> B
   Q["qualifications.mjs"] --> B
+  J["src/resume/*.json"] --> B
   R["docs/assets"] -->|SHA-256| B
   B --> Z["docs/index.html"]
   B --> E["docs/en/index.html"]
   B --> F["docs/fr/index.html"]
   B --> G["bmw.html × 3"]
+  B --> H["resume.html × 3"]
   Z --> P["GitHub Pages"]
   G --> P
+  H --> P
   E --> P
   F --> P
 ```
 
-1. [content.mjs](src/content.mjs) regroupe les contenus par langue. [qualifications.mjs](src/qualifications.mjs) contient les trois versions et les sources du [guide des qualifications BMW](https://pliu2021.github.io/fr/bmw.html). Les emplois, les écoles, les diplômes et les projets conservent leurs liens. Chaque projet est rattaché à son établissement, ce qui détermine où apparaît la rubrique des projets étudiants.
-2. [build.mjs](src/build.mjs) utilise les modules intégrés à Node.js et les fichiers du dépôt. Le script vérifie le nombre de liens de navigation par langue, échappe les caractères HTML spéciaux du texte et insère les SVG fournis par [icons.mjs](src/icons.mjs). La génération ne demande aucune installation de paquets npm ni aucun serveur applicatif.
-3. Le script lit en parallèle les 14 ressources du manifeste. Il ajoute à chaque URL un paramètre `?v=` contenant les 12 premiers caractères hexadécimaux de l’empreinte SHA-256 du fichier. Une modification du contenu change donc son URL. Les imports dynamiques récupèrent ces adresses via les attributs `data-*` du script principal. Les polices sont référencées séparément dans le CSS et la balise de préchargement.
+1. [content.mjs](src/content.mjs) regroupe les contenus par langue. [qualifications.mjs](src/qualifications.mjs) contient les trois versions et les sources du [guide des qualifications BMW](https://pliu2021.github.io/fr/bmw.html). [src/resume](src/resume) rassemble les CV chinois, anglais et français ainsi que les libellés d’interface. Les emplois, les écoles, les diplômes et les projets conservent leurs liens. Chaque projet est rattaché à son établissement, ce qui détermine où apparaît la rubrique des projets étudiants.
+2. [build.mjs](src/build.mjs) utilise les modules intégrés à Node.js et les fichiers du dépôt. Le script vérifie le nombre de liens de navigation par langue, échappe les caractères HTML spéciaux du texte et insère les SVG fournis par [icons.mjs](src/icons.mjs). Il produit le CV et le guide des qualifications pour chaque langue, ainsi que la page CV pour le chinois, l’anglais et le français. La génération ne demande aucune installation de paquets npm ni aucun serveur applicatif.
+3. Le script lit en parallèle les 30 ressources du manifeste. Il ajoute à chaque URL un paramètre `?v=` contenant les 12 premiers caractères hexadécimaux de l’empreinte SHA-256 du fichier. Une modification du CSS, d’un script, d’une image ou d’un PDF change donc son URL. Les imports dynamiques récupèrent ces adresses via les attributs `data-*` du script principal. Les polices sont référencées séparément dans le CSS et la balise de préchargement.
 4. Chaque CV définit son attribut `lang`, son titre, sa description, son URL canonique, ses liens `hreflang` et ses métadonnées Open Graph. La racine chinoise sert de destination `x-default`. Le HTML initial contient déjà le CV et les informations nécessaires aux aperçus de partage.
 
 Le sélecteur de langue utilise de vrais liens. [language.js](docs/assets/language.js) repère la dernière section ayant franchi une ligne située au quart de la hauteur de la fenêtre. En bas de page, la rubrique Contact est prioritaire. Le script reporte le fragment courant sur les liens de langue. Depuis la rubrique Formation en chinois, le passage au français ouvre donc [`/fr/#education`](https://pliu2021.github.io/fr/#education). La rubrique reste la même, quelle que soit la longueur de la traduction.
+
+#### Pages CV
+
+Le bouton **Voir le CV** de la rubrique Contact ouvre la page CV correspondante : chinois [resume.html](https://pliu2021.github.io/resume.html), anglais [en/resume.html](https://pliu2021.github.io/en/resume.html) et français [fr/resume.html](https://pliu2021.github.io/fr/resume.html). Le CV n’est proposé que dans ces trois langues ; sur les pages japonaise, allemande, espagnole, chinoise traditionnelle, italienne et suédoise, le bouton renvoie au CV anglais.
+
+Les pages reprennent la feuille A4 du site CV : une page de 210 × 297 mm sur ordinateur et une carte à une colonne sur téléphone. Il n’y a pas de barre de navigation supérieure : quatre boutons flottants en verre se placent en haut à droite (en bas au centre sur téléphone) — retour au contact, changement de langue, impression et export PDF. Ils reprennent la palette du site, noir, blanc et orange : fond blanc à 50 %, flou d’arrière-plan natif de 1 px (`-webkit-backdrop-filter` sur Safari) et aucune ombre ; le survol et l’ouverture passent à l’orange, et le menu des langues est un panneau sombre qui met en évidence la langue active. À l’impression, les boutons disparaissent et la sortie reste verrouillée sur une seule page A4. Le corps est généré par [build.mjs](src/build.mjs) à partir des JSON de [src/resume](src/resume), selon `resume/scripts/template.cjs` du projet CV ; le balisage correspond à la sortie du site CV. Les polices sont des sous-ensembles WOFF2 par langue dans `docs/assets/resume/fonts/` ; les images et les trois PDF d’une page se trouvent dans `docs/assets/resume/`. Les pages CV portent `noindex, nofollow` et restent hors de `sitemap.xml` et de `llms.txt` ; leur sélecteur de langue ne propose que le chinois, l’anglais et le français.
 
 #### Barre de navigation flottante et interrupteur du mode perception
 
@@ -439,6 +472,8 @@ Les tailles des fichiers du site ont été mesurées fichier par fichier avec No
 | [qualifications.css](docs/assets/qualifications.css) | 3 232 | 1 180 |
 | **Σ CSS** | **32 549** | **9 290** |
 
+Les ressources des pages CV se trouvent dans `docs/assets/resume/` et n’entrent pas dans le tableau ci-dessus : `resume.css`, `page.css`, les trois feuilles de langue et `resume.js` totalisent 23 270 octets bruts et 7 227 octets en gzip -9 ; les 15 sous-ensembles de polices pèsent 219 460 octets.
+
 L’image WebP de montagne pèse 142 626 octets et porte l’attribut `fetchpriority="high"`. L’image du circuit utilise `loading="lazy"`, `srcset` et `sizes="90vw"`. Le navigateur choisit entre les versions de 720 et 1 440 pixels de large. La police du nom chinois ne contient que trois caractères et pèse 2 632 octets. Les licences des polices [Noto](docs/assets/fonts/pliu-noto-OFL.txt) et [Saira](docs/assets/fonts/pliu-saira-OFL.txt) sont incluses.
 
 ### 5. Mise en page adaptative, tactile et accessibilité
@@ -492,6 +527,7 @@ JS
 | Navigation et interrupteur | Dans Safari, faire défiler et redimensionner plusieurs fois la fenêtre pour vérifier l’alignement du flou. Dans Chrome, vérifier la réfraction des deux commandes, le clavier et la réduction des animations. |
 | Image d’accueil | Recaler le SVG dans `build.mjs`, les trajectoires et les points dans `drive.js`, puis le cadrage dans `styles.css`. |
 | Code QR WeChat | Remplacer `docs/assets/wechat.png`, vérifier le lien décodé et le fichier téléchargé, puis contrôler l’absence du bouton en anglais et en français. |
+| Pages CV | Synchroniser `resume/content/{zh-CN,en,fr}.json` et `output/pdf/` du projet CV vers `src/resume/` et `docs/assets/resume/files/`, régénérer les sous-ensembles de `docs/assets/resume/fonts/` puis relancer la génération. Vérifier le retour à la ligne du bouton de contact entre 320 et 390 px et l’aperçu d’impression sur une page A4. |
 | Adresse du site ou langue supplémentaire | Vérifier `site`, les abréviations, la profondeur des dossiers, les URL canoniques et les liens `hreflang`. Tester les liens vers les sections. |
 
 Après toute modification du code ou des ressources, relancer `node src/build.mjs` puis examiner `git diff -- docs` et `git diff --check`. Lors de cette vérification, deux générations successives ont produit des fichiers identiques. Les tests dans le navigateur ont aussi couvert les trois langues sans JavaScript, la première activation, les changements de mode répétés et l’indisponibilité simulée de WebGL 2.

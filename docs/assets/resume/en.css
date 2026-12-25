@@ -1,0 +1,48 @@
+@font-face { font-family: PuHui; src: url("fonts/en/puhui-400.woff2") format("woff2"); font-weight: 400; font-display: swap }
+@font-face { font-family: PuHui; src: url("fonts/en/puhui-500.woff2") format("woff2"); font-weight: 500; font-display: swap }
+@font-face { font-family: PuHui; src: url("fonts/en/puhui-700.woff2") format("woff2"); font-weight: 700; font-display: swap }
+@font-face { font-family: PuHui; src: url("fonts/en/puhui-800.woff2") format("woff2"); font-weight: 800; font-display: swap }
+@font-face { font-family: Latin; src: url("fonts/en/roboto-var.woff2") format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0000-024F, U+2010-2019 }
+
+/* ---------- Latin typography ---------- */
+.sheet { font: 400 8.15pt/1.33 Latin, PuHui, sans-serif; word-break: normal; overflow-wrap: normal; font-kerning: normal; font-variant-ligatures: none; hyphens: none }
+.sheet aside { font-size: 8.1pt; line-height: 1.36 }
+.sheet main { padding: 7.8mm 5.8mm 7mm 10mm }
+.sheet header { height: 17mm; margin-bottom: 3mm; gap: 4.5mm }
+.sheet h1 { font-size: 19pt; letter-spacing: .01em }
+.sheet header p { font-size: 9.3pt; letter-spacing: .01em; margin-top: 1.2mm }
+.sheet h2 { font-size: 10.8pt; letter-spacing: .01em; margin-bottom: 1mm; line-height: 1.2 }
+.sheet main section + section { margin-top: 3mm }
+.sheet article + article { margin-top: 2mm }
+.sheet h3 { font-size: 9.1pt }
+.sheet .entry-head { grid-template-columns: minmax(0, 1fr) 30mm 23mm; column-gap: 1.5mm; line-height: 1.28 }
+.sheet .location { font-size: 7.3pt }
+.sheet time { font-size: 8pt; font-weight: 500 }
+.sheet .client, .sheet .degree { font-size: 7.9pt; margin-top: .3mm }
+.sheet ul, .sheet .description { margin-top: 1mm }
+.sheet li + li { margin-top: .55mm }
+.sheet .intro p { font-size: 8.15pt; line-height: 1.33 }
+.sheet .primary li + li { margin-top: .9mm }
+.sheet .module { grid-template-columns: 20mm 1fr }
+.sheet .module > div > div + div { margin-top: .45mm }
+.sheet .education ul { font-size: 7.55pt; line-height: 1.31 }
+.sheet .intro p, .sheet .description, .sheet li:not(.module), .sheet .module > div > div, .sheet .languages p {
+  text-align: left;
+  text-align-last: start;
+  text-wrap: wrap;
+}
+.sheet aside { padding: 12mm 6mm 10mm 6mm; display: flex; flex-direction: column; justify-content: flex-start }
+.sheet aside section + section { margin-top: 12mm }
+.sheet aside h2 { margin-bottom: 3.5mm }
+.sheet .contact + .contact { margin-top: 3.6mm }
+.sheet .contact strong { font-size: 8.4pt; margin-bottom: .4mm }
+.sheet .contact .value a { display: block }
+.sheet .contact .value a + a { margin-top: .35mm }
+.sheet .contact a[href^="mailto:"] { font-size: 8.2pt }
+.sheet .homepage { font-size: 8.2pt }
+.sheet .languages p { font-size: 8.3pt; line-height: 1.4; margin: 0 }
+.sheet .languages p + p { margin-top: 3mm }
+.sheet .credential + .credential { margin-top: 4.5mm }
+.sheet .credential strong { font-size: 8.4pt; margin-bottom: .5mm }
+.sheet .detail { font-size: 8pt; line-height: 1.45; white-space: normal }
+.sheet .grade { font-weight: 600; display: inline; width: auto; margin-right: 1.2mm }

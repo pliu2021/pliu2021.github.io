@@ -1,0 +1,20 @@
+@font-face { font-family: PuHui; src: url("fonts/zh-CN/puhui-400.woff2") format("woff2"); font-weight: 400; font-display: swap }
+@font-face { font-family: PuHui; src: url("fonts/zh-CN/puhui-500.woff2") format("woff2"); font-weight: 500; font-display: swap }
+@font-face { font-family: PuHui; src: url("fonts/zh-CN/puhui-700.woff2") format("woff2"); font-weight: 700; font-display: swap }
+@font-face { font-family: PuHui; src: url("fonts/zh-CN/puhui-800.woff2") format("woff2"); font-weight: 800; font-display: swap }
+@font-face { font-family: Latin; src: url("fonts/zh-CN/roboto-var.woff2") format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0000-024F, U+2010-2019 }
+
+/* ---------- Chinese typography ---------- */
+.sheet { font: 400 8.6pt/1.46 Latin, PuHui, sans-serif; line-break: strict; word-break: normal; font-kerning: normal; font-variant-ligatures: none }
+.sheet aside { font-size: 8.5pt; line-height: 1.48 }
+.sheet .education ul { font-size: 8pt; line-height: 1.425 }
+.sheet time { font-weight: 500 }
+.sheet .intro p, .sheet .description, .sheet li:not(.module), .sheet .module > div > div, .sheet .languages p {
+  text-align: start;
+  text-wrap: wrap;
+}
+.sheet .module > div { letter-spacing: -.01em }
+.sheet .intro p { font-size: 8.85pt; line-height: 1.46 }
+.sheet header p, .sheet .intro p, .sheet .primary li { text-autospace: normal }
+.sheet .primary li + li { margin-top: 1.35mm }
+.sheet .grade { font-weight: 500; display: inline-block; width: 10.85mm }

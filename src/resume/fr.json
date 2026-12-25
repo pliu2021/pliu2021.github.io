@@ -1,0 +1,152 @@
+{
+  "name": "Pengfei LIU",
+  "role": "R&D ADAS · Ingénieur d’essais · Chef de projet",
+  "contactTitle": "Contact",
+  "contact": {
+    "phone": "Tél. : +86 183 1105 9468",
+    "phone2": "+33 6 05 53 09 18",
+    "email": "E-mail : liupengfei.career@icloud.com",
+    "homepage": "Site personnel : https://pliu2021.github.io"
+  },
+  "intro": {
+    "title": "Profil",
+    "text": "Ingénieur diplômé de Centrale Nantes (Diplôme d’ingénieur, propulsion), avec un parcours international et une expérience de bout en bout des essais et de la livraison de systèmes ADAS, ainsi qu’une pratique du cycle en V. Maîtrise professionnelle du français, de l’anglais et du chinois. Permis internes BMW de conduite d’essais et habilitations haute tension pour véhicules électriques."
+  },
+  "history": [
+    {
+      "title": "Expérience professionnelle",
+      "entries": [
+        {
+          "logo": "ARRK_Engineering",
+          "title": "ARRK Engineering — Chef de projet",
+          "date": "01/2025–11/2026",
+          "location": "Pékin, Chine",
+          "client": "Client : BMW Group, Centre de R&D de Pékin",
+          "points": [
+            "Solution ADAS interne BMW — essais en Chine : plans d’essais élaborés et mis en œuvre, suivi des essais routiers complexes, conformité et analyse des données de test, participation à la gestion des anomalies. Cumul solutions interne BMW et Momenta : 12 modèles (dont certains BMW M et Rolls-Royce pour 2027–2030) et plus de 1 000 cas de test. Essais d’été et d’endurance organisés et essais d’hiver à Heihe, conformes aux normes du constructeur et à la réglementation.",
+            "Momenta — anomalies et SGTL : participation à la gestion des anomalies. L’équipe a clôturé plus de 20 000 anomalies, dont la majorité avec la cause racine identifiée sous 3 jours et un hotfix livré sous 1 semaine. Sur SGTL (Stop & Go aux feux) dans le projet Momenta pour BMW Neue Klasse : gestion des exigences, boucle développement-validation et avancement de la livraison ; animation de la rédaction des spécifications de conception des essais et des spécifications de cas de test, et rédaction du manuel utilisateur SGTL.",
+            "Management d’équipe : encadrement direct de 20 personnes (10 aux essais et au développement des fonctions de conduite, 6 aux essais d’intégration, 3 au déploiement logiciel et 1 à l’appui administratif) ; responsabilité complète de l’affectation des tâches, des évaluations de performance, du suivi des présences et du recrutement."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Stages et projets",
+      "entries": [
+        {
+          "logo": "Renault",
+          "title": "Renault — Stagiaire validation ADAS",
+          "date": "04/2024–09/2024",
+          "location": "Guyancourt, France",
+          "points": [
+            "Mise à jour au Technocentre Renault des interfaces d’outils et de la logique d’affichage des signaux capteurs pour la version ADAS SWEET420, afin de soutenir la surveillance des signaux, le débogage et le diagnostic des équipes R&D.",
+            "Participation aux essais ADAS sur route, calibration des paramètres avec les fournisseurs et rédaction d’un manuel interne pour les équipes R&D mondiales. Langues de travail : français et anglais."
+          ]
+        },
+        {
+          "logo": "Orange",
+          "title": "Orange — Projet académique",
+          "date": "09/2023–03/2024",
+          "location": "Nantes (distanciel)",
+          "points": [
+            "Évaluation fondée sur les données des fournisseurs d’hébergement cloud à La Réunion et à Mayotte (départements d’outre-mer français), centrée sur la fiabilité de la disponibilité du service (uptime) et les indicateurs de performance.",
+            "Benchmarks concurrentiels des solutions d’infrastructure régionales et des accords de niveau de service (SLA) ; rédaction d’un rapport de conseil formel appuyé sur des méthodes d’étude de marché, assorti de recommandations stratégiques opérationnelles pour le commanditaire. Langue de travail : français."
+          ]
+        },
+        {
+          "logo": "Mercedes-Benz",
+          "title": "Mercedes-Benz (BBAC) — Stagiaire production",
+          "date": "06/2023–08/2023",
+          "location": "Yizhuang, Pékin",
+          "points": [
+            "Participation à un projet d’innovation interne au sein de l’usine de moteurs et développement d’un outil aidant les ingénieurs à localiser rapidement les problèmes de qualité sur les lignes de production ; requêtes et analyses SQL permettant de retracer les données de fabrication et d’identifier l’origine des anomalies plus rapidement et plus précisément."
+          ]
+        }
+      ]
+    }
+  ],
+  "education": {
+    "title": "Formation",
+    "entries": [
+      {
+        "title": "Centrale Nantes (École Centrale de Nantes)",
+        "degree": "Diplôme d’ingénieur | Spécialité Systèmes de propulsion",
+        "date": "09/2022–12/2024",
+        "location": "Nantes, France",
+        "points": [
+          {
+            "label": "Modules :",
+            "items": [
+              "Propulsion : moteurs à combustion interne, véhicules à hydrogène, véhicules électriques à batterie, véhicules hybrides, avions, navires et fusées, véhicules zéro émission, moteurs aéronautiques et spatiaux, simulation en mécanique des fluides, turbines et tuyères, batteries, moteurs électriques et gestion thermique, machine learning",
+              "International Business : entrepreneuriat, management, marketing, finance, droit, négociation, vente"
+            ]
+          },
+          {
+            "label": "Projets :",
+            "items": [
+              "Bilan carbone Well-to-Wheel (WTW) d’un bus articulé de 18 m à pile à combustible hydrogène",
+              "Analyse économique et bilan carbone du fret Rotterdam–Marseille en poids lourd hybride à e-fuels",
+              "Optimisation et simulation des performances du groupe motopropulseur d’une Peugeot 208 sur GT-Suite et AMESim"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Université du Jilin (Jilin University)",
+        "degree": "Bachelor of Engineering (B.Eng.) | Génie civil",
+        "date": "09/2018–06/2022",
+        "location": "Changchun, Chine",
+        "points": [
+          "09/2021–06/2022 : programme de formation conjointe entre l’Université du Jilin et Centrale Nantes (équivalent d’une année d’échange universitaire).",
+          "Cours suivis pendant l’année conjointe : programmation, big data, bases de données, conception de structures bâtimentaires, modélisation industrielle, sciences de gestion."
+        ]
+      }
+    ]
+  },
+  "languages": {
+    "title": "Langues",
+    "items": [
+      "Français : B2",
+      "Anglais : courant (langue de travail)",
+      "Chinois : langue maternelle"
+    ]
+  },
+  "driving": {
+    "title": "Permis et habilitations",
+    "items": [
+      {
+        "label": "Permis chinois C1D",
+        "details": [
+          "8 ans de permis, env. 200 000 km",
+          "Échange possible contre un permis français de catégories B et A2 dès l’établissement de la résidence normale en France, sous réserve des conditions de l’accord franco-chinois."
+        ]
+      },
+      {
+        "label": "Qualifications conduite BMW",
+        "details": [
+          "E0 / E1　Évitement d’urgence",
+          "B0 / B1　Gymkhana, drift, circuit"
+        ]
+      },
+      {
+        "label": "Habilitation haute tension",
+        "details": [
+          "ELF / HV-1 (véhicules électriques)"
+        ]
+      },
+      {
+        "label": "Expérience de conduite",
+        "details": [
+          "25 pays, 113 modèles conduits",
+          "Dont prototypes et véhicules de course"
+        ]
+      },
+      {
+        "label": "Karting",
+        "details": [
+          "Champion interne — BMW Group R&D"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,322 @@
+/* ==========================================================================
+   Resume subpage shell: light A4 stage with four floating glass actions
+   (back, language switch, print, export PDF). Sheet typography lives in
+   resume.css and the per-locale stylesheets.
+   ========================================================================== */
+
+body.resume-page {
+  --ui-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: #0c0e11;
+  color: #fafafa;
+}
+body.resume-page ::selection { background: rgba(255, 99, 46, 0.85); color: #080808 }
+.resume-page .skip-link { background: var(--orange); color: #080808 }
+
+/* ---------- Floating glass actions ---------- */
+.floating-actions {
+  position: fixed;
+  top: 20px;
+  right: 24px;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--ui-font);
+}
+.glass-btn {
+  -webkit-appearance: none;
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 14px;
+  border: 1px solid #9aa1aa;
+  border-radius: 12px;
+  background-color: rgba(255, 255, 255, 0.5);
+  -webkit-backdrop-filter: blur(1px);
+  backdrop-filter: blur(1px);
+  color: #0c0e11;
+  font-family: var(--ui-font);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: none;
+  transition: background-color 0.16s ease, transform 0.16s ease;
+}
+.glass-btn:hover {
+  background-color: var(--orange);
+  border-color: var(--orange);
+  color: #080808;
+  transform: translateY(-1px);
+}
+.glass-btn:active { transform: translateY(0) }
+.glass-btn .icon { width: 16px; height: 16px; color: #0c0e11 }
+.glass-btn:hover .icon, .glass-btn:active .icon { color: #080808 }
+.glass-btn:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px }
+.back-btn .icon { transform: rotate(180deg) }
+
+/* ---------- Language switch ---------- */
+.lang-switch { position: relative }
+/* Reset the global job-disclosure summary styles from styles.css. */
+.floating-actions .lang-switch > summary { flex-direction: row }
+.floating-actions .lang-switch > summary::after,
+.floating-actions .lang-switch[open] > summary::after { content: none; display: none }
+.lang-switch > summary { list-style: none }
+.lang-switch > summary::-webkit-details-marker { display: none }
+.lang-switch:not([open]) .lang-menu { display: none }
+.lang-trigger .chevron { width: 14px; height: 14px; transition: transform 0.18s ease }
+.lang-switch[open] .lang-trigger {
+  background-color: var(--orange);
+  border-color: var(--orange);
+  color: #080808;
+}
+.lang-switch[open] .lang-trigger .icon { color: #080808 }
+.lang-switch[open] .lang-trigger .chevron { transform: rotate(180deg) }
+.lang-current { min-width: 2em; text-align: left }
+.lang-current .short { display: none }
+
+.lang-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 20;
+  width: 248px;
+  padding: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 14px;
+  background: rgba(15, 20, 27, 0.96);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 22px 48px -20px rgba(0, 0, 0, 0.75), 0 2px 8px rgba(0, 0, 0, 0.4);
+  transform-origin: top right;
+  animation: menu-in 0.16s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+@keyframes menu-in {
+  from { opacity: 0; transform: translateY(-4px) scale(0.98) }
+  to { opacity: 1; transform: none }
+}
+@keyframes menu-up {
+  from { opacity: 0; transform: translateY(4px) scale(0.98) }
+  to { opacity: 1; transform: none }
+}
+.lang-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 10px;
+  border-radius: 10px;
+  color: #fafafa;
+  font-family: var(--ui-font);
+  text-decoration: none;
+  transition: background 0.14s ease;
+}
+.lang-option + .lang-option { margin-top: 2px }
+.lang-option:hover { background: rgba(255, 255, 255, 0.1) }
+.lang-option:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--orange) }
+.lang-option.is-active { background: var(--orange) }
+.lang-option.is-active:hover { background: var(--orange) }
+.lang-copy { display: flex; flex-direction: column; gap: 2px; min-width: 0 }
+.lang-native { color: #fafafa; font-size: 13.5px; font-weight: 600; line-height: 1.25; letter-spacing: 0.01em }
+.lang-desc { color: #9aa1aa; font-size: 11px; line-height: 1.25 }
+.lang-option.is-active .lang-native { color: #080808 }
+.lang-option.is-active .lang-desc { color: rgba(8, 8, 8, 0.72) }
+.lang-option .icon { width: 16px; height: 16px; color: #ff9064 }
+.lang-option.is-active .icon { color: #080808 }
+
+/* ---------- A4 stage ---------- */
+.page-stage { padding: 84px 20px 48px }
+.page-stage .sheet {
+  margin: 0 auto;
+  border-radius: 4px;
+  overflow: hidden;
+  scroll-margin-top: 80px;
+  box-shadow: 0 36px 84px -30px rgba(0, 0, 0, 0.85), 0 14px 30px -18px rgba(0, 0, 0, 0.7),
+    0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+.page-stage .sheet:focus { outline: none }
+.label-short { display: none }
+
+/* ==========================================================================
+   Mobile: single-column reading card, actions centered at the bottom
+   ========================================================================== */
+@media screen and (max-width: 880px) {
+  .page-stage { padding: 84px 12px 48px }
+  .page-stage .sheet {
+    display: block;
+    width: 100%;
+    max-width: 640px;
+    min-height: 0;
+    margin: 0 auto;
+    border-radius: 16px;
+    font-size: 13.5px;
+    line-height: 1.72;
+    box-shadow: 0 26px 56px -26px rgba(0, 0, 0, 0.8), 0 6px 16px -8px rgba(0, 0, 0, 0.55),
+      0 0 0 1px rgba(255, 255, 255, 0.08);
+  }
+  .sheet main { padding: 24px 20px 8px }
+  .sheet header { height: auto; margin-bottom: 20px; gap: 14px }
+  .sheet .portrait { flex: none; width: 64px; height: 64px; box-shadow: 0 8px 18px -8px rgba(12, 37, 51, 0.35) }
+  .sheet h1 { font-size: 27px; line-height: 1.12; letter-spacing: 0.05em }
+  .sheet header p { margin-top: 6px; color: #4d5d68; font-size: 13px; line-height: 1.45; letter-spacing: 0.02em }
+  .sheet h2 { margin-bottom: 10px; font-size: 16.5px; line-height: 1.3; letter-spacing: 0.03em }
+  .sheet h3 { font-size: 14.5px; line-height: 1.45 }
+  .sheet main section + section { margin-top: 22px }
+  .sheet article + article { margin-top: 18px }
+  .sheet .entry-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; line-height: 1.45 }
+  .sheet .entry-title { flex: 1 1 100%; white-space: normal }
+  .sheet .location { grid-column: auto; color: #60717c; font-size: 12px; line-height: 1.45; white-space: normal }
+  .sheet .location svg { width: 13px; height: 13px; margin-right: 4px; vertical-align: -2px }
+  .sheet time { grid-column: auto; margin-left: auto; color: #5b6b76; font-size: 12px; line-height: 1.45; white-space: nowrap }
+  .sheet .brand { width: 17px; height: 17px; margin-right: 7px; vertical-align: -3px }
+  .sheet .ARRK_Engineering { width: 36px; height: 12px }
+  .sheet .Renault { width: 14.5px }
+  .sheet .Orange { width: 16px; height: 16px }
+  .sheet .client, .sheet .degree { margin-top: 3px; font-size: 13px; line-height: 1.55 }
+  .sheet .client { margin-left: 0 }
+  .sheet .intro p { font-size: 13.5px; line-height: 1.76 }
+  .sheet ul, .sheet .description { margin-top: 8px }
+  .sheet li { padding-left: 15px; text-indent: -15px }
+  .sheet li::before { width: 5px; height: 5px; margin: 0 7px 0 2px; vertical-align: 0.32em }
+  .sheet li + li { margin-top: 6px }
+  .sheet .primary li + li { margin-top: 10px }
+  .sheet .module { display: block; padding-left: 0; text-indent: 0 }
+  .sheet .module::before { display: none }
+  .sheet .module > strong { display: block; margin-bottom: 2px; text-align: left; white-space: normal }
+  .sheet .module > div { letter-spacing: 0 }
+  .sheet .module > div > div + div { margin-top: 2px }
+  .sheet .education ul { font-size: 13px; line-height: 1.7 }
+  .sheet aside {
+    display: block;
+    padding: 22px 20px 26px;
+    border-top: 1px solid rgba(15, 37, 48, 0.07);
+    background:
+      radial-gradient(ellipse 100% 46% at 100% 0%, rgba(154, 222, 218, 0.5) 0%, rgba(209, 244, 233, 0.28) 55%, transparent 100%),
+      radial-gradient(ellipse 100% 40% at 0% 100%, rgba(207, 228, 253, 0.55) 0%, rgba(225, 246, 252, 0.35) 45%, transparent 100%),
+      #f7fafb;
+    font-size: 13.5px;
+    line-height: 1.72;
+  }
+  .sheet aside section + section { margin-top: 22px }
+  .sheet aside h2 { margin-bottom: 12px }
+  .sheet .contact + .contact { margin-top: 14px }
+  .sheet .contact strong { margin-bottom: 2px; font-size: 13.5px }
+  .sheet .contact a { white-space: normal; overflow-wrap: anywhere }
+  .sheet .contact a[href^="mailto:"] { font-size: 13.5px }
+  .sheet .homepage { font-size: 13px }
+  .sheet .backup { margin-top: 4px; font-size: 12.5px }
+  .sheet .backup small { font-size: 11px }
+  .sheet .qr {
+    width: 136px;
+    height: 136px;
+    margin: 10px 0 0;
+    padding: 7px;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 10px 22px -14px rgba(12, 37, 51, 0.35);
+  }
+  .sheet .languages p + p { margin-top: 10px }
+  .sheet .credential + .credential { margin-top: 14px }
+  .sheet .credential strong { margin-bottom: 3px; font-size: 13.5px }
+  .sheet .detail { font-size: 13px; line-height: 1.65; white-space: normal }
+  .sheet .grade { display: inline-block; width: auto; min-width: 62px; margin-right: 6px }
+}
+
+@media screen and (max-width: 640px) {
+  .page-stage { padding: 16px 12px 92px }
+  .floating-actions {
+    top: auto;
+    right: auto;
+    bottom: max(16px, env(safe-area-inset-bottom));
+    left: 50%;
+    width: max-content;
+    max-width: calc(100vw - 16px);
+    gap: 6px;
+    transform: translateX(-50%);
+  }
+  .glass-btn { height: 38px; padding: 0 10px; gap: 4px; border-radius: 11px; font-size: 12.5px }
+  .glass-btn .icon { width: 14px; height: 14px }
+  .lang-trigger .chevron { width: 12px; height: 12px }
+  .lang-current .full { display: none }
+  .lang-current .short { display: inline }
+  .lang-switch { position: static }
+  .lang-menu {
+    top: auto;
+    right: auto;
+    bottom: calc(100% + 10px);
+    left: 0;
+    transform-origin: bottom left;
+    animation-name: menu-up;
+  }
+}
+
+@media screen and (max-width: 400px) {
+  .has-short .label-full { display: none }
+  .has-short .label-short { display: inline }
+}
+
+@media screen and (max-width: 360px) {
+  .floating-actions { gap: 4px }
+  .glass-btn { padding: 0 8px; gap: 3px; font-size: 12px }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-btn, .lang-trigger .chevron { transition: none }
+}
+
+/* ==========================================================================
+   Print: only the A4 sheet. 296 mm absorbs Safari's pixel rounding so the
+   page stays a single A4 sheet (same approach as the CV site).
+   ========================================================================== */
+@media print {
+  html, body {
+    width: 210mm !important;
+    height: 296mm !important;
+    max-height: 296mm !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+    overflow: hidden !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  .floating-actions, .skip-link { display: none !important }
+  .page-stage {
+    display: block !important;
+    width: 210mm !important;
+    height: 296mm !important;
+    max-height: 296mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+  }
+  .page-stage .sheet {
+    display: grid !important;
+    width: 210mm !important;
+    height: 296mm !important;
+    min-height: 0 !important;
+    max-height: 296mm !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    overflow: hidden !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  .sheet aside {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}

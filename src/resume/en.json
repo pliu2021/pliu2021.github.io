@@ -1,0 +1,151 @@
+{
+  "name": "Pengfei LIU",
+  "role": "ADAS R&D · Test Engineer · Project Lead",
+  "contactTitle": "Contact",
+  "contact": {
+    "phone": "Phone: +86 183 1105 9468",
+    "phone2": "+33 6 05 53 09 18",
+    "email": "Email: liupengfei.career@icloud.com",
+    "homepage": "Personal Website: https://pliu2021.github.io"
+  },
+  "intro": {
+    "title": "Profile",
+    "text": "Engineering graduate of Centrale Nantes (Diplôme d’Ingénieur, Propulsion Systems) with an international background, end-to-end ADAS system testing and delivery experience, and working knowledge of V-model-based validation. Professional working proficiency in French, English and Chinese; BMW internal test-driving qualifications and electric-vehicle high-voltage work authorization."
+  },
+  "history": [
+    {
+      "title": "Work Experience",
+      "entries": [
+        {
+          "logo": "ARRK_Engineering",
+          "title": "ARRK Engineering — Project Lead",
+          "date": "2025.01–2026.11",
+          "location": "Beijing, China",
+          "client": "Client: BMW Group R&D Center Beijing",
+          "points": [
+            "BMW in-house ADAS testing in China: developed and implemented test plans, monitored complex road tests, handled data compliance and test-data analysis, and supported defect management. Combined scope across BMW in-house and Momenta solutions: 12 models (including selected BMW M and Rolls-Royce models for 2027–2030) and over 1,000 test cases. Organized summer and durability tests and winter testing in Heihe, ensuring compliance with corporate standards and regulatory requirements.",
+            "Momenta issue closure and SGTL delivery: supported defect management. The team closed over 20,000 issues in total, with most root causes identified within 3 days and hotfixes delivered within 1 week. For SGTL (Stop & Go at Traffic Lights) on the Momenta program for BMW Neue Klasse, owned requirements management, development-to-validation closure, and delivery follow-through, led drafting of test design and test case specifications, and authored the SGTL user manual.",
+            "Team management: directly managed a 20-person team (10 on driving-function testing and development, 6 on integration testing, 3 on software deployment, and 1 on administrative support), with full responsibility for task allocation, performance reviews, time and attendance management, and recruiting."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Internships & Projects",
+      "entries": [
+        {
+          "logo": "Renault",
+          "title": "Renault — ADAS Validation Intern",
+          "date": "2024.04–2024.09",
+          "location": "Guyancourt, France",
+          "points": [
+            "Updated supporting tool interfaces and sensor-signal display logic at the Renault Technocentre for the SWEET420 ADAS software release to support R&D teams with signal monitoring, version debugging, and on-road issue diagnosis.",
+            "Participated in on-road ADAS testing, collaborated with suppliers on parameter calibration, and authored an internal work manual for global R&D teams. Working languages: French and English."
+          ]
+        },
+        {
+          "logo": "Orange",
+          "title": "Orange — Course Project",
+          "date": "2023.09–2024.03",
+          "location": "Nantes (Remote)",
+          "points": [
+            "Led a data-driven evaluation of cloud hosting providers in La Réunion and Mayotte (French overseas departments), focusing on service uptime reliability and performance metrics.",
+            "Conducted competitive benchmarking of regional infrastructure solutions and service level agreements (SLAs), applying market research methods to write a formal consulting report with actionable strategic recommendations for the client. Working language: French."
+          ]
+        },
+        {
+          "logo": "Mercedes-Benz",
+          "title": "Mercedes-Benz (BBAC) — Manufacturing Intern",
+          "date": "2023.06–2023.08",
+          "location": "Yizhuang, Beijing",
+          "points": [
+            "Contributed to an internal innovation project at the engine plant, developing a tool to help engineers quickly locate production-line quality issues; built SQL query and analysis logic to trace production data and diagnose quality anomalies faster and more accurately."
+          ]
+        }
+      ]
+    }
+  ],
+  "education": {
+    "title": "Education",
+    "entries": [
+      {
+        "title": "Centrale Nantes (École Centrale de Nantes)",
+        "degree": "Diplôme d’Ingénieur | Propulsion Systems",
+        "date": "2022.09–2024.12",
+        "location": "Nantes, France",
+        "points": [
+          {
+            "label": "Modules:",
+            "items": [
+              "Propulsion: internal combustion engines, hydrogen-powered vehicles, battery electric vehicles, hybrid vehicles, aircraft, ships and rockets, zero-emission vehicles, aerospace engines, fluid dynamics simulation, turbines and nozzles, batteries, electric motors and thermal management, machine learning",
+              "International Business: entrepreneurship, management, marketing, finance, law, negotiation, sales"
+            ]
+          },
+          {
+            "label": "Projects:",
+            "items": [
+              "Well-to-Wheel (WTW) carbon calculation for an 18 m hydrogen fuel cell articulated bus",
+              "Rotterdam–Marseille e-fuel hybrid heavy-duty truck economics and carbon calculation",
+              "Peugeot 208 powertrain optimization and simulation on GT-Suite and AMESim"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Jilin University",
+        "degree": "Bachelor of Engineering (B.Eng.) | Civil Engineering",
+        "date": "2018.09–2022.06",
+        "location": "Changchun, China",
+        "points": [
+          "2021.09–2022.06: Joint academic program between Jilin University and Centrale Nantes (equivalent to a one-year study exchange).",
+          "Courses taken during the joint program: programming, big data, databases, building structural design, industrial modeling, and business studies."
+        ]
+      }
+    ]
+  },
+  "languages": {
+    "title": "Languages",
+    "items": [
+      "English: Fluent (working language)",
+      "Chinese: Native",
+      "French: B2"
+    ]
+  },
+  "driving": {
+    "title": "Driving & Qualifications",
+    "items": [
+      {
+        "label": "Chinese C1D Driver’s License",
+        "details": [
+          "8 years since issue, ~200,000 km"
+        ]
+      },
+      {
+        "label": "BMW Driving Qualifications",
+        "details": [
+          "E0 / E1　Emergency avoidance",
+          "B0 / B1　Gymkhana, drift, track"
+        ]
+      },
+      {
+        "label": "High-Voltage Work Permit",
+        "details": [
+          "ELF / HV-1 (electric vehicles)"
+        ]
+      },
+      {
+        "label": "Driving Experience",
+        "details": [
+          "25 countries, 113 vehicle models",
+          "Incl. prototypes and circuit race cars"
+        ]
+      },
+      {
+        "label": "Karting",
+        "details": [
+          "BMW Group R&D internal champion"
+        ]
+      }
+    ]
+  }
+}

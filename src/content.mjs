@@ -104,7 +104,7 @@ export const locales = {
       languages: [['中文', '母语'], ['英语', '高级，工作语言'], ['法语', 'B2']]
     },
     contact: {
-      title: '联系方式', body: '欢迎通过邮件或微信洽谈辅助驾驶研发、实车测试及项目管理相关岗位与合作机会。', email: '发送邮件',
+      title: '联系方式', body: '欢迎通过邮件或微信洽谈辅助驾驶研发、实车测试及项目管理相关岗位与合作机会。', email: '发送邮件', resume: '查看简历',
       address: '邮箱地址', copy: '复制邮箱', copied: '已复制', manual: '请手动复制', openMail: '打开邮件应用', close: '关闭'
     },
     back: '回到顶部'
@@ -202,7 +202,7 @@ export const locales = {
       languages: [['Mandarin Chinese', 'Native'], ['English', 'Advanced, working language'], ['French', 'B2']]
     },
     contact: {
-      title: 'Get in touch', body: 'For job opportunities or collaborations in ADAS development, vehicle testing or project management, please get in touch by email.', email: 'Send email',
+      title: 'Get in touch', body: 'For job opportunities or collaborations in ADAS development, vehicle testing or project management, please get in touch by email.', email: 'Send email', resume: 'View CV',
       address: 'Email address', copy: 'Copy address', copied: 'Copied', manual: 'Copy manually', openMail: 'Open email app', close: 'Close'
     },
     back: 'Back to top'
@@ -306,7 +306,7 @@ export const locales = {
       languages: [['Mandarin', 'Langue maternelle'], ['Anglais', 'Avancé, langue de travail'], ['Français', 'B2']]
     },
     contact: {
-      title: 'Contact', body: 'Pour toute offre d’emploi ou proposition de collaboration en développement ADAS, essais sur véhicule ou gestion de projet, privilégiez le courriel.', email: 'Envoyer un e-mail',
+      title: 'Contact', body: 'Pour toute offre d’emploi ou proposition de collaboration en développement ADAS, essais sur véhicule ou gestion de projet, privilégiez le courriel.', email: 'Envoyer un e-mail', resume: 'Voir le CV',
       address: 'Adresse e-mail', copy: 'Copier l’adresse', copied: 'Adresse copiée', manual: 'Copier manuellement', openMail: 'Ouvrir la messagerie', close: 'Fermer'
     },
     back: 'Retour en haut'
@@ -404,7 +404,7 @@ export const locales = {
       languages: [['中国語（普通話）', '母語'], ['英語', '上級・業務で使用'], ['フランス語', 'B2']]
     },
     contact: {
-      title: 'お問い合わせ', body: 'ADAS開発、車両試験、プロジェクト管理に関する採用や協業のご相談は、メールでご連絡ください。', email: 'メールを送る',
+      title: 'お問い合わせ', body: 'ADAS開発、車両試験、プロジェクト管理に関する採用や協業のご相談は、メールでご連絡ください。', email: 'メールを送る', resume: '履歴書を見る',
       address: 'メールアドレス', copy: 'アドレスをコピー', copied: 'コピーしました', manual: '手動でコピー', openMail: 'メールアプリを開く', close: '閉じる'
     },
     back: 'ページ上部へ'
@@ -502,7 +502,7 @@ export const locales = {
       languages: [['Mandarin', 'Muttersprache'], ['Englisch', 'Fortgeschritten, Arbeitssprache'], ['Französisch', 'B2']]
     },
     contact: {
-      title: 'Kontakt', body: 'Für Stellenangebote oder eine Zusammenarbeit in der ADAS-Entwicklung, der Fahrzeugerprobung oder im Projektmanagement erreichen Sie mich per E-Mail.', email: 'E-Mail senden',
+      title: 'Kontakt', body: 'Für Stellenangebote oder eine Zusammenarbeit in der ADAS-Entwicklung, der Fahrzeugerprobung oder im Projektmanagement erreichen Sie mich per E-Mail.', email: 'E-Mail senden', resume: 'Lebenslauf ansehen',
       address: 'E-Mail-Adresse', copy: 'Adresse kopieren', copied: 'Kopiert', manual: 'Manuell kopieren', openMail: 'E-Mail-App öffnen', close: 'Schließen'
     },
     back: 'Nach oben'
@@ -600,7 +600,7 @@ export const locales = {
       languages: [['Chino mandarín', 'Lengua materna'], ['Inglés', 'Avanzado, idioma de trabajo'], ['Francés', 'B2']]
     },
     contact: {
-      title: 'Contacto', body: 'Para ofertas de empleo o propuestas de colaboración en desarrollo de ADAS, pruebas de vehículos o gestión de proyectos, escríbeme por correo electrónico.', email: 'Enviar correo',
+      title: 'Contacto', body: 'Para ofertas de empleo o propuestas de colaboración en desarrollo de ADAS, pruebas de vehículos o gestión de proyectos, escríbeme por correo electrónico.', email: 'Enviar correo', resume: 'Ver currículum',
       address: 'Correo electrónico', copy: 'Copiar dirección', copied: 'Copiada', manual: 'Copiar manualmente', openMail: 'Abrir aplicación de correo', close: 'Cerrar'
     },
     back: 'Volver arriba'
@@ -698,7 +698,7 @@ export const locales = {
       languages: [['華語', '母語'], ['英語', '進階，工作語言'], ['法語', 'B2']]
     },
     contact: {
-      title: '聯絡方式', body: '如有 ADAS 研發、實車測試或專案管理方面的職缺或合作機會，歡迎透過電子郵件與我聯絡。', email: '傳送郵件',
+      title: '聯絡方式', body: '如有 ADAS 研發、實車測試或專案管理方面的職缺或合作機會，歡迎透過電子郵件與我聯絡。', email: '傳送郵件', resume: '查看履歷',
       address: '電子郵件地址', copy: '複製地址', copied: '已複製', manual: '請手動複製', openMail: '開啟郵件應用程式', close: '關閉'
     },
     back: '回到頂端'
@@ -796,7 +796,7 @@ export const locales = {
       languages: [['Cinese mandarino', 'Madrelingua'], ['Inglese', 'Avanzato, lingua di lavoro'], ['Francese', 'B2']]
     },
     contact: {
-      title: 'Contatti', body: 'Per opportunità di lavoro o collaborazioni nello sviluppo di sistemi ADAS, nel collaudo di veicoli o nella gestione di progetti, contattami via email.', email: 'Invia email',
+      title: 'Contatti', body: 'Per opportunità di lavoro o collaborazioni nello sviluppo di sistemi ADAS, nel collaudo di veicoli o nella gestione di progetti, contattami via email.', email: 'Invia email', resume: 'Vedi CV',
       address: 'Indirizzo email', copy: 'Copia indirizzo', copied: 'Copiato', manual: 'Copia manualmente', openMail: 'Apri l’app di posta', close: 'Chiudi'
     },
     back: 'Torna in alto'
@@ -894,7 +894,7 @@ export const locales = {
       languages: [['Mandarin', 'Modersmål'], ['Engelska', 'Avancerad nivå, arbetsspråk'], ['Franska', 'B2']]
     },
     contact: {
-      title: 'Kontakt', body: 'Kontakta mig gärna via e-post om jobbmöjligheter eller samarbeten inom ADAS-utveckling, fordonsprovning eller projektledning.', email: 'Skicka e-post',
+      title: 'Kontakt', body: 'Kontakta mig gärna via e-post om jobbmöjligheter eller samarbeten inom ADAS-utveckling, fordonsprovning eller projektledning.', email: 'Skicka e-post', resume: 'Visa CV',
       address: 'E-postadress', copy: 'Kopiera adress', copied: 'Kopierad', manual: 'Kopiera manuellt', openMail: 'Öppna e-postappen', close: 'Stäng'
     },
     back: 'Till sidans början'
