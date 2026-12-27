@@ -1,75 +1,38 @@
 import { writeFileSync } from 'node:fs';
-// Original generic electric fastback; metres. Sculta's Z-up car points toward +Y.
-const out = ['units("m")','smooth(48)'];
-const material = (name,color,metallic=0,roughness=.45,extra='') => ` | mat("${name}", color=(${color}), metallic=${metallic}, roughness=${roughness}${extra})`;
-const body = material('Mineral titanium','0.49,0.54,0.61',.86,.24);
-const glass = material('Smoked glass','0.045,0.075,0.10',.64,.12);
-const black = material('Satin carbon','0.075,0.085,0.098',.25,.4);
-const rubber = material('Performance rubber','0.035,0.039,0.043',0,.82);
-const alloy = material('Machined alloy','0.65,0.7,0.74',.92,.21);
-const rimBlack = material('Graphite alloy','0.12,0.14,0.17',.78,.27);
-const head = material('LED white','0.87,0.95,1',.1,.19,', emissive=(0.65,0.85,1), emissive_strength=1.1');
-const tail = material('LED red','0.72,0.035,0.025',.1,.21,', emissive=(1,0.07,0.025), emissive_strength=2.5');
-const orange = material('Ceramic orange','0.94,0.22,0.045',.2,.35);
-const p=(n,e,m)=>out.push(n+' = '+e+m);
-const vec=a=>'('+a.map(v=>Number(v.toFixed(5))).join(',')+')';
-const loft=sections=>'loft(['+sections.map(([y,w,b,t])=>{
- // Same 16 vertex profile for every station, from lower face to softly sloped shoulders.
- const ring=[[-.70,b],[-.89,b+.03],[-.97,b+.11],[-1,b+.26],[-.985,t-.12],[-.94,t-.04],[-.76,t-.005],[-.44,t],[.44,t],[.76,t-.005],[.94,t-.04],[.985,t-.12],[1,b+.26],[.97,b+.11],[.89,b+.03],[.70,b]];
- return '('+(-y).toFixed(4)+',['+ring.map(([x,h])=>vec([x*w,h])).reverse().join(',')+'])'
-}).reverse().join(',')+']) | rot(90,0,0)';
-const bodyStations=[[-2.25,.60,.29,.69],[-2.20,.76,.26,.77],[-2.05,.86,.23,.90],[-1.85,.94,.24,.99],[-1.53,.975,.24,1.04],[-1.15,.975,.23,1.02],[-.7,.955,.23,1.00],[0,.94,.23,1.01],[.75,.95,.23,1.005],[1.28,.985,.24,.96],[1.63,.98,.25,.89],[1.98,.92,.28,.74],[2.25,.82,.32,.66],[2.33,.68,.37,.63]];
-let cut='';
-for(const y of [-1.40,1.43])for(const x of [-.93,.93])cut+=` | cut(cyl(0.422,0.58,axis=x,segs=64,at=(${x},${y},0.37)))`;
-p('body',loft(bodyStations)+cut,body);
-const cabinStations=[[-1.4,.51,.89,1.00],[-1.25,.68,.94,1.12],[-.96,.79,.96,1.29],[-.58,.81,.97,1.49],[-.18,.78,.97,1.57],[.28,.76,.98,1.56],[.62,.73,.98,1.46],[.93,.69,.97,1.32],[1.18,.64,.92,1.16],[1.33,.55,.88,1.02]];
-// Profile bottom must stay below top, custom profile avoids degenerate small ends.
-const canopy=sections=>'loft(['+sections.map(([y,w,b,t])=>{
- const h=t-b; const ring=[[-1,b],[-.99,b+h*.3],[-.90,b+h*.68],[-.80,b+h*.88],[-.61,b+h*.985],[-.30,t],[.30,t],[.61,b+h*.985],[.80,b+h*.88],[.90,b+h*.68],[.99,b+h*.3],[1,b]];
- return '('+(-y).toFixed(4)+',['+ring.map(([x,z])=>vec([x*w,z])).reverse().join(',')+'])'
-}).reverse().join(',')+']) | rot(90,0,0)';
-p('canopy',canopy(cabinStations),glass);
-p('roof',canopy([[-.58,.46,1.47,1.50],[-.18,.55,1.545,1.585],[.28,.54,1.54,1.58],[.62,.42,1.42,1.47]]),body);
-const box=(x,y,z,at)=>`box(${x},${y},${z},at=${vec(at)})`;
-const tube=(pts,r)=>`tube([${pts.map(vec).join(',')}],r=${r})`;
-for(const s of [-1,1]){
- const S=s===-1?'L':'R';
- p('side_skirt_'+S,box(.075,1.90,.075,[s*.95,.02,.29])+' | bevel(all,0.016,segs=3)',black);
- p('side_window_trim_'+S,tube(cabinStations.map(([y,w,b,t])=>[s*w*.997,y,b+(t-b)*.09]),.012),body);
- p('pillar_'+S,tube([[s*.79,-.14,1.01],[s*.78,-.14,1.21],[s*.64,-.14,1.53]],.025),black);
- p('beltline_'+S,tube([[s*.85,1.43,.97],[s*.947,.88,.93],[s*.93,0,.92],[s*.945,-.85,.94],[s*.83,-1.61,.91]],.012),black);
- for(const [i,y] of [0.42,-.49].entries()){
-   p('door_handle_'+S+i,box(.020,.19,.04,[s*.956,y,.86])+' | bevel(all,0.008,segs=3)',alloy);
- }
- p('mirror_stalk_'+S,tube([[s*.67,0.87,1.15],[s*.92,.92,1.10]],.026),black);
- p('mirror_'+S,`sphere(1,segs=32,rings=16) | scale(.15,.105,.068) | move(${s*1.04},.91,1.12)`,body);
- p('mirror_glass_'+S,box(.13,.009,.052,[s*1.04,.813,1.12])+' | bevel(all,.003,segs=2)',alloy);
- p('headlamp_'+S,tube([[s*.38,2.31,.631],[s*.62,2.28,.653],[s*.79,2.14,.694],[s*.85,1.98,.735]],.022),head);
- p('headlamp_lower_'+S,tube([[s*.38,2.325,.58],[s*.63,2.28,.61],[s*.77,2.17,.648]],.011),head);
- p('tailbar_'+S,tube([[s*.10,-2.235,.71],[s*.56,-2.245,.73],[s*.78,-2.14,.77]],.026),tail);
- p('side_sensor_'+S,box(.025,.16,.09,[s*.965,1.03,.82])+' | bevel(all,.008,segs=2)',black);
- for(const [j,y] of [-1.4,1.43].entries()){
-   const id=S+j, x=s*.955, z=.37;
-   const prof=[[0,-.116],[.283,-.116],[.325,-.115],[.352,-.099],[.369,-.067],[.371,.067],[.352,.099],[.325,.115],[.283,.116],[0,.116]];
-   p('tire_'+id,`revolve([${prof.map(vec).join(',')}],segs=64) | rot(0,90,0) | move(${x},${y},${z})`,rubber);
-   p('rim_'+id,`cyl(.278,.09,axis=x,segs=64,at=(${x+s*.083},${y},${z}))`,rimBlack);
-   p('rim_ring_'+id,`torus(.267,.014,segs=64,rings=12) | rot(0,90,0) | move(${x+s*.134},${y},${z})`,alloy);
-   p('brake_'+id,`cyl(.217,.012,axis=x,segs=48,at=(${x+s*.121},${y},${z}))`,black);
-   p('caliper_'+id,box(.03,.065,.17,[x+s*.137,y+.175,z])+' | bevel(all,.008,segs=2)',orange);
-   for(let k=0;k<10;k++){
-      const a=k*Math.PI*2/10, deg=k*36;
-      p('spoke_'+id+'_'+k,`box(.022,.035,.223) | bevel(all,.005,segs=2) | rot(${deg},0,0) | move(${(x+s*.153).toFixed(4)},${(y-.131*Math.sin(a)).toFixed(4)},${(z+.131*Math.cos(a)).toFixed(4)})`,alloy)
-   }
-   p('hub_'+id,`cyl(.073,.035,axis=x,segs=32,at=(${x+s*.154},${y},${z}))`,rimBlack);
-   for(let k=0;k<5;k++){const a=k*Math.PI*2/5;p('lug_'+id+'_'+k,`cyl(.013,.012,axis=x,segs=8,at=(${x+s*.177},${y+.044*Math.sin(a)},${z+.044*Math.cos(a)}))`,alloy)}
- }
+// Photo-derived exterior proportions (metres), not manufacturer CAD.
+// BMW press kit: 4.782 L × 1.895 W × 1.635 H, 2.897 wheelbase.
+const out=['units("m")','smooth(48)'];
+const v=a=>'('+a.map(n=>Number(n.toFixed(5))).join(',')+')';
+const paint='mat("Deep ocean blue", color=(.095,.205,.39), metallic=.78, roughness=.23)';
+const glass='mat("Solar tinted glazing", color=(.026,.061,.092), metallic=.50, roughness=.13)';
+const black='mat("Satin black",color=(.027,.031,.038),metallic=.18,roughness=.38)';
+const rubber='mat("Road tire",color=(.023,.024,.027),metallic=0,roughness=.84)';
+const p=(name,expr,mat)=>out.push(name+' = '+expr+' | '+mat);
+// Longitudinal stations: Sculta +Y is the nose. Width, floor, shoulder and hood/boot.
+const body=[[-2.385,.57,.37,.79,.92],[-2.355,.72,.28,.96,1.04],[-2.22,.865,.235,1.045,1.123],[-2.06,.916,.226,1.092,1.152],[-1.8,.946,.226,1.114,1.168],[-1.45,.947,.224,1.105,1.157],[-1.11,.922,.224,1.079,1.13],[-.65,.91,.224,1.059,1.115],[-.10,.912,.224,1.047,1.109],[.50,.915,.224,1.044,1.112],[.91,.934,.225,1.058,1.13],[1.30,.947,.235,1.046,1.126],[1.49,.946,.24,1.015,1.082],[1.78,.924,.25,.981,1.046],[2.04,.895,.26,.963,1.04],[2.22,.871,.28,.951,1.025],[2.34,.802,.31,.925,1.003],[2.389,.67,.34,.905,.985]];
+// Interpolate cross sections densely with cubic Hermite and clamp to avoid overshoot.
+function dense(rows,step=.105){
+ const r=[];for(let i=0;i<rows.length-1;i++){const a=rows[i],b=rows[i+1],pre=rows[Math.max(0,i-1)],post=rows[Math.min(rows.length-1,i+2)];const count=Math.max(1,Math.ceil((b[0]-a[0])/step));
+ for(let k=0;k<count;k++){const t=k/count, dt=b[0]-a[0];r.push([a[0]+t*dt,...a.slice(1).map((x,j)=>{const y=b[j+1],m0=(y-pre[j+1])/(b[0]-pre[0])*dt,m1=(post[j+1]-x)/(post[0]-a[0])*dt;return Math.min(Math.max(x,y),Math.max(Math.min(x,y),(2*t**3-3*t*t+1)*x+(t**3-2*t*t+t)*m0+(-2*t**3+3*t*t)*y+(t**3-t*t)*m1))})]);}}r.push(rows.at(-1));return r;
 }
-p('front_lower_lip',box(1.40,.11,.055,[0,2.24,.335])+' | bevel(all,.012,segs=3)',black);
-p('front_intake',box(1.19,.06,.105,[0,2.306,.49])+' | bevel(all,.017,segs=4)',black);
-for(let i=0;i<8;i++)p('front_grille_'+i,box(.012,.065,.092,[-.49+i*.14,2.345,.485]),rimBlack);
-p('front_radar',box(.285,.06,.12,[0,2.32,.56])+' | bevel(all,.015,segs=3)',glass);
-p('rear_diffuser',box(1.20,.076,.105,[0,-2.22,.37])+' | bevel(all,.014,segs=3)',black);
-for(let i=0;i<5;i++)p('rear_fin_'+i,box(.025,.19,.067,[-.42+i*.21,-2.18,.32]),black);
-p('front_camera',box(.17,.13,.06,[0,1.01,1.28])+' | bevel(all,.015,segs=3)',black);
-p('rear_camera',box(.11,.04,.055,[0,-2.253,.66])+' | bevel(all,.008,segs=3)',black);
+function bodyRing(w,b,s,t){const d=s-b;const half=[[.0,b],[.48,b],[.72,b+.014],[.85,b+.043],[.922,b+.093],[.968,b+d*.28],[.966,b+d*.43],[.976,b+d*.61],[.994,b+d*.82],[1,s-.022],[.985,s+.018],[.945,s+.047],[.86,s+(t-s)*.73],[.72,t-.011],[.50,t-.004],[.25,t],[0,t]].map(([x,z])=>[x*w,z]);return [...half,...half.slice(1,-1).reverse().map(([x,z])=>[-x,z])]}
+function loft(rows,ring){return 'loft(['+rows.map(row=>'('+(-row[0]).toFixed(5)+',['+ring(...row.slice(1)).map(v).join(',')+'])').reverse().join(',')+']) | rot(90,0,0)'}
+let cut=loft(dense(body),bodyRing);
+for(const [y,x] of [[1.449,.814],[-1.448,.8165]])for(const s of [-1,1])cut+=' | cut(cyl(.431,.51,axis=x,segs=72,at='+v([s*x,y,.387])+'))';
+p('body',cut,paint);
+// Long near-horizontal roof, swept front screen, short upright rear glass.
+const cabin=[[-2.07,.66,1.04,1.12],[-1.93,.74,1.095,1.31],[-1.72,.759,1.10,1.473],[-1.49,.773,1.10,1.554],[-1.13,.784,1.09,1.605],[-.63,.786,1.075,1.625],[-.15,.783,1.07,1.63],[.28,.773,1.07,1.609],[.48,.752,1.08,1.57],[.69,.718,1.09,1.46],[.92,.687,1.105,1.31],[1.145,.625,1.115,1.165],[1.22,.56,1.11,1.13]];
+function cabinRing(w,b,t){const h=t-b;const side=[[0,b],[.60,b],[.88,b],[1,b],[.995,b+.18*h],[.967,b+.40*h],[.925,b+.62*h],[.872,b+.80*h],[.79,b+.93*h],[.69,b+.98*h],[.50,t],[.26,t],[0,t]].map(([x,z])=>[x*w,z]);return [...side,...side.slice(1,-1).reverse().map(([x,z])=>[-x,z])]}
+p('glazing',loft(dense(cabin,.10),cabinRing),glass);
+// Body-colour roof skin with the glass roof inset added in the detailing step.
+const roof=[[-1.72,.46,1.465,1.484],[-1.50,.61,1.533,1.574],[-1.13,.66,1.58,1.620],[-.63,.677,1.601,1.635],[-.15,.677,1.608,1.635],[.28,.64,1.59,1.619],[.48,.54,1.554,1.584],[.60,.40,1.516,1.53]];
+p('roof',loft(dense(roof,.09),cabinRing),paint);
+// Wheel radii and centres reference the 21-inch style from the photos.
+for(const [s,n] of [[-1,'left'],[1,'right']]){
+ for(const [j,y,x] of [[0,1.449,.814],[1,-1.448,.8165]]){
+ const profile=[[0,-.116],[.265,-.116],[.292,-.125],[.335,-.123],[.369,-.102],[.384,-.067],[.387,.067],[.369,.102],[.335,.123],[.292,.125],[.265,.116],[0,.116]];
+ p('tire_'+n+j,'revolve(['+profile.map(v).join(',')+'],segs=96) | rot(0,90,0) | move'+v([s*x,y,.387]),rubber);
+ }
+ p('sill_'+n,'box(.055,1.97,.077,at='+v([s*.875,.0,.271])+') | bevel(all,.019,segs=4)',black);
+}
 writeFileSync(new URL('./vehicle.sculta',import.meta.url),out.join('\n')+'\n');
