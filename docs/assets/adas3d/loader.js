@@ -1,18 +1,37 @@
-// Download the viewer and instantiate WebGL only after explicit user interaction.
-for (const disclosure of document.querySelectorAll('[data-adas-disclosure]')) {
-  const template = disclosure.querySelector('template[data-adas-template]');
+// Download the viewer only after the user opens the native modal.
+const trigger = document.querySelector('[data-adas-open]');
+const dialog = document.querySelector('[data-adas-dialog]');
+if (trigger && dialog) {
+  const template = dialog.querySelector('template[data-adas-template]');
+  const closer = dialog.querySelector('[data-adas-close]');
   let started = false;
-  const load = () => {
-    if (!disclosure.open || started || !template) return;
+  trigger.addEventListener('click', () => {
+    if (dialog.open) return;
+    dialog.showModal();
+    trigger.setAttribute('aria-expanded', 'true');
+    if (started || !template) return;
     started = true;
-    disclosure.append(template.content.cloneNode(true));
+    dialog.append(template.content.cloneNode(true));
     template.remove();
-    import(new URL(disclosure.dataset.viewer, document.baseURI).href).catch(error => {
+    // Do not call preventDefault: the wheel must scroll normally.
+    // Capture before OrbitControls' non-passive bubble listener can zoom.
+    dialog.querySelector('canvas').addEventListener('wheel', event => {
+      event.stopImmediatePropagation();
+    }, {capture:true, passive:true});
+    import(new URL(dialog.dataset.viewer, document.baseURI).href).catch(error => {
       console.warn('3D preview unavailable:', error);
-      const root = disclosure.querySelector('[data-adas3d]');
+      const root = dialog.querySelector('[data-adas3d]');
       if (root) root.dataset.state = 'error';
     });
-  };
-  disclosure.addEventListener('toggle', load);
-  load();
+  });
+  closer.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => {
+    if (event.target !== dialog) return;
+    const rect = dialog.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+  });
+  dialog.addEventListener('close', () => {
+    trigger.setAttribute('aria-expanded', 'false');
+    trigger.focus({preventScroll:true});
+  });
 }

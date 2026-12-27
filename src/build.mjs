@@ -5,7 +5,7 @@ import { icon } from './icons.mjs';
 import { locales } from './content.mjs';
 import { guides, references } from './qualifications.mjs';
 import { resumeUI } from './resume/ui.mjs';
-import { renderADAS3D } from './adas3d/content.mjs';
+import { renderADAS3D, renderADAS3DTrigger, licenseLabels } from './adas3d/content.mjs';
 
 const site = 'https://pliu2021.github.io/';
 const email = 'liupengfei.career@icloud.com';
@@ -486,6 +486,7 @@ function renderPage(lang, page) {
         <div class="work-head">
           <h2 id="experience-title"><span>01</span>${escape(page.experience.title)}</h2>
           <canvas class="perception" width="600" height="510" aria-hidden="true"></canvas>
+          ${renderADAS3DTrigger(lang,escape)}
         </div>
         <div class="jobs">
           ${jobs}
@@ -562,6 +563,7 @@ function renderPage(lang, page) {
       <img class="horizon" src="${asset('horizon.svg')}" width="1400" height="190" alt="">
       <div class="footer-inner">
         <span><img src="${asset('mark.svg')}" width="43" height="20" alt="">© ${escape(page.name)}</span>
+        <a class="asset-license-link" href="${root}licenses.html">${escape(licenseLabels[lang]??licenseLabels.en)}</a>
         <a href="#top">${escape(page.back)} ${icon('up')}</a>
       </div>
     </div>

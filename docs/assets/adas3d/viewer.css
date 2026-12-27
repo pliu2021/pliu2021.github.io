@@ -34,26 +34,20 @@
 @media(max-width:600px){.adas3d{padding-top:58px}.adas3d-heading{align-items:flex-start;flex-direction:column;gap:18px;padding-bottom:18px}.adas3d-stage{height:clamp(360px,100vw,480px)}.adas3d-foot{align-items:flex-start;flex-direction:column;gap:7px;padding-top:16px}.adas3d-legend{font-size:11px;gap:4px;top:10px}.adas3d-reticle{inset:10px 16px}.adas3d-switch button{padding-inline:13px}}
 @media(prefers-reduced-motion:reduce){.adas3d-stage canvas,.adas3d-switch button,.adas3d-views button,.adas3d-legend button{transition:none}}
 .adas3d-poster{object-fit:contain}
-.adas3d-credit{color:#7b8795;font-size:11px;line-height:1.55;padding-block:0 6px}.adas3d-credit a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 
-/* A compact native disclosure belongs to the work-experience section. */
-.adas3d-disclosure{margin-top:clamp(35px,5vw,76px)}
-.adas3d-disclosure-summary{display:flex;align-items:center;gap:16px;list-style:none;padding-block:19px;border-top:1px solid #ffffff24;border-bottom:1px solid #ffffff24;cursor:pointer;color:inherit;transition:border-color .2s,background .2s}
-.adas3d-disclosure-summary::-webkit-details-marker{display:none}
-.adas3d-disclosure-summary::marker{content:""}
-.adas3d-disclosure-summary:hover{border-color:#ffffff75}
-.adas3d-disclosure-summary:focus-visible{outline:2px solid var(--orange,#ff7846);outline-offset:4px}
-.adas3d-disclosure-icon{width:44px;height:44px;display:grid;place-items:center;flex:0 0 auto;color:var(--orange,#ff7846);border:1px solid #ffffff25;border-radius:10px}
-.adas3d-disclosure-title{display:grid;gap:3px;flex:1;min-width:0}
-.adas3d-disclosure-title strong{font-size:clamp(16px,1.7vw,21px);line-height:1.25;font-weight:600;letter-spacing:-.02em}
-.adas3d-disclosure-title small{font-size:13px;color:#a8afbb}
-.adas3d-disclosure-action{display:flex;gap:10px;align-items:center;color:#e3e7ed;font-size:14px;text-align:right}
-.adas3d-disclosure-action svg{flex:0 0 auto;transition:transform .2s}
-.adas3d-close-label,.adas3d-disclosure[open] .adas3d-open-label{display:none}
-.adas3d-disclosure[open] .adas3d-close-label{display:inline}
-.adas3d-disclosure[open] .adas3d-disclosure-action svg{transform:rotate(180deg)}
-.adas3d-disclosure .adas3d{margin-top:18px;padding:clamp(24px,4vw,48px) 0 22px}
-@media(max-width:600px){.adas3d-disclosure-summary{gap:10px;padding-block:15px}.adas3d-disclosure-title small{font-size:12px}.adas3d-disclosure-action{font-size:12px;gap:5px}.adas3d-disclosure-icon{width:37px;height:37px}.adas3d-disclosure-icon svg{width:22px;height:22px}}
-@media(prefers-reduced-motion:reduce){.adas3d-disclosure-summary,.adas3d-disclosure-action svg{transition:none}}
-.adas3d-disclosure-summary{flex-direction:row;padding-inline:0}
-.adas3d-disclosure-summary::after{content:none}
+/* The launch button sits immediately under the original left-side animation. */
+.adas3d-trigger{display:flex;align-items:center;justify-content:center;gap:10px;min-height:44px;width:fit-content;max-width:100%;margin:12px auto 0;padding:10px 19px;border:1px solid #ffffff30;border-radius:999px;background:#ffffff08;color:#ededf0;font-weight:600;font-size:14px;cursor:pointer;transition:background .2s,border-color .2s}
+.adas3d-trigger svg{color:var(--orange,#ff7846);flex:none}
+.adas3d-trigger:hover{background:#ffffff16;border-color:#ffffff75}
+.adas3d-trigger:focus-visible,.adas3d-dialog-close:focus-visible{outline:2px solid var(--orange,#ff7846);outline-offset:3px}
+.adas3d-dialog{position:fixed;inset:0;margin:auto;padding:0;width:min(1240px,calc(100vw - 32px));max-width:none;max-height:calc(100dvh - 32px);overflow:auto;overscroll-behavior:contain;border:1px solid #ffffff26;border-radius:18px;background:#0d1117;color:#f5f6f7;box-shadow:0 24px 96px #000b}
+.adas3d-dialog::backdrop{background:#05070bd4;backdrop-filter:blur(8px)}
+.adas3d-dialog-close{position:absolute;z-index:5;right:17px;top:14px;width:44px;height:44px;display:grid;place-items:center;border:1px solid #ffffff30;border-radius:50%;background:#ffffff09;color:#f5f6f7;cursor:pointer}
+.adas3d-dialog-close:hover{background:#ffffff20}
+.adas3d-dialog .adas3d{padding:9px 0 8px;border:0}
+.adas3d-dialog .adas3d-heading{align-items:center;justify-content:center;min-height:60px;padding:5px 52px 10px;width:calc(100% - 24px)}
+.adas3d-dialog .adas3d-stage{height:clamp(280px,62dvh,650px)}
+.adas3d-dialog .adas3d-foot{justify-content:center;align-items:center;min-height:52px;padding-top:5px;width:calc(100% - 24px)}
+.asset-license-link{margin-left:auto;font-size:inherit;color:inherit}
+@media(max-width:600px){.adas3d-trigger{margin-top:5px}.adas3d-dialog{width:calc(100vw - 16px);max-height:calc(100dvh - 16px);border-radius:13px}.adas3d-dialog-close{top:12px;right:9px;width:38px;height:38px}.adas3d-dialog .adas3d-heading{padding-inline:39px;min-height:54px}.adas3d-dialog .adas3d-switch button{font-size:13px;padding:8px 11px}.adas3d-dialog .adas3d-stage{height:clamp(280px,55dvh,440px)}.adas3d-dialog .adas3d-views{flex-wrap:wrap;justify-content:center}.adas3d-dialog .adas3d-views button{min-width:40px;padding-inline:9px}.asset-license-link{margin-left:0}}
+@media(prefers-reduced-motion:reduce){.adas3d-trigger{transition:none}}
