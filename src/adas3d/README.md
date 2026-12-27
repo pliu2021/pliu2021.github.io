@@ -31,4 +31,4 @@ node src/build.mjs
 python -m http.server 8080 --directory docs
 ```
 
-The existing site loads immediately, uses local GLB/Three.js/Meshopt assets and supports front/rear/top/side, zoom and orbit. Actual iPhone/Safari hardware frame rate remains unverified. No paid services, no publication to main.
+The disclosure is located below the work experience within all nine locale pages. The viewer markup is inert in a template until the first expansion; the tiny loader then dynamically imports Three.js and fetches the local GLB and poster. The viewer remains cached on collapse/reopen, and its intersection observer pauses rendering while hidden. The site uses local GLB/Three.js/Meshopt assets and supports front/rear/top/side, zoom and orbit. Actual iPhone/Safari hardware frame rate remains unverified. No paid services, no publication to main.

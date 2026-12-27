@@ -35,3 +35,25 @@
 @media(prefers-reduced-motion:reduce){.adas3d-stage canvas,.adas3d-switch button,.adas3d-views button,.adas3d-legend button{transition:none}}
 .adas3d-poster{object-fit:contain}
 .adas3d-credit{color:#7b8795;font-size:11px;line-height:1.55;padding-block:0 6px}.adas3d-credit a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+
+/* A compact native disclosure belongs to the work-experience section. */
+.adas3d-disclosure{margin-top:clamp(35px,5vw,76px)}
+.adas3d-disclosure-summary{display:flex;align-items:center;gap:16px;list-style:none;padding-block:19px;border-top:1px solid #ffffff24;border-bottom:1px solid #ffffff24;cursor:pointer;color:inherit;transition:border-color .2s,background .2s}
+.adas3d-disclosure-summary::-webkit-details-marker{display:none}
+.adas3d-disclosure-summary::marker{content:""}
+.adas3d-disclosure-summary:hover{border-color:#ffffff75}
+.adas3d-disclosure-summary:focus-visible{outline:2px solid var(--orange,#ff7846);outline-offset:4px}
+.adas3d-disclosure-icon{width:44px;height:44px;display:grid;place-items:center;flex:0 0 auto;color:var(--orange,#ff7846);border:1px solid #ffffff25;border-radius:10px}
+.adas3d-disclosure-title{display:grid;gap:3px;flex:1;min-width:0}
+.adas3d-disclosure-title strong{font-size:clamp(16px,1.7vw,21px);line-height:1.25;font-weight:600;letter-spacing:-.02em}
+.adas3d-disclosure-title small{font-size:13px;color:#a8afbb}
+.adas3d-disclosure-action{display:flex;gap:10px;align-items:center;color:#e3e7ed;font-size:14px;text-align:right}
+.adas3d-disclosure-action svg{flex:0 0 auto;transition:transform .2s}
+.adas3d-close-label,.adas3d-disclosure[open] .adas3d-open-label{display:none}
+.adas3d-disclosure[open] .adas3d-close-label{display:inline}
+.adas3d-disclosure[open] .adas3d-disclosure-action svg{transform:rotate(180deg)}
+.adas3d-disclosure .adas3d{margin-top:18px;padding:clamp(24px,4vw,48px) 0 22px}
+@media(max-width:600px){.adas3d-disclosure-summary{gap:10px;padding-block:15px}.adas3d-disclosure-title small{font-size:12px}.adas3d-disclosure-action{font-size:12px;gap:5px}.adas3d-disclosure-icon{width:37px;height:37px}.adas3d-disclosure-icon svg{width:22px;height:22px}}
+@media(prefers-reduced-motion:reduce){.adas3d-disclosure-summary,.adas3d-disclosure-action svg{transition:none}}
+.adas3d-disclosure-summary{flex-direction:row;padding-inline:0}
+.adas3d-disclosure-summary::after{content:none}

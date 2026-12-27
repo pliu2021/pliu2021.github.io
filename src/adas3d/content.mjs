@@ -10,10 +10,30 @@ const labels={
  sv:['3D-perception','Studio','Perception','Fram','Ovan','Sida','Återställ vy','Dra för att rotera · Skrolla eller nyp för att zooma','Kamera','Radar','Fisheye','Läser in 3D-fordon…','3D är inte tillgängligt på enheten']
 };
 const rearLabels={"zh-CN": "后视", "zh-Hant": "後視", "en": "Rear", "fr": "Arrière", "de": "Hinten", "es": "Trasera", "it": "Retro", "ja": "背面", "sv": "Bak"};
+const disclosureLabels={
+ 'zh-CN':['展开 3D 演示','收起演示'],
+ 'zh-Hant':['展開 3D 展示','收起展示'],
+ en:['Explore in 3D','Close demonstration'],
+ fr:['Explorer en 3D','Fermer la démonstration'],
+ de:['In 3D erkunden','Demonstration schließen'],
+ es:['Explorar en 3D','Cerrar demostración'],
+ it:['Esplora in 3D','Chiudi dimostrazione'],
+ ja:['3Dで見る','デモを閉じる'],
+ sv:['Utforska i 3D','Stäng demonstrationen']
+};
 export function renderADAS3D(lang,asset,escape){
  const [title,studio,perception,front,top,side,reset,hint,camera,radar,lateral,loading,failed]=labels[lang]??labels.en;
  const e=escape;const rear=rearLabels[lang]??rearLabels.en;
- return `<section class="adas3d" aria-labelledby="adas3d-title" data-adas3d data-model="${asset('adas3d/vehicle.glb')}" data-state="loading" data-mode="studio">
+ const [openLabel,closeLabel]=disclosureLabels[lang]??disclosureLabels.en;
+ return `<details class="adas3d-disclosure" data-adas-disclosure data-viewer="${asset('adas3d/viewer.js')}">
+      <summary class="wrap adas3d-disclosure-summary">
+        <span class="adas3d-disclosure-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="m12 2.8 8.5 4.8v9L12 21.3l-8.5-4.7v-9L12 2.8Z"/><path d="m3.5 7.6 8.5 4.9 8.5-4.9M12 12.5v8.8"/></svg></span>
+        <span class="adas3d-disclosure-title"><strong>BMW M4 Competition</strong><small>${e(title)}</small></span>
+        <span class="adas3d-disclosure-action"><span class="adas3d-open-label">${e(openLabel)}</span><span class="adas3d-close-label">${e(closeLabel)}</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+      </summary>
+      <noscript><p class="wrap">${e(failed)}</p></noscript>
+      <template data-adas-template>
+      <section class="adas3d" aria-labelledby="adas3d-title" data-adas3d data-model="${asset('adas3d/vehicle.glb')}" data-state="loading" data-mode="studio">
       <div class="wrap adas3d-heading">
         <h2 id="adas3d-title"><span>BMW M4 COMPETITION</span>${e(title)}</h2>
         <div class="adas3d-switch" role="group" aria-label="${e(title)}">
@@ -39,5 +59,7 @@ export function renderADAS3D(lang,asset,escape){
         </div>
         <div class="wrap adas3d-credit"><a href="https://sketchfab.com/3d-models/bmw-m4-competition-m-package-5c0a2dafb1ad408d9fc9eeef9aee531b" target="_blank" rel="noopener noreferrer">3D: SRT Performance™</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> · ${lang.startsWith('zh')?'感知布局示意':'Sensor-layout demonstration'}</div>
       </div>
-    </section>`;
+    </section>
+      </template>
+    </details>`;
 }
