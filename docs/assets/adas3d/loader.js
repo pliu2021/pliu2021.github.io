@@ -13,11 +13,6 @@ if (trigger && dialog) {
     started = true;
     dialog.append(template.content.cloneNode(true));
     template.remove();
-    // Do not call preventDefault: the wheel must scroll normally.
-    // Capture before OrbitControls' non-passive bubble listener can zoom.
-    dialog.querySelector('canvas').addEventListener('wheel', event => {
-      event.stopImmediatePropagation();
-    }, {capture:true, passive:true});
     import(new URL(dialog.dataset.viewer, document.baseURI).href).catch(error => {
       console.warn('3D preview unavailable:', error);
       const root = dialog.querySelector('[data-adas3d]');
