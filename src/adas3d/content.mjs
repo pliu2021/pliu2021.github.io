@@ -28,7 +28,7 @@ export function renderADAS3D(lang,asset,escape){
           <div class="adas3d-reticle" aria-hidden="true"><span>+</span><span>+</span><span>+</span><span>+</span></div>
           <p class="adas3d-loading" role="status">${e(loading)}</p>
           <p class="adas3d-error" role="status">${e(failed)}</p>
-          <div class="adas3d-legend" aria-hidden="true"><span><i></i>${e(camera)} ×3</span><span><i></i>${e(radar)} ×5</span><span><i></i>${e(lateral)} ×4</span></div>
+          <div class="adas3d-legend" role="group" aria-label="${e(perception)}"><button type="button" data-adas-sensor-type="camera" aria-pressed="true"><i></i>${e(camera)} ×3</button><button type="button" data-adas-sensor-type="radar" aria-pressed="true"><i></i>${e(radar)} ×5</button><button type="button" data-adas-sensor-type="fisheye" aria-pressed="true"><i></i>${e(lateral)} ×4</button></div>
         </div>
         <div class="wrap adas3d-foot">
           <p id="adas3d-hint">${e(hint)}</p>

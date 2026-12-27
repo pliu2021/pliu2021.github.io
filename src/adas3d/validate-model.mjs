@@ -1,0 +1,34 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import * as THREE from 'three';
+import { createSensorVolumes } from './sensor-volumes.mjs';
+const binary=readFileSync(new URL('../../docs/assets/adas3d/vehicle.glb',import.meta.url));
+assert.equal(binary.toString('ascii',0,4),'glTF');
+const size=binary.readUInt32LE(12);const gltf=JSON.parse(binary.toString('utf8',20,20+size));
+assert(gltf.extensionsUsed.includes('EXT_meshopt_compression'));
+const extras=gltf.nodes.find(n=>Array.isArray(n.extras?.sensors)).extras;
+const sensors=extras.sensors;assert.equal(sensors.length,12);
+const count=t=>sensors.filter(s=>s.type===t).length;
+assert.equal(count('radar'),5);assert.equal(count('camera'),3);assert.equal(count('fisheye'),4);
+assert.equal(new Set(sensors.map(s=>s.id)).size,12);
+assert(sensors.every(s=>s.p[1]>0.5),'Every emitter must originate above the ground at its mount height.');
+const result=createSensorVolumes(sensors);
+assert.equal(result.emitters.length,12);
+result.group.updateMatrixWorld(true);
+for(const [i,sensor] of sensors.entries()){
+ const mount=result.group.children[i];assert.equal(mount.name,sensor.id);
+ const actual=mount.getWorldPosition(new THREE.Vector3());
+ assert(actual.distanceTo(new THREE.Vector3(...sensor.p))<1e-8);
+ const direction=new THREE.Vector3(0,0,1).applyQuaternion(mount.quaternion);
+ const heading=THREE.MathUtils.degToRad(sensor.heading);
+ assert(direction.distanceTo(new THREE.Vector3(Math.sin(heading),0,Math.cos(heading)))<1e-8);
+ const surface=mount.children[0].geometry.attributes.position;
+ assert.equal(surface.getX(0),0);assert.equal(surface.getY(0),0);assert.equal(surface.getZ(0),0);
+ const ys=Array.from({length:surface.count},(_,i)=>surface.getY(i));
+ assert(Math.max(...ys)-Math.min(...ys)>0.05, 'Signal must have volume, not be a flat fan');
+}
+result.setTypeVisible('radar',false);assert.equal(result.categories.get('radar').filter(o=>o.visible).length,0);
+result.setTypeVisible('radar',true);assert.equal(result.categories.get('radar').filter(o=>o.visible).length,5);
+result.update(100,false);const initial=result.emitters[0].sweep.scale.x;result.update(500,false);assert.notEqual(initial,result.emitters[0].sweep.scale.x);
+result.update(600,true);const stable=result.emitters[0].sweep.scale.x;result.update(900,true);assert.equal(stable,result.emitters[0].sweep.scale.x);
+console.log(JSON.stringify({status:'PASS',parts:extras.parts,authoringTriangles:extras.triangles,compressedBytes:binary.byteLength,emitters:12,radar:5,camera:3,fisheye:4,allMountOriginsExact:true}));

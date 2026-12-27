@@ -56,8 +56,8 @@
   <link rel="preload" href="../assets/fonts/pliu-saira.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="../assets/styles.css?v=3a292290c111">
   <link rel="stylesheet" href="../assets/moment.css?v=0e094bb115d1">
-  <link rel="stylesheet" href="../assets/adas3d/viewer.css?v=f8b6c32f2e0d">
-  <script type="module" src="../assets/adas3d/viewer.js?v=da0bc76ed279"></script>
+  <link rel="stylesheet" href="../assets/adas3d/viewer.css?v=392e22b9487f">
+  <script type="module" src="../assets/adas3d/viewer.js?v=dd782337956c"></script>
   <noscript><style>.header-inner .menu { display: none }</style></noscript>
   <script type="module" src="../assets/language.js?v=fc7c4f281ae3" data-drive="../assets/drive.js?v=4ec8088df914" data-scan="../assets/scan.js?v=3c6277b3a93f" data-demo="../assets/perception.js?v=def2c03ba925" data-marquee="../assets/moment.js?v=5659031ee018"></script>
   <script type="module" src="../assets/language-menu.js?v=364eb345d662"></script>
@@ -148,7 +148,7 @@
       </div>
     </section>
 
-    <section class="adas3d" aria-labelledby="adas3d-title" data-adas3d data-model="../assets/adas3d/vehicle.glb?v=438a7dc60ac7" data-state="loading" data-mode="studio">
+    <section class="adas3d" aria-labelledby="adas3d-title" data-adas3d data-model="../assets/adas3d/vehicle.glb?v=3a571dd9e0ab" data-state="loading" data-mode="studio">
       <div class="wrap adas3d-heading">
         <h2 id="adas3d-title"><span>BMW iX3 / NEUE KLASSE</span>3D-Wahrnehmung</h2>
         <div class="adas3d-switch" role="group" aria-label="3D-Wahrnehmung">
@@ -158,12 +158,12 @@
       </div>
       <div class="adas3d-shell">
         <div class="adas3d-stage">
-          <img class="adas3d-poster" src="../assets/adas3d/poster.webp?v=2bc2bda4be21" width="1200" height="704" alt="">
+          <img class="adas3d-poster" src="../assets/adas3d/poster.webp?v=3d025b426708" width="1200" height="704" alt="">
           <canvas tabindex="0" role="img" aria-label="3D-Wahrnehmung" aria-describedby="adas3d-hint"></canvas>
           <div class="adas3d-reticle" aria-hidden="true"><span>+</span><span>+</span><span>+</span><span>+</span></div>
           <p class="adas3d-loading" role="status">3D-Fahrzeug wird geladen…</p>
           <p class="adas3d-error" role="status">3D ist auf diesem Gerät nicht verfügbar</p>
-          <div class="adas3d-legend" aria-hidden="true"><span><i></i>Kamera ×3</span><span><i></i>Radar ×5</span><span><i></i>Fisheye ×4</span></div>
+          <div class="adas3d-legend" role="group" aria-label="Wahrnehmung"><button type="button" data-adas-sensor-type="camera" aria-pressed="true"><i></i>Kamera ×3</button><button type="button" data-adas-sensor-type="radar" aria-pressed="true"><i></i>Radar ×5</button><button type="button" data-adas-sensor-type="fisheye" aria-pressed="true"><i></i>Fisheye ×4</button></div>
         </div>
         <div class="wrap adas3d-foot">
           <p id="adas3d-hint">Ziehen zum Drehen · Scrollen oder aufziehen zum Zoomen</p>
