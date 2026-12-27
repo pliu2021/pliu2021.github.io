@@ -5,6 +5,7 @@ import { icon } from './icons.mjs';
 import { locales } from './content.mjs';
 import { guides, references } from './qualifications.mjs';
 import { resumeUI } from './resume/ui.mjs';
+import { renderADAS3D } from './adas3d/content.mjs';
 
 const site = 'https://pliu2021.github.io/';
 const email = 'liupengfei.career@icloud.com';
@@ -24,7 +25,7 @@ const assets = Object.fromEntries(await Promise.all(
   [
     'mark.svg', 'styles.css', 'qualifications.css', 'language.js', 'language-menu.js', 'perception.js',
     'scan.js', 'drive.js', 'alpine.webp', 'circuit.webp', 'circuit-small.webp', 'horizon.svg', 'wechat.png',
-    'moment.js', 'moment.css',
+    'moment.js', 'moment.css', 'adas3d/viewer.js', 'adas3d/viewer.css', 'adas3d/vehicle.glb', 'adas3d/poster.webp',
     'resume/resume.css', 'resume/page.css', 'resume/resume.js',
     'resume/img/portrait.jpg', 'resume/img/logo-arrk.svg', 'resume/img/logo-renault.svg',
     'resume/img/logo-orange.svg', 'resume/img/logo-mercedes.webp', 'resume/img/wechat-qr.webp',
@@ -414,6 +415,8 @@ function renderPage(lang, page) {
   <link rel="preload" href="${root}assets/fonts/pliu-saira.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="${asset('styles.css')}">
   <link rel="stylesheet" href="${asset('moment.css')}">
+  <link rel="stylesheet" href="${asset('adas3d/viewer.css')}">
+  <script type="module" src="${asset('adas3d/viewer.js')}"></script>
   <noscript><style>.header-inner .menu { display: none }</style></noscript>
   <script type="module" src="${asset('language.js')}" data-drive="${asset('drive.js')}" data-scan="${asset('scan.js')}" data-demo="${asset('perception.js')}" data-marquee="${asset('moment.js')}"></script>
   <script type="module" src="${asset('language-menu.js')}"></script>
@@ -477,6 +480,8 @@ function renderPage(lang, page) {
         </div>
       </div>
     </section>
+
+    ${renderADAS3D(lang,asset,escape)}
 
     <section class="section work-section" id="experience" aria-labelledby="experience-title">
       <div class="wrap split">
