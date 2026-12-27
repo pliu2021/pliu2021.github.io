@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
-import { sensors } from './sensors.mjs';
+import { normalizeM4, placeM4Mounts } from './m4-mounts.mjs';
 import { createSensorVolumes } from './sensor-volumes.mjs';
 
 const mount=document.querySelector('[data-adas3d]');
@@ -43,9 +43,9 @@ async function init(root){
   skyTexture.dispose();pmrem.dispose();
   const camera=new THREE.PerspectiveCamera(36,1,.05,110);
   const controls=new OrbitControls(camera,canvas);
-  const focus=new THREE.Vector3(0,.78,0);
+  const focus=new THREE.Vector3(0,.65,0);
   const perceptionFocus=new THREE.Vector3(0,.94,-.35);
-  camera.position.set(4.7,2.38,-5.7);
+  camera.position.set(4.7,2.05,-5.7);
   controls.target.copy(focus);
   controls.enableDamping=true;
   controls.dampingFactor=.075;
@@ -85,14 +85,31 @@ async function init(root){
 
   const modelPromise=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(root.dataset.model);
   const gltf=await modelPromise;
-  const model=gltf.scene;model.updateMatrixWorld(true);
-  // Sensor positions are already in the vehicle/world frame in the GLB
-  // extras. Do not recenter or flatten them onto the floor.
-  let mountMetadata=null;
-  model.traverse(o=>{if(!mountMetadata&&Array.isArray(o.userData?.sensors)&&o.userData.sensors.length)mountMetadata=o.userData.sensors;});
-  const actualSensors=mountMetadata??sensors;
+  const {model,box}=normalizeM4(gltf.scene);
+  // Preserve the artist's original M Performance livery and carbon maps.
+  // Upgrade only the clearcoat lighting response; no geometry is modified.
+  const converted=new Map();
+  model.traverse(o=>{
+    if(!o.isMesh||!o.material)return;
+    const source=o.material,name=source.name??'';
+    if(/Meshesbody151Mtl|Mesheslivery1Mtl/i.test(name)){
+      if(!converted.has(source)){
+        converted.set(source,new THREE.MeshPhysicalMaterial({
+          name:source.name,color:source.color?.clone()??new THREE.Color(0xffffff),map:source.map,
+          roughness:.25,metalness:/body151/i.test(name)?.30:.18,clearcoat:.85,clearcoatRoughness:.17,
+          side:source.side,transparent:source.transparent,opacity:source.opacity,alphaTest:source.alphaTest
+        }));
+      }
+      o.material=converted.get(source);
+    }else if(/Meshesled111Mtl/i.test(name)){source.emissive=new THREE.Color(0xcbe5ff);source.emissiveIntensity=.32;}
+    else if(/Meshesredlight1Mtl/i.test(name)){source.emissive=new THREE.Color(0x9b0011);source.emissiveIntensity=.20;}
+  });
+  model.updateMatrixWorld(true);
+  const actualSensors=placeM4Mounts(model,box);
+  root.dataset.mountCoordinates=JSON.stringify(actualSensors.map(s=>({id:s.id,p:s.p})));
+  root.dataset.modelSize=JSON.stringify(box.getSize(new THREE.Vector3()).toArray());
   const coverage=createSensorVolumes(actualSensors),scan=coverage.group;scene.add(scan);
-  root.dataset.sensorSource=mountMetadata?'gltf':'fallback';
+  root.dataset.sensorSource='m4-geometry';
   root.dataset.sensors=String(actualSensors.length);
   root.dataset.sensorVolumes=String(coverage.emitters.length);
   root.dataset.radar=String(actualSensors.filter(s=>s.type==='radar').length);
@@ -112,7 +129,7 @@ async function init(root){
     for(const material of mats){material.envMapIntensity=1.0;if(material.transparent)o.renderOrder=3;}
   });
   scene.add(model);
-  root.dataset.parts=String(authoredParts??drawMeshes);root.dataset.triangles=String(triangles);root.dataset.drawMeshes=String(drawMeshes);
+  root.dataset.parts=String(drawMeshes);root.dataset.triangles=String(triangles);root.dataset.drawMeshes=String(drawMeshes);
   root.dataset.state='ready';
 
   const buttons=[...root.querySelectorAll('[data-adas-mode]')];let current='studio';
@@ -121,7 +138,7 @@ async function init(root){
     const enabled=button.getAttribute('aria-pressed')!=='true';
     button.setAttribute('aria-pressed',String(enabled));coverage.setTypeVisible(button.dataset.adasSensorType,enabled);
   });
-  const poses={studio:[4.7,2.38,-5.7],front:[0,1.42,-6.5],rear:[0,1.43,6.5],top:[0,28.5,1.05],side:[7.3,1.9,0]};
+  const poses={studio:[4.7,2.05,-5.7],front:[0,1.23,-6.5],rear:[0,1.24,6.5],top:[0,28.5,1.05],side:[7.3,1.9,0]};
   // A rear-right elevated view keeps the vehicle front towards the top
   // and makes the vertically separated coverage shells legible in 3D.
   const scanPoses={volume:[5.5,10.6,12.2],front:[0,5.6,-14],rear:[0,5.6,14],top:[0,28.5,1.05],side:[14,5.8,0]};

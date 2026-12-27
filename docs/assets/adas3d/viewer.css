@@ -34,3 +34,4 @@
 @media(max-width:600px){.adas3d{padding-top:58px}.adas3d-heading{align-items:flex-start;flex-direction:column;gap:18px;padding-bottom:18px}.adas3d-stage{height:clamp(360px,100vw,480px)}.adas3d-foot{align-items:flex-start;flex-direction:column;gap:7px;padding-top:16px}.adas3d-legend{font-size:11px;gap:4px;top:10px}.adas3d-reticle{inset:10px 16px}.adas3d-switch button{padding-inline:13px}}
 @media(prefers-reduced-motion:reduce){.adas3d-stage canvas,.adas3d-switch button,.adas3d-views button,.adas3d-legend button{transition:none}}
 .adas3d-poster{object-fit:contain}
+.adas3d-credit{color:#7b8795;font-size:11px;line-height:1.55;padding-block:0 6px}.adas3d-credit a{color:inherit;text-decoration:underline;text-underline-offset:2px}

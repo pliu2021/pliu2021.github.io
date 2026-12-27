@@ -15,7 +15,7 @@ export function renderADAS3D(lang,asset,escape){
  const e=escape;const rear=rearLabels[lang]??rearLabels.en;
  return `<section class="adas3d" aria-labelledby="adas3d-title" data-adas3d data-model="${asset('adas3d/vehicle.glb')}" data-state="loading" data-mode="studio">
       <div class="wrap adas3d-heading">
-        <h2 id="adas3d-title"><span>BMW iX3 / NEUE KLASSE</span>${e(title)}</h2>
+        <h2 id="adas3d-title"><span>BMW M4 COMPETITION</span>${e(title)}</h2>
         <div class="adas3d-switch" role="group" aria-label="${e(title)}">
           <button type="button" data-adas-mode="studio" aria-pressed="true">${e(studio)}</button>
           <button type="button" data-adas-mode="perception" aria-pressed="false">${e(perception)}</button>
@@ -37,6 +37,7 @@ export function renderADAS3D(lang,asset,escape){
             <button type="button" data-adas-reset aria-label="${e(reset)}" title="${e(reset)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="18" height="18" aria-hidden="true"><path d="M3 11a9 9 0 1 1 3 7M3 4v7h7"/></svg></button>
           </div>
         </div>
+        <div class="wrap adas3d-credit"><a href="https://sketchfab.com/3d-models/bmw-m4-competition-m-package-5c0a2dafb1ad408d9fc9eeef9aee531b" target="_blank" rel="noopener noreferrer">3D: SRT Performance™</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> · ${lang.startsWith('zh')?'感知布局示意':'Sensor-layout demonstration'}</div>
       </div>
     </section>`;
 }

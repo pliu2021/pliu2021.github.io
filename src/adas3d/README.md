@@ -1,29 +1,29 @@
-# Neue Klasse iX3 — ADAS 3D experiment
+# BMW M4 Competition — licensed asset ADAS 3D experiment
 
-Photo-derived reconstruction from the six exterior views supplied by the site owner, targeting BMW's published 4.782 m length, 1.895 m width, 1.635 m height, 2.897 m wheelbase ([BMW media information, 5 September 2025, p. 5](https://www.press.bmwgroup.com/united-kingdom/article/attachment/T0452406EN_GB/637336#page=5)). The photos are reference material only; none of them are committed, embedded, or served. This is independently modeled, not a factory CAD or photogrammetry asset.
+This branch intentionally replaces the procedural iX3 vehicle with a pre-existing, detailed BMW M4 G82 Competition M Package model. The iX3 work remains on `experiment/adas-3d-sculta`; main remains untouched. Neue Klasse-era iX3, i3, and i7 assets were found commercially, but standard stock-model licenses do not automatically permit distributing downloadable GLB files in a public static GitHub portfolio. No paid asset was purchased.
 
-## Refined exterior and surface treatments
+## Model attribution and provenance
 
-The Sculta v0.5.1 strict WASM evaluation outputs nine individually watertight solids, with densely lofted sculpted body sections, boolean wheel wells, tinted glazing, roof, sills, and tires. In the Three.js detail-generation pass, the iX3 has contoured body-color wheel brows, a refined and bounded bumper surface/air curtains, separate projector optics and lighting signatures, depth-layered kidney grilles and roundels, three-dimensional wheel barrels, diamond-cut five double-spokes, brake discs and calipers, panel gaps, flush handles, charge hatch, realistic tinted transparent glass, roof and seat/headrest geometry, steering wheel, console and dash. The glass is translucent rather than solid black. Clearcoat and an original procedural HDR softbox environment produce paint and glazing reflections.
+- **Title:** BMW M4 Competition M Package
+- **Creator:** 𝙎𝙍𝙏 𝙋𝙚𝙧𝙛𝙤𝙢𝙖𝙣𝙘𝙚™ ([Sketchfab author](https://sketchfab.com/TheRealSRT))
+- **Original:** [Sketchfab model](https://sketchfab.com/3d-models/bmw-m4-competition-m-package-5c0a2dafb1ad408d9fc9eeef9aee531b)
+- **License:** [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)
+- **Redistributed optimized source:** [lukaizj/car-mod-saas attribution](https://github.com/lukaizj/car-mod-saas/blob/2a4cbf3b06769d7dff84bfdd3d1f445ef672be1a/public/models/ATTRIBUTION.md); [source GLB](https://github.com/lukaizj/car-mod-saas/blob/2a4cbf3b06769d7dff84bfdd3d1f445ef672be1a/public/models/bmw-m4.optimized.glb). The original Sketchfab GLB embeds author/source/license metadata, preserved in the derivatives. The original listing was inaccessible during verification; the published asset metadata and this repository's attribution agree with [another credited original redistribution](https://github.com/coopercodes/bmwGLB).
+- Optimized source SHA-256: `9379539798ba1a3d79ebe52d52469778af6334e8261e834536d5cd4726c720a5` (verified against source attribution).
+- This site's derivative changes: gltfpack compression, unchanged model shapes/UV maps/textures (no requested mesh simplification; binary packing removes redundant triangles), uniform scale/orientation, upgraded physically based paint/clearcoat lighting response while preserving original carbon and M livery, software demonstration coverage mapped to the exterior. No claim of BMW endorsement.
+- Current GLB SHA-256: `dcc59d6bef863b3e566047ce10cdb9d4d70bd62166c99a48514cefbdf6e5a3d1`. Contains 205,001 triangles, 9 texture maps, ~2.4 MiB. Attribution is embedded in asset extras and displayed on the site.
+- Third-party asset is under CC BY 4.0; the site code retains its existing project license. Three.js and Meshopt notices remain in assets.
 
-The original 574 authored components (182,826 source triangles) are consolidated by material and optimized using gltfpack meshopt compression, retaining 16-bit position precision, 12-bit normals and all sensor metadata. The browser renders the indexed, quantized buffers directly, retaining node transforms. Final GLB about 1.00 MB (978 KiB), 182,466 rendered triangles and 23 material meshes. No photos, paid model, textures, proprietary CAD, or cloud rendering service needed.
+## Sensor visualization
 
-## Actual mounting locations and 3D signals
+The 12 emitters retain the owner's iX3-based demonstration *layout*, projected geometrically onto the M4 model rather than represented as factory M4 specification. In vehicle-relative coordinates (+X right, +Y up, -Z forward), the 4 corner radar and grille radar mounts are inset behind body panels; 2 forward and 1 rear camera mounts are ray-projected on glazing; mirror anchors derive from the actual outermost mirror vertices; the front/rear fisheye mounts use front grille and rear body geometry. Each 3D lobe, frustum, and fisheye volume has its apex at its projected mounting point. The individual directions, display range/opening angles and animated sections are not measured sensor specifications. No vehicle system or proprietary data is accessed. Independently toggle conventional cameras, radar and fisheye groups in the perception mode.
 
-The sensor count and layout follow the owner-supplied descriptions. Vehicle axes are +X right, +Y up, -Z forward.
-
-- **5 radar units:** four hidden short-range units facing outward at the bumper corners, one forward medium-range radar at the right front grille.
-- **3 conventional cameras:** paired forward wide-angle and telephoto cameras in the upper windshield and rear wide-angle camera at the upper rear window.
-- **4 ultra-wide fisheye cameras:** left/right outward-facing mirror cameras and center front grille/rear tailgate handle cameras.
-
-All seven camera lenses are modeled physically. Lens positions are ray-projected onto the modeled surfaces; the radar mounts are represented behind the real bumper locations as described. The exact model-frame positions live in GLB extras. In perception mode the renderer reads these rather than repositioning emitters on the ground: the apex of every 3D radar curved lobe, rectangular camera frustum and ellipsoidal fisheye volume is precisely its model-space mounting point and orientation. The moving cross-sections expand from each mount independently. Click the three legend categories to isolate cameras, radar or fisheye; use front/rear/top/side, rotate, zoom or reset to the elevated 3D view. Display coverage parameters are schematic, not calibrated field-of-view, range, detection or BMW validation metrics.
-
-## Reproduction
+## Reproduce
 
 ```sh
 cd src/adas3d
 npm ci
-npm run model
+npm run model # download/verify the pinned CC-BY source and repack; or pass a verified local source GLB
 npm run validate
 npm run bundle
 cd ../..
@@ -31,4 +31,4 @@ node src/build.mjs
 python -m http.server 8080 --directory docs
 ```
 
-Sculta is a build-only upstream tool (GPL-3.0-or-later). gltfpack and MeshoptDecoder optimize and decode the GLB; the static viewer uses Three.js with included MIT notice. The multilingual homepage outside this section is preserved. Direct GLB loading begins at homepage load. Render work pauses offscreen/hidden; reduced-motion, touch, keyboard orbit, poster fallback are retained. The model-validation script checks the exact 12 GLB mount origins and headings, 3D geometry, filters, motion and reduced motion. Linux Chromium desktop/mobile emulated views and interactions were exercised; actual iPhone/Safari hardware frame rate remains unverified. Separate experimental branch only.
+The existing site loads immediately, uses local GLB/Three.js/Meshopt assets and supports front/rear/top/side, zoom and orbit. Actual iPhone/Safari hardware frame rate remains unverified. No paid services, no publication to main.
