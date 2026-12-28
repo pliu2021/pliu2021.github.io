@@ -6,9 +6,7 @@
 
 [pliu2021.github.io](https://pliu2021.github.io/) · ADAS · Node.js · WebGL 2 · Canvas 2D · GitHub Pages
 
-> **真实汽车影片首页实验 / Real footage hero.** 本分支将原山路首图替换为 10 秒真实汽车跟拍剪辑，保留原有版式、多语言及导航，去掉首页感知模式和暂停按钮。素材许可和可复现剪辑见 [影片源码](tools/hero-cinetic/README.md)。下方原始山路演示的说明保留作为主线历史架构参考。
-
-[![Real motion hero poster](docs/assets/hero-road-poster.webp)](docs/assets/hero-road.mp4)
+[![山路首屏 · Driving scene · Scène de conduite](readme/drive.jpg)](https://pliu2021.github.io/)
 
 <a id="zh"></a>
 
