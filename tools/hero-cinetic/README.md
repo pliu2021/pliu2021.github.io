@@ -1,48 +1,55 @@
-# Tunnel / cinematic homepage experiment
+# Road / real-footage homepage experiment
 
-An original, silent hero loop for the portfolio. It is an illustrative animated
-image composite, not original camera footage or actual road-test/sensor data.
+The current homepage uses an original editorial recut of **real motion
+footage**, not a generated image animated with a pan/zoom. It combines a
+rolling-camera highway shot, a rear-quarter view of a moving car, and a
+return to the highway. The first and last shots use temporally adjacent
+frames of the same original driving video for a forward-moving loop seam.
 
-## Direction
+The car/background motion, wheel rotation and light changes are present in
+the original camera recordings. There is no generated vehicle or synthetic
+perception visualization. The homepage contains no perception or pause
+buttons, and the original text, links and navigation remain live HTML.
 
-One continuous chase shot, with the vehicle on the right, dark space reserved
-for the existing live HTML title on the left. The camera, softened road-depth
-flow, tunnel practical lights, moving reflections and analytic contours share
-an eight-second periodic clock. The alternate perception illustration stays
-registered to the same vehicle and camera pose. It is a visual demonstration,
-not a real detector or a claim about a manufacturer.
+## Footage licensing
 
-## Cinetic Studio
+Two Pexels videos were downloaded from their official source pages, inspected
+and cut into a distinct, edited montage for the owner’s portfolio:
+- [A black BMW car driving down the road](https://www.pexels.com/video/a-black-bmw-car-driving-down-the-road-16532416/) by Jorge Zaldívar Marroquín
+- [Sleek BMW M3 Showcasing Innovative Design](https://www.pexels.com/video/sleek-bmw-m3-showcasing-innovative-design-30678639/) by CALI_ MEDIA _
 
-Motion design and the actual frame-by-frame export use Cinetic Studio 3.1,
+Both pages were marked Free when checked on 2026-12-28. The
+[Pexels License](https://www.pexels.com/license/) authorizes website use
+and modification; the [Terms of Service](https://www.pexels.com/terms-of-service/)
+explain that combining multiple media and editing techniques into a new
+creative work is not standalone use. The original source videos are **not**
+included in the repository. The distributed file is the color-balanced,
+reframed and edited new montage serving as an integrated homepage asset,
+not a standalone stock library or wallpaper. See the terms for reuse;
+this repository does not relicense the underlying source clips. No
+endorsement, workplace or vehicle ownership is implied.
+
+## Cinetic Studio and reproducible edit
+
+The edit uses Cinetic Studio 3.1's actual frame-index render pipeline,
 [Leonxlnx/cinetic](https://github.com/Leonxlnx/cinetic), revision
-`07e41b240ad41e3831732b2257e491882b6c4ef3` (MIT).
-The audited `stage.py` renderer is included unchanged under `vendor/` with
-its original license. No third-party music or stock footage is used.
-The original tunnel image was generated for this project; the editable
-composition source is `render.py` and the input plate is `plate.webp`.
+`07e41b240ad41e3831732b2257e491882b6c4ef3` (MIT). The audited renderer
+is included unchanged under `vendor/` with the original license.
 
-## Rebuild
-
-Requires Python 3, numpy, Pillow and FFmpeg with libx264. No GPU or special
-browser runtime is required. Run from repository root:
+The edit source is `render_stock.py`; exact original input hashes are in the
+script. Obtain the two videos individually from their official Pexels pages,
+save as `16532416.mp4` and `30678639.mp4` in a separate local folder, then:
 
 ```sh
-python tools/hero-cinetic/render.py --mode both --out /tmp/hero-cinetic-output
-# Copy the new exports to docs/assets only after inspecting them.
+python tools/hero-cinetic/render_stock.py --source-dir /path/to/approved-inputs --out /tmp/hero-road-output
+# Copy the reviewed hero-road.mp4 and hero-road-poster.webp to docs/assets.
 node src/build.mjs
 python tools/hero-cinetic/validate.py
 ```
 
-The renderer refuses to silently overwrite an existing MP4. Clean output
-directories are recommended for new revisions. Use `--still 2.5 --mode both`
-for a representative image proof.
-
-## Delivery
-
-H.264 / Rec.709, 1280×720, 30 fps, 240 frames (8 seconds), no audio track.
-The first-frame posters are WebP. The main video loads once when visible,
-and the alternate video only on demand. Page content, page routes, locale
-navigation and the existing perception switch remain available. Reduced
-motion and data-saving preferences use still posters; a small accessible
-play/pause control and offscreen suspension keep movement optional.
+H.264 / Rec.709, 1440×810, 30 fps, 300 frames (10 s), no audio track.
+The first-frame poster is WebP. Reduced motion and data-saving preferences
+use the still poster; videos pause when not visible. The exposed background
+can be clicked to stop/resume or paused using the native video context menu;
+Escape stops the decorative motion if no other overlay is active. There are
+no visible playback controls in the hero.
