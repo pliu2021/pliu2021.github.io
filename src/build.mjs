@@ -23,7 +23,7 @@ const resumeAssets = resumeLocales.flatMap(lang => [
 const assets = Object.fromEntries(await Promise.all(
   [
     'mark.svg', 'styles.css', 'qualifications.css', 'language.js', 'language-menu.js', 'perception.js',
-    'hero-road.mp4', 'hero-road-poster.webp', 'circuit.webp', 'circuit-small.webp', 'horizon.svg', 'wechat.png',
+    'hero-road.mp4', 'hero-road-poster.webp', 'circuit.webp', 'circuit-small.webp', 'education-campus.webp', 'education-campus-small.webp', 'horizon.svg', 'wechat.png',
     'moment.js', 'moment.css',
     'resume/resume.css', 'resume/page.css', 'resume/resume.js',
     'resume/img/portrait.jpg', 'resume/img/logo-arrk.svg', 'resume/img/logo-renault.svg',
@@ -481,8 +481,12 @@ function renderPage(lang, page) {
     </section>
 
     <section class="section education-section" id="education" aria-labelledby="education-title">
+      <div class="section-masthead section-masthead--education">
+        <img class="section-masthead__image" src="${asset('education-campus.webp')}" srcset="${asset('education-campus-small.webp')} 720w, ${asset('education-campus.webp')} 1440w" sizes="(max-width: 760px) 100vw, 76vw" width="1440" height="810" loading="lazy" decoding="async" alt="">
+        <div class="wrap"><h2 id="education-title"><span>02</span>${escape(page.education.title)}</h2></div>
+        <small class="section-masthead__credit"><a href="https://commons.wikimedia.org/wiki/File:Bassin_Carenes.JPG" rel="noopener noreferrer" target="_blank">Larrousiney</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="license noopener noreferrer" target="_blank">CC BY-SA 3.0</a></small>
+      </div>
       <div class="wrap">
-        <h2 id="education-title"><span>02</span>${escape(page.education.title)}</h2>
         <div class="schools">
           ${universityList}
         </div>${earlierEducation}
@@ -490,9 +494,11 @@ function renderPage(lang, page) {
     </section>
 
     <section class="section strengths-section" id="driving" aria-labelledby="strengths-title">
+      <div class="section-masthead section-masthead--driving">
+        <img class="section-masthead__image" src="${asset('circuit.webp')}" srcset="${asset('circuit-small.webp')} 720w, ${asset('circuit.webp')} 1440w" sizes="(max-width: 760px) 100vw, 76vw" width="1920" height="1080" loading="lazy" decoding="async" alt="">
+        <div class="wrap"><h2 id="strengths-title"><span>03</span>${escape(page.qualifications.title)}</h2></div>
+      </div>
       <div class="wrap">
-        <h2 id="strengths-title"><span>03</span>${escape(page.qualifications.title)}</h2>
-        <img class="circuit" src="${asset('circuit.webp')}" srcset="${asset('circuit-small.webp')} 720w, ${asset('circuit.webp')} 1440w" sizes="90vw" width="1920" height="1080" loading="lazy" alt="">
         <div class="strengths">
           <div>
             <h3>${escape(page.qualifications.drivingTitle)}</h3>

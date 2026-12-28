@@ -689,3 +689,66 @@ html:has(.contact-dialog[open]) { overflow: hidden }
 @media(prefers-reduced-motion:reduce) {
   .hero--film .film-video { display:none!important; }
 }
+
+/* Editorial section mastheads: same soft photo/heading blend as the
+   independent qualification guide. The education section retains its light
+   palette and the driving section retains its dark palette. */
+.section:is(.education-section, .strengths-section) { padding-top: 0 }
+.section-masthead {
+  --masthead-bg: var(--bg);
+  isolation: isolate;
+  position: relative;
+  min-height: clamp(264px, 26vw, 430px);
+  display: grid;
+  align-items: center;
+  overflow: hidden;
+  background: var(--masthead-bg);
+}
+.section-masthead--education { --masthead-bg: #edece9 }
+.section-masthead__image {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 auto;
+  width: 76%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 63% 50%;
+  mask-image: linear-gradient(90deg, transparent, #0002 22%, black 57%);
+}
+.section-masthead::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(0deg, var(--masthead-bg), transparent 25%);
+}
+.section-masthead--education .section-masthead__image { object-position: 64% 45% }
+.section-masthead .wrap { padding-block: 36px }
+.section-masthead h2 { margin: 0; max-width: 54%; text-wrap: balance }
+.section-masthead + .wrap { padding-top: clamp(20px, 3vw, 50px) }
+.section-masthead + .wrap .strengths { margin-top: 0 }
+.section-masthead__credit {
+  position: absolute;
+  right: var(--gut);
+  bottom: 10px;
+  font-size: 10px;
+  color: #56595b;
+  line-height: 1.4;
+}
+.section-masthead__credit a { color: inherit; text-decoration-color: #56595b66 }
+@media (max-width: 760px) {
+  .section-masthead { min-height: 0; align-items: start }
+  .section-masthead__image {
+    inset: auto 0 0;
+    width: 100%;
+    height: 200px;
+    object-position: 60% 48%;
+    mask-image: linear-gradient(transparent 8%, #0003 29%, black 49%, black 80%, transparent);
+  }
+  .section-masthead--education .section-masthead__image { object-position: 66% 45% }
+  .section-masthead .wrap { padding-block: 48px 145px }
+  .section-masthead h2 { max-width: none }
+  .section-masthead + .wrap { padding-top: 20px }
+  .section-masthead__credit { bottom: 4px }
+}
