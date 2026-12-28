@@ -1,0 +1,15 @@
+"""Render the actual final web glTF as the static model fallback."""
+import bpy
+from mathutils import Vector
+from pathlib import Path
+root=Path(__file__).resolve().parents[2];model=root/'docs/assets/bus3d/volvo/volvo7900a.gltf'
+bpy.ops.object.select_all(action='SELECT');bpy.ops.object.delete(use_global=False)
+bpy.ops.import_scene.gltf(filepath=str(model));meshes=[o for o in bpy.context.scene.objects if o.type=='MESH'];assert meshes
+bbox=[o.matrix_world@Vector(v) for o in meshes for v in o.bound_box];lo=Vector([min(v[k] for v in bbox) for k in range(3)]);hi=Vector([max(v[k] for v in bbox) for k in range(3)]);print('Final glTF bounds',lo,hi,'meshes',len(meshes),'polygons',sum(len(o.data.polygons) for o in meshes),flush=True);ctr=(lo+hi)/2;scale=max(hi.x-lo.x,hi.y-lo.y)/18.11
+bpy.ops.mesh.primitive_plane_add(size=200, location=(ctr.x,ctr.y,lo.z-.035));floor=bpy.context.object;mat=bpy.data.materials.new('Studio slate');mat.diffuse_color=(.055,.065,.078,1);floor.data.materials.append(mat)
+def point(obj,target):obj.rotation_euler=(Vector(target)-obj.location).to_track_quat('-Z','Y').to_euler()
+bpy.ops.object.camera_add(location=(ctr.x+19*scale,ctr.y-27*scale,ctr.z+10*scale));camera=bpy.context.object;point(camera,ctr);camera.data.type='ORTHO';camera.data.ortho_scale=22*scale;bpy.context.scene.camera=camera
+def area(loc,power,size,col):
+ bpy.ops.object.light_add(type='AREA',location=loc);o=bpy.context.object;o.data.energy=power;o.data.shape='DISK';o.data.size=size;o.data.color=col;point(o,ctr)
+area((ctr.x+5,ctr.y-10,ctr.z+14),3500,14,(1,.94,.87));area((ctr.x-8,ctr.y+6,ctr.z+10),5000,11,(.69,.83,1));area((ctr.x+12,ctr.y+3,ctr.z+6),2200,9,(1,1,1))
+scene=bpy.context.scene;scene.world.color=(.18,.18,.18);scene.render.engine='CYCLES';scene.cycles.device='CPU';scene.cycles.samples=48;scene.cycles.use_denoising=False;scene.render.resolution_x=1440;scene.render.resolution_y=810;scene.render.resolution_percentage=85;scene.render.image_settings.file_format='PNG';scene.render.filepath=str(model.parent/'poster.png');bpy.ops.render.render(write_still=True)

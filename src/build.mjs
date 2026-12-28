@@ -32,7 +32,7 @@ function projectModel(file) {
   return { file, poster: file.replace(/[^/]+$/, 'poster.webp'), mb: bytes / 1e6 };
 }
 const projectModels = {
-  bus: projectModel('bus3d/hydrogen-bus.glb'),
+  bus: projectModel('bus3d/volvo/volvo7900a.gltf'),
   truck: projectModel('truck3d/efuel-truck.glb'),
   car: projectModel('car3d/peugeot208.gltf')
 };
