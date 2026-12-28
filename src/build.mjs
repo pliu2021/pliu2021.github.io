@@ -458,8 +458,8 @@ function renderPage(lang, page) {
           <p class="role">${escape(page.role).replace(' / ', ' <i>/</i> ')}</p>
           <p class="hero__lead">${intro}</p>${translationNote(lang)}
           <div class="actions">
-            <a class="btn primary" href="#experience">${escape(page.workAction)}${icon('down')}</a>
-            <a class="btn secondary" href="#contact">${escape(page.contactAction)}${icon('message')}</a>
+            <a class="btn primary" href="#contact">${escape(page.contactAction)}${icon('message')}</a>
+            <a class="btn secondary" href="#experience">${escape(page.workAction)}${icon('down')}</a>
           </div>
         </div>
         <div class="hero-foot">

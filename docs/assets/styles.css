@@ -218,8 +218,10 @@ h1::after { display: inline-block; content: ""; width: .128em; height: .128em; m
 .primary:hover { background: #ff8757 }
 .secondary:hover { color: #090b0e; background: white }
 .btn .icon { transition: transform .24s var(--ease) }
-.hero .primary:hover .icon { transform: translateY(3px) }
-.hero .secondary:hover .icon { transform: rotate(-8deg) }
+.hero .secondary { background: transparent; color: var(--ink); border-color: #ffffffa0 }
+.hero .secondary:hover { background: #ffffff15; border-color: #fff }
+.hero .primary:hover .icon { transform: rotate(-8deg) }
+.hero .secondary:hover .icon { transform: translateY(3px) }
 .contact-inner .secondary:hover .icon { transform: scale(1.1) }
 .hero-foot, .stats, .mode { display: flex; align-items: center }
 .hero-foot { justify-content: space-between }
