@@ -6,7 +6,9 @@
 
 [pliu2021.github.io](https://pliu2021.github.io/) · ADAS · Node.js · WebGL 2 · Canvas 2D · GitHub Pages
 
-[![山路首屏 · Driving scene · Scène de conduite](readme/drive.jpg)](https://pliu2021.github.io/)
+> **Cinetic 首页影片实验分支 / Cinematic hero experiment.** 本分支将原山路首图替换为原始隧道追车画面的 8 秒无声影片，保留原有版式、多语言及感知模式。影片由 Cinetic Studio 逐帧渲染；感知模式使用独立匹配影片。构建与来源详见 [影片源码](tools/hero-cinetic/README.md)。下方原始山路演示的说明保留作为主线历史架构参考。
+
+[![Cinetic hero poster](docs/assets/hero-cinetic-poster.webp)](docs/assets/hero-cinetic.mp4)
 
 <a id="zh"></a>
 

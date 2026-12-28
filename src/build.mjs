@@ -23,7 +23,7 @@ const resumeAssets = resumeLocales.flatMap(lang => [
 const assets = Object.fromEntries(await Promise.all(
   [
     'mark.svg', 'styles.css', 'qualifications.css', 'language.js', 'language-menu.js', 'perception.js',
-    'scan.js', 'drive.js', 'alpine.webp', 'circuit.webp', 'circuit-small.webp', 'horizon.svg', 'wechat.png',
+    'scan.js', 'drive.js', 'alpine.webp', 'hero-cinetic.mp4', 'hero-cinetic-poster.webp', 'hero-cinetic-scan.mp4', 'hero-cinetic-scan-poster.webp', 'circuit.webp', 'circuit-small.webp', 'horizon.svg', 'wechat.png',
     'moment.js', 'moment.css',
     'resume/resume.css', 'resume/page.css', 'resume/resume.js',
     'resume/img/portrait.jpg', 'resume/img/logo-arrk.svg', 'resume/img/logo-renault.svg',
@@ -48,6 +48,14 @@ function linkedText(content) {
     `<a href="${escape(part.href)}" target="_blank" rel="noopener noreferrer">${escape(part.label)}</a>`
   ).join('');
 }
+
+const videoLabels = {
+  'zh-CN':['暂停背景影片','播放背景影片'], en:['Pause background film','Play background film'],
+  fr:['Mettre en pause la vidéo de fond','Lire la vidéo de fond'],
+  ja:['背景映像を一時停止','背景映像を再生'], de:['Hintergrundfilm pausieren','Hintergrundfilm abspielen'],
+  es:['Pausar vídeo de fondo','Reproducir vídeo de fondo'], 'zh-Hant':['暫停背景影片','播放背景影片'],
+  it:['Metti in pausa il video di sfondo','Riproduci il video di sfondo'], sv:['Pausa bakgrundsfilmen','Spela upp bakgrundsfilmen']
+};
 
 const moreLabels = {
   'zh-CN': '更多语言', en: 'More languages', fr: 'Autres langues',
@@ -408,14 +416,14 @@ function renderPage(lang, page) {
   <meta property="og:title" content="${escape(page.title)}">
   <meta property="og:description" content="${escape(page.description)}">
   <meta property="og:url" content="${canonical(page)}">
-  <meta property="og:image" content="${site}assets/alpine.webp">
+  <meta property="og:image" content="${site}assets/hero-cinetic-poster.webp">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="${asset('mark.svg')}">
   <link rel="preload" href="${root}assets/fonts/pliu-saira.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="${asset('styles.css')}">
   <link rel="stylesheet" href="${asset('moment.css')}">
   <noscript><style>.header-inner .menu { display: none }</style></noscript>
-  <script type="module" src="${asset('language.js')}" data-drive="${asset('drive.js')}" data-scan="${asset('scan.js')}" data-demo="${asset('perception.js')}" data-marquee="${asset('moment.js')}"></script>
+  <script type="module" src="${asset('language.js')}" data-demo="${asset('perception.js')}" data-marquee="${asset('moment.js')}"></script>
   <script type="module" src="${asset('language-menu.js')}"></script>
 </head>
 <body id="top">
@@ -442,20 +450,18 @@ function renderPage(lang, page) {
   </header>
 
   <main id="main" tabindex="-1">
-    <section class="hero hero--photo" data-enter aria-labelledby="name">
+    <section class="hero hero--film" data-enter aria-labelledby="name">
       <div class="landscape" aria-hidden="true">
-        <div class="frame">
-          <img class="layer" fetchpriority="high" src="${asset('alpine.webp')}" width="1672" height="941" alt="">
-          <div class="scan">
-            <canvas width="1672" height="941"></canvas>
-            <svg viewBox="0 0 1672 941" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M0 812L825 719M687 941Q1290 829 1672 668M1477 625Q1512 614 1474 600" stroke-width="4"/>
-              <path d="M780 477v-62h62m585 0h62v62m0 226v62h-62m-585 0h-62v-62" stroke-width="4"/>
-              <path opacity=".6" stroke-dasharray="6 8" d="M780 415h709v350H780z"/>
-            </svg>
-            <span>${escape(page.simulation)}</span>
+        <div class="frame cinematic-frame">
+          <div class="film-layer film-drive">
+            <img class="film-poster" fetchpriority="high" src="${asset('hero-cinetic-poster.webp')}" width="1280" height="720" alt="">
+            <video class="film-video" data-src="${asset('hero-cinetic.mp4')}" width="1280" height="720" muted loop playsinline preload="none" disablepictureinpicture tabindex="-1" aria-hidden="true"></video>
           </div>
-          <canvas class="drive" width="1672" height="941"></canvas>
+          <div class="film-layer film-scan">
+            <img class="film-poster" data-src="${asset('hero-cinetic-scan-poster.webp')}" width="1280" height="720" alt="">
+            <video class="film-video" data-src="${asset('hero-cinetic-scan.mp4')}" width="1280" height="720" muted loop playsinline preload="none" disablepictureinpicture tabindex="-1" aria-hidden="true"></video>
+            <span class="film-simulation">${escape(page.simulation)}</span>
+          </div>
         </div>
       </div>
       <div class="wrap">
@@ -471,9 +477,15 @@ function renderPage(lang, page) {
         </div>
         <div class="hero-foot">
           <dl class="stats">${stats}</dl>
-          <button type="button" role="switch" aria-checked="false" class="mode" hidden>
-            ${icon('scan')}${escape(page.mode)}<span></span>
-          </button>
+          <div class="hero-controls">
+            <button type="button" class="film-motion" hidden aria-label="${escape(videoLabels[lang][0])}" data-pause="${escape(videoLabels[lang][0])}" data-play="${escape(videoLabels[lang][1])}">
+              <svg class="icon film-pause-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 5v14m6-14v14"/></svg>
+              <svg class="icon film-play-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 11 7-11 7z"/></svg>
+            </button>
+            <button type="button" role="switch" aria-checked="false" class="mode" hidden>
+              ${icon('scan')}${escape(page.mode)}<span></span>
+            </button>
+          </div>
         </div>
       </div>
     </section>

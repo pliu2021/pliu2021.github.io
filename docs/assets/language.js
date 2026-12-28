@@ -2,7 +2,7 @@ const header = document.querySelector('.nav');
 const menu = header.querySelector('.menu');
 const links = [...header.querySelectorAll('.site-nav a')];
 const sections = links.map(link => document.querySelector(link.hash));
-const scripts = document.querySelector('script[data-scan]').dataset;
+const scripts = document.querySelector('script[data-demo]').dataset;
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 let current;
 
@@ -139,22 +139,94 @@ function animate(canvas, draw) {
 
 const mode = document.querySelector('.mode');
 const hero = document.querySelector('.hero');
-let scan;
-mode.hidden = false;
-mode.addEventListener('click', async () => {
-  const enabled = mode.getAttribute('aria-checked') === 'false';
-  mode.setAttribute('aria-checked', String(enabled));
-  if (enabled) {
-    // The animated overlay and tracking marks also work without WebGL.
-    scan ??= import(new URL(scripts.scan, document.baseURI)).then(module => module.render()).catch(() => {});
-    await scan;
-  }
-  hero.classList.toggle('scanning', mode.getAttribute('aria-checked') === 'true');
-});
+const pauseButton = document.querySelector('.film-motion');
+const driveFilm = document.querySelector('.film-drive video');
+const scanFilm = document.querySelector('.film-scan video');
+const scanPoster = document.querySelector('.film-scan img');
+const films = [driveFilm, scanFilm];
+const connection = navigator.connection;
+let scanEnabled = false;
+let userPaused = false;
+let visible = hero.getBoundingClientRect().bottom > 0;
+let sequence = 0;
+let targetTime = 0;
 
-import(new URL(scripts.drive, document.baseURI)).then(({ draw }) => {
-  animate(document.querySelector('.drive'), draw);
+function setMotionLabel(paused) {
+  pauseButton.classList.toggle('paused', paused);
+  pauseButton.setAttribute('aria-label', paused ? pauseButton.dataset.play : pauseButton.dataset.pause);
+  pauseButton.title = pauseButton.getAttribute('aria-label');
+}
+function currentFilm() { return scanEnabled ? scanFilm : driveFilm; }
+function syncFilm() {
+  const request = ++sequence;
+  const film = currentFilm();
+  const mayPlay = visible && !document.hidden && !motion.matches && !userPaused && !connection?.saveData;
+  for (const other of films) {
+    if (other !== film || !mayPlay) other.pause();
+  }
+  pauseButton.hidden = motion.matches || !!connection?.saveData;
+  setMotionLabel(userPaused || film.paused);
+  if (!mayPlay) return;
+  if (!film.getAttribute('src')) {
+    film.src = film.dataset.src;
+    film.muted = true;
+    film.load();
+  }
+  if (Number.isFinite(film.duration) && Math.abs(film.currentTime-targetTime) > .3) {
+    film.currentTime = targetTime % film.duration;
+  }
+  film.play().then(() => {
+    if (request === sequence && film === currentFilm()) {
+      setMotionLabel(false);
+    } else if (film !== currentFilm() || userPaused || motion.matches || document.hidden || !visible) film.pause();
+  }).catch(() => {
+    if (request === sequence) {
+      // Autoplay may be rejected by energy-saving policy; posters remain visible.
+      setMotionLabel(true);
+    }
+  });
+}
+for (const film of films) {
+  film.addEventListener('loadedmetadata', () => {
+    if (film === currentFilm() && Number.isFinite(film.duration)) film.currentTime = targetTime % film.duration;
+  });
+  film.addEventListener('playing', () => film.parentElement.classList.add('film-ready'));
+  film.addEventListener('error', () => film.parentElement.classList.remove('film-ready'));
+}
+mode.hidden = false;
+mode.addEventListener('click', () => {
+  targetTime = currentFilm().currentTime || 0;
+  scanEnabled = !scanEnabled;
+  if (scanEnabled && !scanPoster.getAttribute('src')) scanPoster.src = scanPoster.dataset.src;
+  mode.setAttribute('aria-checked', String(scanEnabled));
+  hero.classList.toggle('scanning', scanEnabled);
+  syncFilm();
 });
+pauseButton.addEventListener('click', () => {
+  if (currentFilm().paused && !userPaused) {
+    userPaused = false; // manual retry after an autoplay policy rejection
+  } else userPaused = !userPaused;
+  targetTime = currentFilm().currentTime || 0;
+  syncFilm();
+});
+new IntersectionObserver(([entry]) => {
+  targetTime = currentFilm().currentTime || 0;
+  visible = entry.intersectionRatio >= .001;
+  syncFilm();
+},{threshold:.001}).observe(hero);
+document.addEventListener('visibilitychange', () => {
+  targetTime = currentFilm().currentTime || 0;
+  syncFilm();
+});
+motion.addEventListener('change', () => {
+  targetTime = currentFilm().currentTime || 0;
+  // Motion preference hides moving frames immediately, even after prior playback.
+  if (motion.matches) for (const film of films) film.parentElement.classList.remove('film-ready');
+  syncFilm();
+});
+connection?.addEventListener?.('change', syncFilm);
+syncFilm();
+
 nearViewport('#experience', async () => {
   const { draw } = await import(new URL(scripts.demo, document.baseURI));
   animate(document.querySelector('.perception'), draw);

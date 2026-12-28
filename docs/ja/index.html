@@ -50,14 +50,14 @@
   <meta property="og:title" content="Pengfei Liu｜ADAS研究開発・テストエンジニア・プロジェクトリーダー">
   <meta property="og:description" content="Pengfei LiuはCentrale Nantesのエンジニアリング学位（推進システム専攻）を持つADAS研究開発・テスト・プロジェクト管理の専門家。BMW向けのADAS試験・納品経験とルノーでのADAS検証経験を有する。">
   <meta property="og:url" content="https://pliu2021.github.io/ja/">
-  <meta property="og:image" content="https://pliu2021.github.io/assets/alpine.webp">
+  <meta property="og:image" content="https://pliu2021.github.io/assets/hero-cinetic-poster.webp">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="../assets/mark.svg?v=78aa5632a469">
   <link rel="preload" href="../assets/fonts/pliu-saira.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="../assets/styles.css?v=3a292290c111">
+  <link rel="stylesheet" href="../assets/styles.css?v=f9a99cf6978e">
   <link rel="stylesheet" href="../assets/moment.css?v=0e094bb115d1">
   <noscript><style>.header-inner .menu { display: none }</style></noscript>
-  <script type="module" src="../assets/language.js?v=fc7c4f281ae3" data-drive="../assets/drive.js?v=4ec8088df914" data-scan="../assets/scan.js?v=3c6277b3a93f" data-demo="../assets/perception.js?v=def2c03ba925" data-marquee="../assets/moment.js?v=5659031ee018"></script>
+  <script type="module" src="../assets/language.js?v=f4546719e671" data-demo="../assets/perception.js?v=def2c03ba925" data-marquee="../assets/moment.js?v=5659031ee018"></script>
   <script type="module" src="../assets/language-menu.js?v=364eb345d662"></script>
 </head>
 <body id="top">
@@ -99,20 +99,18 @@
   </header>
 
   <main id="main" tabindex="-1">
-    <section class="hero hero--photo" data-enter aria-labelledby="name">
+    <section class="hero hero--film" data-enter aria-labelledby="name">
       <div class="landscape" aria-hidden="true">
-        <div class="frame">
-          <img class="layer" fetchpriority="high" src="../assets/alpine.webp?v=82d043006a87" width="1672" height="941" alt="">
-          <div class="scan">
-            <canvas width="1672" height="941"></canvas>
-            <svg viewBox="0 0 1672 941" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M0 812L825 719M687 941Q1290 829 1672 668M1477 625Q1512 614 1474 600" stroke-width="4"/>
-              <path d="M780 477v-62h62m585 0h62v62m0 226v62h-62m-585 0h-62v-62" stroke-width="4"/>
-              <path opacity=".6" stroke-dasharray="6 8" d="M780 415h709v350H780z"/>
-            </svg>
-            <span>車両検出デモ</span>
+        <div class="frame cinematic-frame">
+          <div class="film-layer film-drive">
+            <img class="film-poster" fetchpriority="high" src="../assets/hero-cinetic-poster.webp?v=cbf71dcc8c41" width="1280" height="720" alt="">
+            <video class="film-video" data-src="../assets/hero-cinetic.mp4?v=0097ac4ad62d" width="1280" height="720" muted loop playsinline preload="none" disablepictureinpicture tabindex="-1" aria-hidden="true"></video>
           </div>
-          <canvas class="drive" width="1672" height="941"></canvas>
+          <div class="film-layer film-scan">
+            <img class="film-poster" data-src="../assets/hero-cinetic-scan-poster.webp?v=0d343fbc5941" width="1280" height="720" alt="">
+            <video class="film-video" data-src="../assets/hero-cinetic-scan.mp4?v=0b878c25e05d" width="1280" height="720" muted loop playsinline preload="none" disablepictureinpicture tabindex="-1" aria-hidden="true"></video>
+            <span class="film-simulation">車両検出デモ</span>
+          </div>
         </div>
       </div>
       <div class="wrap">
@@ -139,9 +137,15 @@
           <dt>総走行距離（km）</dt>
           <dd><small>≈</small>200,000</dd>
         </div></dl>
-          <button type="button" role="switch" aria-checked="false" class="mode" hidden>
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5M2 12h20"/></svg>認識モード<span></span>
-          </button>
+          <div class="hero-controls">
+            <button type="button" class="film-motion" hidden aria-label="背景映像を一時停止" data-pause="背景映像を一時停止" data-play="背景映像を再生">
+              <svg class="icon film-pause-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 5v14m6-14v14"/></svg>
+              <svg class="icon film-play-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 11 7-11 7z"/></svg>
+            </button>
+            <button type="button" role="switch" aria-checked="false" class="mode" hidden>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5M2 12h20"/></svg>認識モード<span></span>
+            </button>
+          </div>
         </div>
       </div>
     </section>
