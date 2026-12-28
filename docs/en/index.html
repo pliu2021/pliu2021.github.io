@@ -238,9 +238,9 @@
               <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17H2V5h12v12H8m6-10h4l4 5v5h-2m-4 0h-2m-6 0a2 2 0 1 1-4 0 2 2 0 1 1 4 0Zm12 0a2 2 0 1 1-4 0 2 2 0 1 1 4 0Z"/></svg>
               <div><h5><button type="button" class="project-trigger" data-project-model-open aria-haspopup="dialog" aria-controls="truck-model">E-fuel hybrid truck<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button></h5><p>Rotterdam–Marseille e-Fuel hybrid heavy-duty truck economics and carbon calculation.</p></div>
             </li>
-            <li class="project">
+            <li class="project project--interactive">
               <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17v-6l3-6h12l3 6v6ZM3 11h18M6 14h2m8 0h2M5 17v3m14-3v3"/></svg>
-              <div><h5>Peugeot 208 powertrain</h5><p>Peugeot 208 powertrain optimization and simulation on GT-Suite and AMESim.</p></div>
+              <div><h5><button type="button" class="project-trigger" data-project-model-open aria-haspopup="dialog" aria-controls="car-model">Peugeot 208 powertrain<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button></h5><p>Peugeot 208 powertrain optimization and simulation on GT-Suite and AMESim.</p></div>
             </li>
             </ul>
           </div>
@@ -291,6 +291,18 @@
         <div class="bus-stage">
           <img class="bus-poster" alt="" width="1224" height="688">
           <canvas aria-label="E-fuel hybrid truck"></canvas>
+          <p class="bus-loading" role="status">Loading model…</p>
+          <p class="bus-error" role="status" data-render-error="The model could not be displayed. Close and try again." data-webgl-error="The browser could not initialize 3D graphics." data-module-error="The 3D viewer could not load. Close and try again.">The model could not be displayed. Close and try again.</p>
+        </div>
+      </dialog>
+      <dialog id="car-model" class="bus-dialog" aria-labelledby="car-model-title" data-viewer="../assets/bus3d/viewer.js?v=6f1889d12494" data-model="../assets/car3d/peugeot208.gltf?v=391de9440791" data-poster="../assets/car3d/poster.webp?v=48b328e6a3db" data-state="idle">
+        <header class="bus-dialog__header">
+          <h3 id="car-model-title">Peugeot 208 powertrain</h3>
+          <form method="dialog"><button class="dialog-close" type="submit" aria-label="Close" autofocus><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></form>
+        </header>
+        <div class="bus-stage">
+          <img class="bus-poster" alt="" width="1224" height="688">
+          <canvas aria-label="Peugeot 208 powertrain"></canvas>
           <p class="bus-loading" role="status">Loading model…</p>
           <p class="bus-error" role="status" data-render-error="The model could not be displayed. Close and try again." data-webgl-error="The browser could not initialize 3D graphics." data-module-error="The 3D viewer could not load. Close and try again.">The model could not be displayed. Close and try again.</p>
         </div>

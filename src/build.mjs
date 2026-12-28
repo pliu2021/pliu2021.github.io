@@ -24,7 +24,7 @@ const assets = Object.fromEntries(await Promise.all(
   [
     'mark.svg', 'styles.css', 'qualifications.css', 'language.js', 'language-menu.js', 'perception.js',
     'hero-road.mp4', 'hero-road-poster.webp', 'circuit.webp', 'circuit-small.webp', 'education-graduation.webp', 'education-graduation-small.webp', 'horizon.svg', 'wechat.png',
-    'moment.js', 'moment.css', 'bus3d/viewer.js', 'bus3d/hydrogen-bus.glb', 'bus3d/poster.webp', 'truck3d/efuel-truck.glb', 'truck3d/poster.webp',
+    'moment.js', 'moment.css', 'bus3d/viewer.js', 'bus3d/hydrogen-bus.glb', 'bus3d/poster.webp', 'truck3d/efuel-truck.glb', 'truck3d/poster.webp', 'car3d/peugeot208.gltf', 'car3d/poster.webp',
     'resume/resume.css', 'resume/page.css', 'resume/resume.js',
     'resume/img/portrait.jpg', 'resume/img/logo-arrk.svg', 'resume/img/logo-renault.svg',
     'resume/img/logo-orange.svg', 'resume/img/logo-mercedes.webp', 'resume/img/wechat-qr.webp',
@@ -345,7 +345,8 @@ function renderPage(lang, page) {
   const { schools, earlier } = page.education;
   const projectModels = {
     bus: { model: 'bus3d/hydrogen-bus.glb', poster: 'bus3d/poster.webp' },
-    truck: { model: 'truck3d/efuel-truck.glb', poster: 'truck3d/poster.webp' }
+    truck: { model: 'truck3d/efuel-truck.glb', poster: 'truck3d/poster.webp' },
+    car: { model: 'car3d/peugeot208.gltf', poster: 'car3d/poster.webp' }
   };
   const modelProjects = schools.flatMap(school => school.projects || []).filter(([symbol]) => Object.hasOwn(projectModels, symbol));
   const busStatus = {
