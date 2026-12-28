@@ -38,7 +38,7 @@ const projectModels = {
 };
 const assets = Object.fromEntries(await Promise.all(
   [
-    'mark.svg', 'styles.css', 'qualifications.css', 'language.js', 'language-menu.js', 'perception.js',
+    'mark.svg', 'styles.css', 'qualifications.css', 'glass.js', 'language.js', 'language-menu.js', 'perception.js',
     'hero-road.mp4', 'hero-road-poster.webp', 'circuit.webp', 'circuit-small.webp', 'education-graduation.webp', 'education-graduation-small.webp', 'horizon.svg', 'wechat.png',
     'moment.js', 'moment.css', 'bus3d/viewer.js',
     ...Object.values(projectModels).flatMap(({ file, poster }) => [file, poster]),
@@ -257,6 +257,18 @@ function resumeSearchLinks(page) {
   ].join('\n  ');
 }
 
+// feDisplacementMap offsets each axis by scale * (channel - 0.5).
+function glassPane(name, scale) {
+  return `<div class="${name}-glass" data-glass-lens aria-hidden="true">
+        <svg width="0" height="0">
+          <filter id="${name}-lens" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+            <feImage preserveAspectRatio="none" result="normals"/>
+            <feDisplacementMap in="SourceGraphic" in2="normals" scale="${scale}" xChannelSelector="R" yChannelSelector="G"/>
+          </filter>
+        </svg>
+      </div>`;
+}
+
 function renderResume(lang, page) {
   const root = page.path ? '../' : './';
   const asset = name => root + assets[name];
@@ -293,11 +305,13 @@ function renderResume(lang, page) {
   <link rel="stylesheet" href="${asset(`resume/${lang}.css`)}">
   <link rel="stylesheet" href="${asset('resume/page.css')}">
   <script type="module" src="${asset('language-menu.js')}"></script>
+  <script type="module" src="${asset('glass.js')}"></script>
   <script type="module" src="${asset('resume/resume.js')}"></script>
 </head>
 <body class="resume-page">
   <a class="skip-link" href="#resume">${escape(ui.skip)}</a>
   <div class="floating-actions" role="group" aria-label="${escape(ui.actionsLabel)}">
+    ${glassPane('resume', 2)}
     <a class="glass-btn back-btn" href="./#contact" aria-label="${escape(ui.back)}" title="${escape(ui.back)}">${icon('right')}<span>${escape(ui.backText)}</span></a>
     <details class="lang-switch">
       <summary class="glass-btn lang-trigger" aria-label="${escape(ui.langSwitch + locale.localeName)}" title="${escape(ui.langSwitch + locale.localeName)}">${icon('globe')}<span class="lang-current">${currentLanguage}</span>${chevron}</summary>
@@ -441,20 +455,14 @@ function renderPage(lang, page) {
   <link rel="stylesheet" href="${asset('styles.css')}">
   <link rel="stylesheet" href="${asset('moment.css')}">
   <noscript><style>.header-inner .menu { display: none }</style></noscript>
+  <script type="module" src="${asset('glass.js')}"></script>
   <script type="module" src="${asset('language.js')}" data-demo="${asset('perception.js')}" data-marquee="${asset('moment.js')}"></script>
   <script type="module" src="${asset('language-menu.js')}"></script>
 </head>
 <body id="top">
   <header class="nav">
     <div class="wrap header-inner">
-      <div class="nav-glass" aria-hidden="true">
-        <svg width="0" height="0">
-          <filter id="nav-lens" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
-            <feImage preserveAspectRatio="none" result="normals"/>
-            <feDisplacementMap in="SourceGraphic" in2="normals" scale="36" xChannelSelector="R" yChannelSelector="G"/>
-          </filter>
-        </svg>
-      </div>
+      ${glassPane('nav', 36)}
       <a class="skip-link" href="#main">${escape(page.skip)}</a>
       <a class="brand" href="#top" aria-label="${escape(page.name)}"><img src="${asset('mark.svg')}" width="68" height="32" alt=""></a>
       <nav class="site-nav" id="navigation" aria-label="${escape(page.navLabel)}">
