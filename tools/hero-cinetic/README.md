@@ -1,55 +1,51 @@
-# Road / real-footage homepage experiment
+# ADAS road perception homepage
 
-The current homepage uses an original editorial recut of **real motion
-footage**, not a generated image animated with a pan/zoom. It combines a
-rolling-camera highway shot, a rear-quarter view of a moving car, and a
-return to the highway. The first and last shots use temporally adjacent
-frames of the same original driving video for a forward-moving loop seam.
+An original brand-neutral film with two genuine 4K camera recordings: a
+forward-looking road through a lakeside tunnel and an aerial highway traffic
+view. The new 1080p montage overlays image-derived lane geometry and moving
+object observations with understated cyan lines, tracking corners and trails.
+Frame-to-frame lane estimation uses Canny/Hough line fits with temporal
+stabilization. The overhead view uses temporal median background differencing,
+connected foreground regions and nearest predicted position association. This is
+a visual demonstration of perception concepts, not a validated driving system,
+accurate vehicle counts, calibrated range, or actual production ADAS output.
+There is no vehicle brand or logo featured, and no fabricated range or speed.
+Original clips are not distributed.
 
-The car/background motion, wheel rotation and light changes are present in
-the original camera recordings. There is no generated vehicle or synthetic
-perception visualization. The homepage contains no perception or pause
-buttons, and the original text, links and navigation remain live HTML.
+## Source and rights
 
-## Footage licensing
+Both clips were marked free by their official pages on 2026-12-28:
+- [Lakeside tunnel drive](https://www.pexels.com/video/a-car-driving-through-a-tunnel-with-a-view-of-the-water-19698650/) — Kmeel.com Videos
+- [Aerial highway traffic](https://www.pexels.com/video/aerial-view-of-highway-traffic-in-black-and-white-33570023/) — Altaf Shah
 
-Two Pexels videos were downloaded from their official source pages, inspected
-and cut into a distinct, edited montage for the owner’s portfolio:
-- [A black BMW car driving down the road](https://www.pexels.com/video/a-black-bmw-car-driving-down-the-road-16532416/) by Jorge Zaldívar Marroquín
-- [Sleek BMW M3 Showcasing Innovative Design](https://www.pexels.com/video/sleek-bmw-m3-showcasing-innovative-design-30678639/) by CALI_ MEDIA _
+The [Pexels License](https://www.pexels.com/license/) allows website use and
+modification. Under the [Pexels Terms of Service](https://www.pexels.com/terms-of-service/)
+the meaningful combination of multiple assets and original editing techniques
+in a new creative work is not standalone use. This video is an edited montage
+with original computer-vision-derived overlays integrated into a portfolio;
+it is not a stock library, original clip or wallpaper distribution. Underlying
+footage is not relicensed and no endorsement is implied.
 
-Both pages were marked Free when checked on 2026-12-28. The
-[Pexels License](https://www.pexels.com/license/) authorizes website use
-and modification; the [Terms of Service](https://www.pexels.com/terms-of-service/)
-explain that combining multiple media and editing techniques into a new
-creative work is not standalone use. The original source videos are **not**
-included in the repository. The distributed file is the color-balanced,
-reframed and edited new montage serving as an integrated homepage asset,
-not a standalone stock library or wallpaper. See the terms for reuse;
-this repository does not relicense the underlying source clips. No
-endorsement, workplace or vehicle ownership is implied.
+## Reproduction
 
-## Cinetic Studio and reproducible edit
-
-The edit uses Cinetic Studio 3.1's actual frame-index render pipeline,
+The render uses Cinetic Studio 3.1's actual frame-index render pipeline,
 [Leonxlnx/cinetic](https://github.com/Leonxlnx/cinetic), revision
-`07e41b240ad41e3831732b2257e491882b6c4ef3` (MIT). The audited renderer
-is included unchanged under `vendor/` with the original license.
-
-The edit source is `render_stock.py`; exact original input hashes are in the
-script. Obtain the two videos individually from their official Pexels pages,
-save as `16532416.mp4` and `30678639.mp4` in a separate local folder, then:
+`07e41b240ad41e3831732b2257e491882b6c4ef3` (MIT). Its unchanged renderer and
+license are in `vendor/`. Requirements: ffmpeg, Python, NumPy, Pillow,
+SciPy, OpenCV (tested with opencv-python-headless 4.13.0.92).
+Obtain the two original 4K downloads from Pexels as `19698650.mp4` and
+`33570023.mp4`; their SHA256 checks are in the rendering script.
 
 ```sh
-python tools/hero-cinetic/render_stock.py --source-dir /path/to/approved-inputs --out /tmp/hero-road-output
+python tools/hero-cinetic/render_adas.py --source-dir /path/to/inputs --out /tmp/hero-output
 # Copy the reviewed hero-road.mp4 and hero-road-poster.webp to docs/assets.
 node src/build.mjs
 python tools/hero-cinetic/validate.py
 ```
 
-H.264 / Rec.709, 1440×810, 30 fps, 300 frames (10 s), no audio track.
-The first-frame poster is WebP. Reduced motion and data-saving preferences
-use the still poster; videos pause when not visible. The exposed background
-can be clicked to stop/resume or paused using the native video context menu;
-Escape stops the decorative motion if no other overlay is active. There are
-no visible playback controls in the hero.
+H.264 / Rec.709, 1920×1080, 30 fps, 300 frames (10 s), silent.
+Both 4K originals are downsampled using Lanczos. The first and last
+camera frames are temporally adjacent in the same original drive.
+The nine locale pages retain existing copy and navigation.
+Reduced motion and save-data preferences use a still WebP poster;
+offscreen and hidden playback pauses. No visible perception or playback button.

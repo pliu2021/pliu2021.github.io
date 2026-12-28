@@ -446,8 +446,8 @@ function renderPage(lang, page) {
       <div class="landscape" aria-hidden="true">
         <div class="frame cinematic-frame">
           <div class="film-layer">
-            <img class="film-poster" fetchpriority="high" src="${asset('hero-road-poster.webp')}" width="1440" height="810" alt="">
-            <video class="film-video" data-src="${asset('hero-road.mp4')}" width="1440" height="810" muted loop playsinline preload="none" disablepictureinpicture tabindex="-1" aria-hidden="true"></video>
+            <img class="film-poster" fetchpriority="high" src="${asset('hero-road-poster.webp')}" width="1920" height="1080" alt="">
+            <video class="film-video" data-src="${asset('hero-road.mp4')}" width="1920" height="1080" muted loop playsinline preload="none" disablepictureinpicture tabindex="-1" aria-hidden="true"></video>
           </div>
         </div>
       </div>
@@ -492,7 +492,7 @@ function renderPage(lang, page) {
     <section class="section strengths-section" id="driving" aria-labelledby="strengths-title">
       <div class="wrap">
         <h2 id="strengths-title"><span>03</span>${escape(page.qualifications.title)}</h2>
-        <img class="circuit" src="${asset('circuit.webp')}" srcset="${asset('circuit-small.webp')} 720w, ${asset('circuit.webp')} 1440w" sizes="90vw" width="1440" height="810" loading="lazy" alt="">
+        <img class="circuit" src="${asset('circuit.webp')}" srcset="${asset('circuit-small.webp')} 720w, ${asset('circuit.webp')} 1440w" sizes="90vw" width="1920" height="1080" loading="lazy" alt="">
         <div class="strengths">
           <div>
             <h3>${escape(page.qualifications.drivingTitle)}</h3>

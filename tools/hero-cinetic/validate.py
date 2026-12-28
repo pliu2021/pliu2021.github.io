@@ -21,16 +21,16 @@ p=DOCS/'assets'/'hero-road.mp4'
 data=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-show_format','-of','json',str(p)]))
 s=data['streams']
 assert len(s)==1 and s[0]['codec_type']=='video'
-v=s[0];assert v['codec_name']=='h264' and (v['width'],v['height'])==(1440,810)
+v=s[0];assert v['codec_name']=='h264' and (v['width'],v['height'])==(1920,1080)
 assert v['r_frame_rate']=='30/1' and int(v['nb_frames'])==300
 assert v['pix_fmt']=='yuv420p' and v['color_space']=='bt709'
 assert float(data['format']['duration'])==10.0
-assert p.stat().st_size<5_000_000
+assert p.stat().st_size<25*1024*1024
 def decode(frame):
     rgb=subprocess.check_output(['ffmpeg','-v','error','-ss',str(frame/30),'-i',str(p),'-frames:v','1','-f','rawvideo','-pix_fmt','rgb24','-'])
-    return np.frombuffer(rgb,dtype='u1').reshape(810,1440,3).astype('f4')
+    return np.frombuffer(rgb,dtype='u1').reshape(1080,1920,3).astype('f4')
 a=decode(0);b=decode(60);c=decode(132);d=decode(195);z=decode(299)
-for label,f,g in [('actual tracking motion',a,b),('actual receding motion',c,d)]:
+for label,f,g in [('forward camera motion',a,b),('aerial traffic motion',c,d)]:
     error=np.abs(f-g).mean()
     assert error>6.0,(label,error)
     print(label,f'RGB frame MAE={error:.3f}')

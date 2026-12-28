@@ -673,7 +673,7 @@ html:has(.contact-dialog[open]) { overflow: hidden }
   .hero--film .landscape { background:#070a0e; }
   .hero--film .cinematic-frame {
     width:min(190cqw,max(145cqw,177.778cqh));
-    right:-1%; top:53%; transform:translateY(-50%);
+    right:-20%; top:53%; transform:translateY(-50%);
     mask-image:linear-gradient(transparent,black 10%,black 90%,transparent);
   }
   .hero--film .landscape::after {
