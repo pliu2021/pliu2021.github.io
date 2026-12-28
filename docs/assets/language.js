@@ -267,42 +267,73 @@ function attachLens(pane, filter) {
   reduceGlass.addEventListener('change', updateLens);
 }
 
-// Each project owns its own dialog/renderer, all requested only upon activation.
-for (const busTrigger of document.querySelectorAll('[data-project-model-open]')) {
-  const busDialog = document.getElementById(busTrigger.getAttribute('aria-controls'));
-  if (!busDialog) continue;
-  let loadPromise = null;
-  let viewer = null;
-  const status = busDialog.querySelector('.bus-error');
-  const showError = (kind, error) => {
-    busDialog.dataset.state = 'error';
-    busDialog.dataset.errorKind = kind;
-    status.textContent = status.dataset[`${kind}Error`];
-    console.warn(`Project model ${busDialog.id} ${kind} failure:`, error);
-  };
-  busTrigger.addEventListener('click', () => {
-    busDialog.showModal();
-    if (viewer) { viewer.resume(); return; }
-    if (!loadPromise) {
-      busDialog.dataset.state = 'loading';
-      delete busDialog.dataset.errorKind;
-      // Dataset paths are document-relative, but import() otherwise resolves
-      // relative to this script in assets/. Resolve explicitly for every locale.
-      const absolute = path => new URL(path, document.baseURI).href;
-      busDialog.querySelector('.bus-poster').src = absolute(busDialog.dataset.poster);
-      busDialog.dataset.model = absolute(busDialog.dataset.model);
-      let phase = 'module';
-      loadPromise = import(absolute(busDialog.dataset.viewer))
-        .then(module => { phase = 'render'; return module.mountBusViewer(busDialog); })
-        .then(instance => { viewer = instance; })
-        .catch(error => {
-          const kind = phase === 'module' ? phase : /WebGL|context lost|graphics context/i.test(String(error)) ? 'webgl' : 'render';
-          showError(kind, error);
-          loadPromise = null;
-        });
-    }
-  });
-  busDialog.querySelector('canvas').addEventListener('webglcontextlost', event => showError('webgl', event));
-  busDialog.addEventListener('click', event => { if (event.target === busDialog) busDialog.close(); });
-  busDialog.addEventListener('close', () => busTrigger.focus({preventScroll:true}));
+// One studio for all projects. The list stays text-only.
+// No 3D code or geometry is requested until a visitor opens a project.
+const studio = document.getElementById('project-model');
+const poster = studio.querySelector('.model-poster');
+const status = studio.querySelector('[role="alert"]');
+let project;
+let session;
+let moduleRetry = 0;
+
+function stopViewer() {
+  session?.abort();
+  session = null;
+  // An old context may still dispatch contextlost after disposal.
+  const canvas = studio.querySelector('canvas');
+  canvas.replaceWith(canvas.cloneNode(false));
 }
+
+async function startViewer() {
+  const controller = new AbortController();
+  session = controller;
+  const { signal } = controller;
+  studio.dataset.state = 'loading';
+  studio.querySelector('progress').removeAttribute('value');
+  const fail = kind => {
+    if (signal.aborted) return;
+    stopViewer();
+    status.textContent = status.dataset[`${kind}Error`];
+    studio.dataset.state = 'error';
+  };
+  studio.querySelector('canvas').addEventListener('webglcontextlost', () => fail('webgl'), { signal });
+  let phase = 'module';
+  try {
+    const url = new URL(studio.dataset.viewer, document.baseURI);
+    // Browsers cache failed module imports. Give an explicit retry a fresh URL.
+    if (moduleRetry) url.searchParams.set('retry', moduleRetry);
+    const { mountViewer } = await import(url);
+    if (signal.aborted || !studio.open) return;
+    phase = 'render';
+    await mountViewer(studio, new URL(project.dataset.model, document.baseURI).href, signal);
+    if (!signal.aborted && studio.open) studio.dataset.state = 'ready';
+  } catch (error) {
+    if (signal.aborted) return;
+    if (phase === 'module') moduleRetry++;
+    fail(/WebGL|graphics context/i.test(String(error)) ? 'webgl' : phase);
+    console.warn('Project viewer:', error);
+  }
+}
+
+for (const trigger of document.querySelectorAll('[data-project-model-open]')) {
+  trigger.addEventListener('click', () => {
+    if (session) stopViewer();
+    project = trigger;
+    studio.querySelector('h3').textContent = trigger.querySelector('.project-name').textContent;
+    studio.querySelector('.model-size').textContent = trigger.dataset.size;
+    poster.src = trigger.dataset.poster;
+    studio.showModal();
+    startViewer();
+  });
+}
+studio.querySelector('.model-retry').addEventListener('click', () => {
+  studio.querySelector('.dialog-close').focus({ preventScroll: true });
+  startViewer();
+});
+studio.addEventListener('click', event => { if (event.target === studio) studio.close(); });
+studio.addEventListener('close', () => {
+  if (studio.open) return;
+  stopViewer();
+  studio.dataset.state = 'idle';
+  project.focus({ preventScroll: true });
+});

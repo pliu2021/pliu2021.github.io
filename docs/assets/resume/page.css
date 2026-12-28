@@ -18,12 +18,22 @@ body.resume-page ::selection { background: rgba(255, 99, 46, 0.85); color: #0808
 /* ---------- Floating glass actions ---------- */
 .floating-actions {
   position: fixed;
-  top: 20px;
-  right: 24px;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
   z-index: 100;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 4px;
+  padding: 5px;
+  width: max-content;
+  max-width: calc(100vw - 16px);
+  border: 1px solid #ffffff30;
+  border-radius: 32px;
+  background: #171a1ff2;
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 5px 24px #0003;
   font-family: var(--ui-font);
 }
 .glass-btn {
@@ -32,36 +42,24 @@ body.resume-page ::selection { background: rgba(255, 99, 46, 0.85); color: #0808
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  height: 38px;
-  padding: 0 14px;
-  border: 1px solid #9aa1aa;
-  border-radius: 12px;
-  background-color: rgba(255, 255, 255, 0.5);
-  -webkit-backdrop-filter: blur(1px);
-  backdrop-filter: blur(1px);
-  color: #0c0e11;
-  font-family: var(--ui-font);
-  font-size: 13.5px;
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: 0.02em;
-  text-decoration: none;
+  gap: 7px;
+  height: 44px;
+  padding: 0 15px;
+  border: 0;
+  border-radius: 24px;
+  background: transparent;
+  color: #fafafa;
+  font: 550 14px/1 var(--ui-font);
   white-space: nowrap;
   cursor: pointer;
-  box-shadow: none;
-  transition: background-color 0.16s ease, transform 0.16s ease;
+  transition: background-color .18s ease, transform .18s ease;
 }
-.glass-btn:hover {
-  background-color: var(--orange);
-  border-color: var(--orange);
-  color: #080808;
-  transform: translateY(-1px);
-}
-.glass-btn:active { transform: translateY(0) }
-.glass-btn .icon { width: 16px; height: 16px; color: #0c0e11 }
-.glass-btn:hover .icon, .glass-btn:active .icon { color: #080808 }
-.glass-btn:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px }
+.glass-btn:hover { background: #ffffff19; transform: translateY(-1px) }
+#save-pdf-btn { background: var(--orange); color: #080808; font-weight: 600 }
+#save-pdf-btn:hover { background: #ff8757 }
+.glass-btn:active { transform: scale(.97) }
+.glass-btn .icon { width: 17px; height: 17px }
+.glass-btn:focus-visible { outline: 2px solid var(--orange); outline-offset: 1px }
 .back-btn .icon { transform: rotate(180deg) }
 
 /* ---------- Language switch ---------- */
@@ -87,7 +85,7 @@ body.resume-page ::selection { background: rgba(255, 99, 46, 0.85); color: #0808
 .lang-menu {
   position: absolute;
   top: calc(100% + 8px);
-  right: 0;
+  left: 0;
   z-index: 20;
   width: 248px;
   padding: 6px;
@@ -232,18 +230,13 @@ body.resume-page ::selection { background: rgba(255, 99, 46, 0.85); color: #0808
 }
 
 @media screen and (max-width: 640px) {
-  .page-stage { padding: 16px 12px 92px }
+  .page-stage { padding: 12px 10px calc(88px + env(safe-area-inset-bottom)) }
   .floating-actions {
     top: auto;
-    right: auto;
-    bottom: max(16px, env(safe-area-inset-bottom));
-    left: 50%;
-    width: max-content;
-    max-width: calc(100vw - 16px);
-    gap: 6px;
-    transform: translateX(-50%);
+    bottom: max(12px, env(safe-area-inset-bottom));
+    gap: 2px;
   }
-  .glass-btn { height: 38px; padding: 0 10px; gap: 4px; border-radius: 11px; font-size: 12.5px }
+  .glass-btn { padding: 0 10px; gap: 5px; font-size: 13px }
   .glass-btn .icon { width: 14px; height: 14px }
   .lang-trigger .chevron { width: 12px; height: 12px }
   .lang-current .full { display: none }
@@ -259,13 +252,18 @@ body.resume-page ::selection { background: rgba(255, 99, 46, 0.85); color: #0808
   }
 }
 
-@media screen and (max-width: 400px) {
+@media screen and (max-width: 460px) {
   .has-short .label-full { display: none }
   .has-short .label-short { display: inline }
 }
 
+@media screen and (max-width: 400px) {
+  #print-btn span, .back-btn span { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden }
+  #print-btn, .back-btn { width: 44px }
+  .glass-btn .icon { width: 17px; height: 17px }
+}
 @media screen and (max-width: 360px) {
-  .floating-actions { gap: 4px }
+  .floating-actions { gap: 0 }
   .glass-btn { padding: 0 8px; gap: 3px; font-size: 12px }
 }
 

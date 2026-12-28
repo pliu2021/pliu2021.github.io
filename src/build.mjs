@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { readFileSync, statSync } from 'node:fs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { viewerLabels } from './bus3d/ui.mjs';
 import { icon } from './icons.mjs';
 import { locales } from './content.mjs';
 import { guides, references } from './qualifications.mjs';
@@ -20,11 +21,27 @@ const resumeAssets = resumeLocales.flatMap(lang => [
   `resume/${lang}.css`,
   `resume/files/${resumeUI[lang].pdf}`
 ]);
+// Show the transfer size of the model, including external glTF buffers and textures.
+function projectModel(file) {
+  const url = new URL(`../docs/assets/${file}`, import.meta.url);
+  let bytes = statSync(url).size;
+  if (file.endsWith('.gltf')) {
+    const { buffers, images } = JSON.parse(readFileSync(url, 'utf8'));
+    for (const { uri } of [...buffers, ...images]) bytes += statSync(new URL(uri, url)).size;
+  }
+  return { file, poster: file.replace(/[^/]+$/, 'poster.webp'), mb: bytes / 1e6 };
+}
+const projectModels = {
+  bus: projectModel('bus3d/hydrogen-bus.glb'),
+  truck: projectModel('truck3d/efuel-truck.glb'),
+  car: projectModel('car3d/peugeot208.gltf')
+};
 const assets = Object.fromEntries(await Promise.all(
   [
     'mark.svg', 'styles.css', 'qualifications.css', 'language.js', 'language-menu.js', 'perception.js',
     'hero-road.mp4', 'hero-road-poster.webp', 'circuit.webp', 'circuit-small.webp', 'education-graduation.webp', 'education-graduation-small.webp', 'horizon.svg', 'wechat.png',
-    'moment.js', 'moment.css', 'bus3d/viewer.js', 'bus3d/hydrogen-bus.glb', 'bus3d/poster.webp', 'truck3d/efuel-truck.glb', 'truck3d/poster.webp', 'car3d/peugeot208.gltf', 'car3d/poster.webp',
+    'moment.js', 'moment.css', 'bus3d/viewer.js',
+    ...Object.values(projectModels).flatMap(({ file, poster }) => [file, poster]),
     'resume/resume.css', 'resume/page.css', 'resume/resume.js',
     'resume/img/portrait.jpg', 'resume/img/logo-arrk.svg', 'resume/img/logo-renault.svg',
     'resume/img/logo-orange.svg', 'resume/img/logo-mercedes.webp', 'resume/img/wechat-qr.webp',
@@ -343,30 +360,15 @@ function renderPage(lang, page) {
   }).join('\n        ');
 
   const { schools, earlier } = page.education;
-  const projectModels = {
-    bus: { model: 'bus3d/hydrogen-bus.glb', poster: 'bus3d/poster.webp' },
-    truck: { model: 'truck3d/efuel-truck.glb', poster: 'truck3d/poster.webp' },
-    car: { model: 'car3d/peugeot208.gltf', poster: 'car3d/poster.webp' }
-  };
-  const modelProjects = schools.flatMap(school => school.projects || []).filter(([symbol]) => Object.hasOwn(projectModels, symbol));
-  const busStatus = {
-    'zh-CN': ['正在加载模型…', '模型暂时无法显示，请关闭后重试。', '浏览器无法启动 3D 图形渲染。', '3D 查看器加载失败，请关闭后重试。'],
-    'zh-Hant': ['正在載入模型…', '模型暫時無法顯示，請關閉後重試。', '瀏覽器無法啟動 3D 圖形渲染。', '3D 檢視器載入失敗，請關閉後重試。'],
-    en: ['Loading model…', 'The model could not be displayed. Close and try again.', 'The browser could not initialize 3D graphics.', 'The 3D viewer could not load. Close and try again.'],
-    fr: ['Chargement du modèle…', 'Le modèle ne peut pas être affiché. Fermez et réessayez.', 'Le navigateur ne peut pas initialiser le rendu 3D.', 'Échec du chargement de la visionneuse 3D. Fermez et réessayez.'],
-    de: ['Modell wird geladen…', 'Das Modell konnte nicht angezeigt werden. Schließen und erneut versuchen.', 'Die 3D-Grafik konnte nicht initialisiert werden.', 'Der 3D-Viewer konnte nicht geladen werden. Schließen und erneut versuchen.'],
-    es: ['Cargando modelo…', 'No se pudo mostrar el modelo. Cierra y vuelve a intentarlo.', 'El navegador no pudo iniciar los gráficos 3D.', 'No se pudo cargar el visor 3D. Cierra y vuelve a intentarlo.'],
-    it: ['Caricamento del modello…', 'Impossibile visualizzare il modello. Chiudi e riprova.', 'Il browser non ha potuto inizializzare la grafica 3D.', 'Impossibile caricare il visualizzatore 3D. Chiudi e riprova.'],
-    ja: ['モデルを読み込み中…', 'モデルを表示できませんでした。閉じて再試行してください。', 'ブラウザーで3Dグラフィックスを初期化できませんでした。', '3Dビューアーを読み込めませんでした。閉じて再試行してください。'],
-    sv: ['Läser in modell…', 'Modellen kunde inte visas. Stäng och försök igen.', 'Webbläsaren kunde inte initiera 3D-grafiken.', '3D-visaren kunde inte läsas in. Stäng och försök igen.']
-  }[lang];
+  const ui = viewerLabels(lang);
+  const modelSize = new Intl.NumberFormat(lang, { maximumFractionDigits: 1 });
   const universityList = schools.map(school => {
     const programs = school.programs.map(({ degree, date, detail, tracks, activities }) => {
       const description = tracks
         ? tracks.map(([title, text]) => `<div class="track"><h5>${escape(title)}</h5><p>${escape(text)}</p></div>`).join('\n              ')
         : `<p>${escape(detail)}</p>`;
       return `<div class="program">
-              <h4>${escape(degree)}</h4>
+              <h4>${escape(degree).replace(/(｜| \| )(.+)$/, '<span class="degree-divider">$1</span><span class="degree-track">$2</span>')}</h4>
               <p class="program-date">${escape(date)}</p>
               ${description}${activities ? `
               <ul class="activities">
@@ -374,10 +376,17 @@ function renderPage(lang, page) {
               </ul>` : ''}
             </div>`;
     }).join('\n            ');
-    const projects = school.projects?.map(([symbol, name, summary]) => `<li class="project${Object.hasOwn(projectModels, symbol) ? ' project--interactive' : ''}">
+    const projects = school.projects?.map(([symbol, name, summary]) => {
+      const model = projectModels[symbol];
+      const size = model && `${modelSize.format(model.mb)} MB`;
+      const title = model
+        ? `<button type="button" class="project-trigger" data-project-model-open data-model="${asset(model.file)}" data-poster="${asset(model.poster)}" data-size="${size}" aria-haspopup="dialog" aria-controls="project-model" aria-label="${escape(name)} · ${ui.view} · ${size}"><span class="project-name">${escape(name)}</span>${icon('right')}</button>`
+        : escape(name);
+      return `<li class="project${model ? ' project--interactive' : ''}">
               ${icon(symbol)}
-              <div><h5>${Object.hasOwn(projectModels, symbol) ? `<button type="button" class="project-trigger" data-project-model-open aria-haspopup="dialog" aria-controls="${symbol}-model">${escape(name)}${icon('right')}</button>` : escape(name)}</h5><p>${escape(summary)}</p></div>
-            </li>`).join('\n            ');
+              <div><h5>${title}</h5><p>${escape(summary)}</p></div>
+            </li>`;
+    }).join('\n            ');
     return `<article class="school${projects ? ' featured' : ''}">
           <header class="school-heading">
             <h3>${escape(school.name)}</h3>
@@ -507,18 +516,31 @@ function renderPage(lang, page) {
           ${universityList}
         </div>${earlierEducation}
       </div>
-      ${modelProjects.map(([symbol, name]) => `<dialog id="${symbol}-model" class="bus-dialog" aria-labelledby="${symbol}-model-title" data-viewer="${asset('bus3d/viewer.js')}" data-model="${asset(projectModels[symbol].model)}" data-poster="${asset(projectModels[symbol].poster)}" data-state="idle">
-        <header class="bus-dialog__header">
-          <h3 id="${symbol}-model-title">${escape(name)}</h3>
+      <dialog id="project-model" class="model-dialog" aria-labelledby="model-title" data-viewer="${asset('bus3d/viewer.js')}" data-state="idle">
+        <header class="model-header">
+          ${icon('cube')}<h3 id="model-title"></h3>
           <form method="dialog"><button class="dialog-close" type="submit" aria-label="${escape(contact.close)}" autofocus>${icon('close')}</button></form>
         </header>
-        <div class="bus-stage">
-          <img class="bus-poster" alt="" width="1224" height="688">
-          <canvas aria-label="${escape(name)}"></canvas>
-          <p class="bus-loading" role="status">${escape(busStatus[0])}</p>
-          <p class="bus-error" role="status" data-render-error="${escape(busStatus[1])}" data-webgl-error="${escape(busStatus[2])}" data-module-error="${escape(busStatus[3])}">${escape(busStatus[1])}</p>
+        <div class="model-stage">
+          <img class="model-poster" alt="" width="1224" height="688">
+          <canvas aria-labelledby="model-title" aria-describedby="model-hint" tabindex="0"></canvas>
         </div>
-      </dialog>`).join('\n      ')}
+        <div class="model-footer">
+          <div class="model-loading" role="status">${ui.loading}<span class="model-size"></span>
+            <progress aria-label="${ui.loading}"></progress>
+          </div>
+          <div class="model-fallback">
+            <span role="alert" data-render-error="${ui.renderError}" data-webgl-error="${ui.webglError}" data-module-error="${ui.moduleError}"></span>
+            <button type="button" class="model-retry">${icon('reset')}${ui.retry}</button>
+          </div>
+          <div class="model-controls">
+            <span id="model-hint">${ui.hint}</span>
+            <div class="model-tools">
+              ${['zoomOut', 'zoomIn', 'reset'].map(action => `<button type="button" data-action="${action}" aria-label="${ui[action]}" title="${ui[action]}">${icon(action)}</button>`).join('')}
+            </div>
+          </div>
+        </div>
+      </dialog>
     </section>
 
     <section class="section strengths-section" id="driving" aria-labelledby="strengths-title">
