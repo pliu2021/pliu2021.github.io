@@ -732,11 +732,11 @@ html:has(.contact-dialog[open]) { overflow: hidden }
    beginning of the school content without contributing any layout height. */
 .education-section { position: relative; isolation: isolate; overflow: clip }
 .education-background {
-  position: absolute; z-index: -1; inset: 0 0 auto;
-  width: 100%; height: clamp(360px, 40vw, 520px);
-  object-fit: cover; object-position: center 43%;
+  position: absolute; z-index: -1; inset: 0 0 auto auto;
+  width: 88%; height: clamp(360px, 43vw, 760px);
+  object-fit: cover; object-position: center 82%;
   filter: brightness(.70); opacity: .94;
-  mask-image: radial-gradient(ellipse 75% 61% at 75% 40%, #000 16%, #000c 42%, #0003 72%, transparent 100%);
+  mask-image: radial-gradient(ellipse 78% 68% at 73% 45%, #000 18%, #000c 48%, #0004 79%, transparent 100%);
   pointer-events: none;
 }
 .education-title-band {
@@ -760,9 +760,9 @@ html:has(.contact-dialog[open]) { overflow: hidden }
 
   .education-title-band { padding-top: 84px }
   .education-background {
-    height: 300px; object-position: 66% 45%;
+    width: 94%; height: 275px; object-position: 66% 65%;
     filter: brightness(.57);
-    mask-image: radial-gradient(ellipse 100% 61% at 82% 38%, #000 10%, #000a 42%, #0003 72%, transparent 100%);
+    mask-image: radial-gradient(ellipse 100% 68% at 80% 43%, #000 10%, #000a 48%, #0003 80%, transparent 100%);
   }
 }
 
