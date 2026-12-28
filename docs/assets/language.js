@@ -267,10 +267,10 @@ function attachLens(pane, filter) {
   reduceGlass.addEventListener('change', updateLens);
 }
 
-// No model, poster or renderer is requested until the project is activated.
-const busDialog = document.getElementById('bus-model');
-const busTrigger = document.querySelector('[data-bus-open]');
-if (busDialog && busTrigger) {
+// Each project owns its own dialog/renderer, all requested only upon activation.
+for (const busTrigger of document.querySelectorAll('[data-project-model-open]')) {
+  const busDialog = document.getElementById(busTrigger.getAttribute('aria-controls'));
+  if (!busDialog) continue;
   let loadPromise = null;
   let viewer = null;
   const status = busDialog.querySelector('.bus-error');
@@ -278,7 +278,7 @@ if (busDialog && busTrigger) {
     busDialog.dataset.state = 'error';
     busDialog.dataset.errorKind = kind;
     status.textContent = status.dataset[`${kind}Error`];
-    console.warn(`Hydrogen bus ${kind} failure:`, error);
+    console.warn(`Project model ${busDialog.id} ${kind} failure:`, error);
   };
   busTrigger.addEventListener('click', () => {
     busDialog.showModal();

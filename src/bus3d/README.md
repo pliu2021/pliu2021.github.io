@@ -1,5 +1,5 @@
-# Hydrogen fuel-cell bus viewer
-The homepage project trigger opens a native dialog. It imports the self-hosted
+# Engineering project model viewer
+Each homepage engineering project trigger opens its own native dialog. It imports the self-hosted
 Three.js bundle and requests the exact user-provided GLB only after a click or
 keyboard activation. Document-relative asset URLs are normalized against document.baseURI before dynamic import, not the script directory; this works for all language routes. Module-loading, model/display, and graphics-initialization errors are distinguished. All rendering is local; no CDN requests. On WebGL errors
 the exact same user model is shown as a rendered static image.
@@ -20,3 +20,9 @@ the exact same user model is shown as a rendered static image.
 - The fallback poster is a Blender render from the same GLB, using
   `blender -b --python src/bus3d/render-poster.py` from repository root.
   Convert the PNG into WebP (quality 88) and remove the temporary PNG.
+
+- E-fuel truck model supplied by the site owner: efuel_hybrid_truck_ultra.glb,
+  3,597,148 bytes, SHA256 388f8887d2524ffb3a4caeea1e7c04a3a78da3bfe67f8414cf25b6f88b41ef5e.
+  glTF 2.0, 123 unique meshes / 127 instances, 57,654 unique triangles / 57,702 rendered triangles, 104 materials, KHR_materials_transmission.
+  No external buffers, textures, or embedded images. The original GLB is unchanged; related USDZ and Sculta inputs are not published. The site owner's requested website use applies.
+- Both dialogs import the same self-hosted ESM bundle via an absolute document-relative URL, but independently load their own GLB and poster only upon activation. Truck fallback: `blender -b --python src/bus3d/render-poster.py -- truck`.

@@ -3,25 +3,30 @@ Run: blender -b --python src/bus3d/render-poster.py
 """
 import bpy
 import math
+import sys
 from mathutils import Vector
 from pathlib import Path
 root=Path(__file__).resolve().parents[2]
+truck=(sys.argv[sys.argv.index('--')+1:] == ['truck']) if '--' in sys.argv else False
+model=root/('docs/assets/truck3d/efuel-truck.glb' if truck else 'docs/assets/bus3d/hydrogen-bus.glb')
+poster=root/('docs/assets/truck3d/poster.png' if truck else 'docs/assets/bus3d/poster.png')
 bpy.ops.object.select_all(action='SELECT')
 bpy.ops.object.delete(use_global=False)
-bpy.ops.import_scene.gltf(filepath=str(root/'docs/assets/bus3d/hydrogen-bus.glb'))
+bpy.ops.import_scene.gltf(filepath=str(model))
 meshes=[o for o in bpy.context.scene.objects if o.type=='MESH']
 bbox=[o.matrix_world@Vector(v) for o in meshes for v in o.bound_box]
 lo=Vector([min(v[k] for v in bbox) for k in range(3)])
 hi=Vector([max(v[k] for v in bbox) for k in range(3)])
 print("bounds",lo,hi,flush=True)
 ctr=(lo+hi)/2
+scale=max(hi.x-lo.x,hi.y-lo.y)/18.11 if truck else 1
 bpy.ops.mesh.primitive_plane_add(size=200, location=(ctr.x,ctr.y,lo.z-.035))
 floor=bpy.context.object
 mat=bpy.data.materials.new('Studio slate');mat.diffuse_color=(.055,.065,.078,1)
 floor.data.materials.append(mat)
 def point(obj,target):obj.rotation_euler=(Vector(target)-obj.location).to_track_quat('-Z','Y').to_euler()
-bpy.ops.object.camera_add(location=(ctr.x+19,ctr.y-27,ctr.z+10))
-camera=bpy.context.object;point(camera,ctr);camera.data.type='ORTHO';camera.data.ortho_scale=22
+bpy.ops.object.camera_add(location=(ctr.x+19*scale,ctr.y-27*scale,ctr.z+10*scale))
+camera=bpy.context.object;point(camera,ctr);camera.data.type='ORTHO';camera.data.ortho_scale=22*scale
 bpy.context.scene.camera=camera
 def area(loc,power,size,col):
  bpy.ops.object.light_add(type='AREA',location=loc)
@@ -34,5 +39,5 @@ scene.world.color=(.18,.18,.18)
 scene.render.engine='CYCLES';scene.cycles.device='CPU';scene.cycles.samples=48
 scene.cycles.use_denoising=False
 scene.render.resolution_x=1440;scene.render.resolution_y=810;scene.render.resolution_percentage=85
-scene.render.image_settings.file_format='PNG';scene.render.filepath=str(root/'docs/assets/bus3d/poster.png')
+scene.render.image_settings.file_format='PNG';scene.render.filepath=str(poster)
 bpy.ops.render.render(write_still=True)

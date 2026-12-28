@@ -24,7 +24,7 @@ const assets = Object.fromEntries(await Promise.all(
   [
     'mark.svg', 'styles.css', 'qualifications.css', 'language.js', 'language-menu.js', 'perception.js',
     'hero-road.mp4', 'hero-road-poster.webp', 'circuit.webp', 'circuit-small.webp', 'education-graduation.webp', 'education-graduation-small.webp', 'horizon.svg', 'wechat.png',
-    'moment.js', 'moment.css', 'bus3d/viewer.js', 'bus3d/hydrogen-bus.glb', 'bus3d/poster.webp',
+    'moment.js', 'moment.css', 'bus3d/viewer.js', 'bus3d/hydrogen-bus.glb', 'bus3d/poster.webp', 'truck3d/efuel-truck.glb', 'truck3d/poster.webp',
     'resume/resume.css', 'resume/page.css', 'resume/resume.js',
     'resume/img/portrait.jpg', 'resume/img/logo-arrk.svg', 'resume/img/logo-renault.svg',
     'resume/img/logo-orange.svg', 'resume/img/logo-mercedes.webp', 'resume/img/wechat-qr.webp',
@@ -343,7 +343,11 @@ function renderPage(lang, page) {
   }).join('\n        ');
 
   const { schools, earlier } = page.education;
-  const busName = schools.flatMap(school => school.projects || []).find(([symbol]) => symbol === 'bus')?.[1];
+  const projectModels = {
+    bus: { model: 'bus3d/hydrogen-bus.glb', poster: 'bus3d/poster.webp' },
+    truck: { model: 'truck3d/efuel-truck.glb', poster: 'truck3d/poster.webp' }
+  };
+  const modelProjects = schools.flatMap(school => school.projects || []).filter(([symbol]) => Object.hasOwn(projectModels, symbol));
   const busStatus = {
     'zh-CN': ['正在加载模型…', '模型暂时无法显示，请关闭后重试。', '浏览器无法启动 3D 图形渲染。', '3D 查看器加载失败，请关闭后重试。'],
     'zh-Hant': ['正在載入模型…', '模型暫時無法顯示，請關閉後重試。', '瀏覽器無法啟動 3D 圖形渲染。', '3D 檢視器載入失敗，請關閉後重試。'],
@@ -369,9 +373,9 @@ function renderPage(lang, page) {
               </ul>` : ''}
             </div>`;
     }).join('\n            ');
-    const projects = school.projects?.map(([symbol, name, summary]) => `<li class="project${symbol === 'bus' ? ' project--interactive' : ''}">
+    const projects = school.projects?.map(([symbol, name, summary]) => `<li class="project${Object.hasOwn(projectModels, symbol) ? ' project--interactive' : ''}">
               ${icon(symbol)}
-              <div><h5>${symbol === 'bus' ? `<button type="button" class="project-trigger" data-bus-open aria-haspopup="dialog" aria-controls="bus-model">${escape(name)}${icon('right')}</button>` : escape(name)}</h5><p>${escape(summary)}</p></div>
+              <div><h5>${Object.hasOwn(projectModels, symbol) ? `<button type="button" class="project-trigger" data-project-model-open aria-haspopup="dialog" aria-controls="${symbol}-model">${escape(name)}${icon('right')}</button>` : escape(name)}</h5><p>${escape(summary)}</p></div>
             </li>`).join('\n            ');
     return `<article class="school${projects ? ' featured' : ''}">
           <header class="school-heading">
@@ -502,18 +506,18 @@ function renderPage(lang, page) {
           ${universityList}
         </div>${earlierEducation}
       </div>
-      ${busName ? `<dialog id="bus-model" class="bus-dialog" aria-labelledby="bus-model-title" data-viewer="${asset('bus3d/viewer.js')}" data-model="${asset('bus3d/hydrogen-bus.glb')}" data-poster="${asset('bus3d/poster.webp')}" data-state="idle">
+      ${modelProjects.map(([symbol, name]) => `<dialog id="${symbol}-model" class="bus-dialog" aria-labelledby="${symbol}-model-title" data-viewer="${asset('bus3d/viewer.js')}" data-model="${asset(projectModels[symbol].model)}" data-poster="${asset(projectModels[symbol].poster)}" data-state="idle">
         <header class="bus-dialog__header">
-          <h3 id="bus-model-title">${escape(busName)}</h3>
+          <h3 id="${symbol}-model-title">${escape(name)}</h3>
           <form method="dialog"><button class="dialog-close" type="submit" aria-label="${escape(contact.close)}" autofocus>${icon('close')}</button></form>
         </header>
         <div class="bus-stage">
           <img class="bus-poster" alt="" width="1224" height="688">
-          <canvas aria-label="${escape(busName)}"></canvas>
+          <canvas aria-label="${escape(name)}"></canvas>
           <p class="bus-loading" role="status">${escape(busStatus[0])}</p>
           <p class="bus-error" role="status" data-render-error="${escape(busStatus[1])}" data-webgl-error="${escape(busStatus[2])}" data-module-error="${escape(busStatus[3])}">${escape(busStatus[1])}</p>
         </div>
-      </dialog>` : ''}
+      </dialog>`).join('\n      ')}
     </section>
 
     <section class="section strengths-section" id="driving" aria-labelledby="strengths-title">

@@ -57,7 +57,7 @@
   <link rel="stylesheet" href="../assets/styles.css?v=0465d37cf989">
   <link rel="stylesheet" href="../assets/moment.css?v=0e094bb115d1">
   <noscript><style>.header-inner .menu { display: none }</style></noscript>
-  <script type="module" src="../assets/language.js?v=1fb13642cb8c" data-demo="../assets/perception.js?v=def2c03ba925" data-marquee="../assets/moment.js?v=5659031ee018"></script>
+  <script type="module" src="../assets/language.js?v=2b3d808559df" data-demo="../assets/perception.js?v=def2c03ba925" data-marquee="../assets/moment.js?v=5659031ee018"></script>
   <script type="module" src="../assets/language-menu.js?v=364eb345d662"></script>
 </head>
 <body id="top">
@@ -232,11 +232,11 @@
             <ul class="projects">
               <li class="project project--interactive">
               <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 18V6q0-3 3-3h8q3 0 3 3v12H5ZM5 7h14M5 13h14M8 16h1m6 0h1M7 18v3m10-3v3"/></svg>
-              <div><h5><button type="button" class="project-trigger" data-bus-open aria-haspopup="dialog" aria-controls="bus-model">Vätgasbuss med bränsleceller<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button></h5><p>Beräkning av WTW-koldioxidutsläpp (Well-to-Wheel) för en 18 meter lång ledad stadsbuss driven av vätebränsleceller.</p></div>
+              <div><h5><button type="button" class="project-trigger" data-project-model-open aria-haspopup="dialog" aria-controls="bus-model">Vätgasbuss med bränsleceller<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button></h5><p>Beräkning av WTW-koldioxidutsläpp (Well-to-Wheel) för en 18 meter lång ledad stadsbuss driven av vätebränsleceller.</p></div>
             </li>
-            <li class="project">
+            <li class="project project--interactive">
               <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17H2V5h12v12H8m6-10h4l4 5v5h-2m-4 0h-2m-6 0a2 2 0 1 1-4 0 2 2 0 1 1 4 0Zm12 0a2 2 0 1 1-4 0 2 2 0 1 1 4 0Z"/></svg>
-              <div><h5>Hybridlastbil med e-Fuel</h5><p>Beräkning av godsekonomi och koldioxidutsläpp för en tung hybridlastbil som använder e-Fuel på sträckan Rotterdam–Marseille.</p></div>
+              <div><h5><button type="button" class="project-trigger" data-project-model-open aria-haspopup="dialog" aria-controls="truck-model">Hybridlastbil med e-Fuel<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button></h5><p>Beräkning av godsekonomi och koldioxidutsläpp för en tung hybridlastbil som använder e-Fuel på sträckan Rotterdam–Marseille.</p></div>
             </li>
             <li class="project">
               <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17v-6l3-6h12l3 6v6ZM3 11h18M6 14h2m8 0h2M5 17v3m14-3v3"/></svg>
@@ -279,6 +279,18 @@
         <div class="bus-stage">
           <img class="bus-poster" alt="" width="1224" height="688">
           <canvas aria-label="Vätgasbuss med bränsleceller"></canvas>
+          <p class="bus-loading" role="status">Läser in modell…</p>
+          <p class="bus-error" role="status" data-render-error="Modellen kunde inte visas. Stäng och försök igen." data-webgl-error="Webbläsaren kunde inte initiera 3D-grafiken." data-module-error="3D-visaren kunde inte läsas in. Stäng och försök igen.">Modellen kunde inte visas. Stäng och försök igen.</p>
+        </div>
+      </dialog>
+      <dialog id="truck-model" class="bus-dialog" aria-labelledby="truck-model-title" data-viewer="../assets/bus3d/viewer.js?v=6f1889d12494" data-model="../assets/truck3d/efuel-truck.glb?v=388f8887d252" data-poster="../assets/truck3d/poster.webp?v=ef3824843b65" data-state="idle">
+        <header class="bus-dialog__header">
+          <h3 id="truck-model-title">Hybridlastbil med e-Fuel</h3>
+          <form method="dialog"><button class="dialog-close" type="submit" aria-label="Stäng" autofocus><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></form>
+        </header>
+        <div class="bus-stage">
+          <img class="bus-poster" alt="" width="1224" height="688">
+          <canvas aria-label="Hybridlastbil med e-Fuel"></canvas>
           <p class="bus-loading" role="status">Läser in modell…</p>
           <p class="bus-error" role="status" data-render-error="Modellen kunde inte visas. Stäng och försök igen." data-webgl-error="Webbläsaren kunde inte initiera 3D-grafiken." data-module-error="3D-visaren kunde inte läsas in. Stäng och försök igen.">Modellen kunde inte visas. Stäng och försök igen.</p>
         </div>
