@@ -23,7 +23,7 @@ const resumeAssets = resumeLocales.flatMap(lang => [
 const assets = Object.fromEntries(await Promise.all(
   [
     'mark.svg', 'styles.css', 'qualifications.css', 'language.js', 'language-menu.js', 'perception.js',
-    'hero-road.mp4', 'hero-road-poster.webp', 'circuit.webp', 'circuit-small.webp', 'education-graduation.webp', 'education-graduation-small.webp', 'horizon.svg', 'wechat.png',
+    'hero-road.mp4', 'hero-road-poster.webp', 'circuit.webp', 'circuit-small.webp', 'driving-training.webp', 'driving-training-small.webp', 'education-graduation.webp', 'education-graduation-small.webp', 'horizon.svg', 'wechat.png',
     'moment.js', 'moment.css', 'bus3d/viewer.js', 'bus3d/hydrogen-bus.glb', 'bus3d/poster.webp',
     'resume/resume.css', 'resume/page.css', 'resume/resume.js',
     'resume/img/portrait.jpg', 'resume/img/logo-arrk.svg', 'resume/img/logo-renault.svg',
@@ -619,7 +619,7 @@ function renderGuide(lang, page) {
   <meta property="og:title" content="${title}">
   <meta property="og:description" content="${escape(guide.intro)}">
   <meta property="og:url" content="${canonical(page, 'bmw.html')}">
-  <meta property="og:image" content="${site}assets/circuit.webp">
+  <meta property="og:image" content="${site}assets/driving-training.webp">
   <meta name="twitter:card" content="summary_large_image">
   ${searchLinks(page, 'bmw.html')}
   <link rel="icon" type="image/svg+xml" href="${asset('mark.svg')}">
@@ -636,7 +636,10 @@ function renderGuide(lang, page) {
   </header>
   <main>
     <div class="guide-intro">
-      <img src="${asset('circuit.webp')}" srcset="${asset('circuit-small.webp')} 720w, ${asset('circuit.webp')} 1440w" alt="">
+      <picture>
+        <source media="(max-width: 700px)" srcset="${asset('driving-training-small.webp')}">
+        <img src="${asset('driving-training.webp')}" width="1220" height="470" alt="">
+      </picture>
       <div class="wrap">
         ${back}
         <h1>${escape(guide.title)}</h1>
