@@ -23,7 +23,7 @@ const resumeAssets = resumeLocales.flatMap(lang => [
 const assets = Object.fromEntries(await Promise.all(
   [
     'mark.svg', 'styles.css', 'qualifications.css', 'language.js', 'language-menu.js', 'perception.js',
-    'hero-road.mp4', 'hero-road-poster.webp', 'circuit.webp', 'circuit-small.webp', 'education-campus.webp', 'education-campus-small.webp', 'horizon.svg', 'wechat.png',
+    'hero-road.mp4', 'hero-road-poster.webp', 'circuit.webp', 'circuit-small.webp', 'education-graduation.webp', 'education-graduation-small.webp', 'horizon.svg', 'wechat.png',
     'moment.js', 'moment.css', 'bus3d/viewer.js', 'bus3d/hydrogen-bus.glb', 'bus3d/poster.webp',
     'resume/resume.css', 'resume/page.css', 'resume/resume.js',
     'resume/img/portrait.jpg', 'resume/img/logo-arrk.svg', 'resume/img/logo-renault.svg',
@@ -494,9 +494,8 @@ function renderPage(lang, page) {
 
     <section class="section education-section" id="education" aria-labelledby="education-title">
       <div class="section-masthead section-masthead--education">
-        <img class="section-masthead__image" src="${asset('education-campus.webp')}" srcset="${asset('education-campus-small.webp')} 720w, ${asset('education-campus.webp')} 1440w" sizes="(max-width: 760px) 100vw, 76vw" width="1440" height="810" loading="lazy" decoding="async" alt="">
+        <img class="section-masthead__image" src="${asset('education-graduation.webp')}" srcset="${asset('education-graduation-small.webp')} 720w, ${asset('education-graduation.webp')} 1440w" sizes="(max-width: 760px) 100vw, 76vw" width="1440" height="810" loading="lazy" decoding="async" alt="">
         <div class="wrap"><h2 id="education-title"><span>02</span>${escape(page.education.title)}</h2></div>
-        <small class="section-masthead__credit"><a href="https://commons.wikimedia.org/wiki/File:Bassin_Carenes.JPG" rel="noopener noreferrer" target="_blank">Larrousiney</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="license noopener noreferrer" target="_blank">CC BY-SA 3.0</a></small>
       </div>
       <div class="wrap">
         <div class="schools">

@@ -704,7 +704,7 @@ html:has(.contact-dialog[open]) { overflow: hidden }
   overflow: hidden;
   background: var(--masthead-bg);
 }
-.section-masthead--education { --masthead-bg: #171b20 }
+.section-masthead--education { --masthead-bg: #171b20; min-height: clamp(300px,38vw,540px) }
 .section-masthead__image {
   position: absolute;
   z-index: -1;
@@ -723,20 +723,17 @@ html:has(.contact-dialog[open]) { overflow: hidden }
   pointer-events: none;
   background: linear-gradient(0deg, var(--masthead-bg), transparent 25%);
 }
-.section-masthead--education .section-masthead__image { object-position: 64% 45% }
+.section-masthead--education .section-masthead__image {
+  width: 82%;
+  object-fit: contain;
+  object-position: right center;
+  mask-image: linear-gradient(90deg, transparent, black 44%), linear-gradient(0deg, transparent, black 13%, black 92%, transparent);
+  mask-composite: intersect;
+}
 .section-masthead .wrap { padding-block: 36px }
 .section-masthead h2 { margin: 0; max-width: 54%; text-wrap: balance }
 .section-masthead + .wrap { padding-top: clamp(20px, 3vw, 50px) }
 .section-masthead + .wrap .strengths { margin-top: 0 }
-.section-masthead__credit {
-  position: absolute;
-  right: var(--gut);
-  bottom: 10px;
-  font-size: 10px;
-  color: #c5c9d0;
-  line-height: 1.4;
-}
-.section-masthead__credit a { color: inherit; text-decoration-color: #c5c9d066 }
 @media (max-width: 760px) {
   .section-masthead { min-height: 0; align-items: start }
   .section-masthead__image {
@@ -746,11 +743,17 @@ html:has(.contact-dialog[open]) { overflow: hidden }
     object-position: 60% 48%;
     mask-image: linear-gradient(transparent 8%, #0003 29%, black 49%, black 80%, transparent);
   }
-  .section-masthead--education .section-masthead__image { object-position: 66% 45% }
+  .section-masthead--education { min-height: 0 }
+  .section-masthead--education .section-masthead__image {
+    width: 100%; height: clamp(180px,56vw,270px);
+    object-fit: contain; object-position: center bottom;
+    mask-image: linear-gradient(transparent, black 18%, black 85%, transparent);
+    mask-composite: add;
+  }
   .section-masthead .wrap { padding-block: 48px 145px }
+  .section-masthead--education .wrap { padding-bottom: clamp(180px,50vw,245px) }
   .section-masthead h2 { max-width: none }
   .section-masthead + .wrap { padding-top: 20px }
-  .section-masthead__credit { bottom: 4px }
 }
 
 /* Hydrogen bus project: an accessible native button covers the entire row. */
