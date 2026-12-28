@@ -273,21 +273,36 @@ const busTrigger = document.querySelector('[data-bus-open]');
 if (busDialog && busTrigger) {
   let loadPromise = null;
   let viewer = null;
+  const status = busDialog.querySelector('.bus-error');
+  const showError = (kind, error) => {
+    busDialog.dataset.state = 'error';
+    busDialog.dataset.errorKind = kind;
+    status.textContent = status.dataset[`${kind}Error`];
+    console.warn(`Hydrogen bus ${kind} failure:`, error);
+  };
   busTrigger.addEventListener('click', () => {
     busDialog.showModal();
     if (viewer) { viewer.resume(); return; }
     if (!loadPromise) {
       busDialog.dataset.state = 'loading';
-      busDialog.querySelector('.bus-poster').src = busDialog.dataset.poster;
-      loadPromise = import(busDialog.dataset.viewer)
-        .then(module => module.mountBusViewer(busDialog))
+      delete busDialog.dataset.errorKind;
+      // Dataset paths are document-relative, but import() otherwise resolves
+      // relative to this script in assets/. Resolve explicitly for every locale.
+      const absolute = path => new URL(path, document.baseURI).href;
+      busDialog.querySelector('.bus-poster').src = absolute(busDialog.dataset.poster);
+      busDialog.dataset.model = absolute(busDialog.dataset.model);
+      let phase = 'module';
+      loadPromise = import(absolute(busDialog.dataset.viewer))
+        .then(module => { phase = 'render'; return module.mountBusViewer(busDialog); })
         .then(instance => { viewer = instance; })
         .catch(error => {
-          busDialog.dataset.state = 'error';
-          console.warn('Hydrogen bus viewer unavailable:', error);
+          const kind = phase === 'module' ? phase : /WebGL|context lost|graphics context/i.test(String(error)) ? 'webgl' : 'render';
+          showError(kind, error);
+          loadPromise = null;
         });
     }
   });
+  busDialog.querySelector('canvas').addEventListener('webglcontextlost', event => showError('webgl', event));
   busDialog.addEventListener('click', event => { if (event.target === busDialog) busDialog.close(); });
   busDialog.addEventListener('close', () => busTrigger.focus({preventScroll:true}));
 }

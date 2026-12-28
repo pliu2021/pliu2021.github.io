@@ -345,15 +345,15 @@ function renderPage(lang, page) {
   const { schools, earlier } = page.education;
   const busName = schools.flatMap(school => school.projects || []).find(([symbol]) => symbol === 'bus')?.[1];
   const busStatus = {
-    'zh-CN': ['正在加载模型…', '此设备无法显示交互式 3D。'],
-    'zh-Hant': ['正在載入模型…', '此裝置無法顯示互動式 3D。'],
-    en: ['Loading model…', 'Interactive 3D is unavailable on this device.'],
-    fr: ['Chargement du modèle…', 'La 3D interactive est indisponible sur cet appareil.'],
-    de: ['Modell wird geladen…', 'Interaktives 3D ist auf diesem Gerät nicht verfügbar.'],
-    es: ['Cargando modelo…', 'La vista 3D interactiva no está disponible en este dispositivo.'],
-    it: ['Caricamento del modello…', 'Il 3D interattivo non è disponibile su questo dispositivo.'],
-    ja: ['モデルを読み込み中…', 'このデバイスではインタラクティブ3Dを表示できません。'],
-    sv: ['Läser in modell…', 'Interaktiv 3D är inte tillgänglig på enheten.']
+    'zh-CN': ['正在加载模型…', '模型暂时无法显示，请关闭后重试。', '浏览器无法启动 3D 图形渲染。', '3D 查看器加载失败，请关闭后重试。'],
+    'zh-Hant': ['正在載入模型…', '模型暫時無法顯示，請關閉後重試。', '瀏覽器無法啟動 3D 圖形渲染。', '3D 檢視器載入失敗，請關閉後重試。'],
+    en: ['Loading model…', 'The model could not be displayed. Close and try again.', 'The browser could not initialize 3D graphics.', 'The 3D viewer could not load. Close and try again.'],
+    fr: ['Chargement du modèle…', 'Le modèle ne peut pas être affiché. Fermez et réessayez.', 'Le navigateur ne peut pas initialiser le rendu 3D.', 'Échec du chargement de la visionneuse 3D. Fermez et réessayez.'],
+    de: ['Modell wird geladen…', 'Das Modell konnte nicht angezeigt werden. Schließen und erneut versuchen.', 'Die 3D-Grafik konnte nicht initialisiert werden.', 'Der 3D-Viewer konnte nicht geladen werden. Schließen und erneut versuchen.'],
+    es: ['Cargando modelo…', 'No se pudo mostrar el modelo. Cierra y vuelve a intentarlo.', 'El navegador no pudo iniciar los gráficos 3D.', 'No se pudo cargar el visor 3D. Cierra y vuelve a intentarlo.'],
+    it: ['Caricamento del modello…', 'Impossibile visualizzare il modello. Chiudi e riprova.', 'Il browser non ha potuto inizializzare la grafica 3D.', 'Impossibile caricare il visualizzatore 3D. Chiudi e riprova.'],
+    ja: ['モデルを読み込み中…', 'モデルを表示できませんでした。閉じて再試行してください。', 'ブラウザーで3Dグラフィックスを初期化できませんでした。', '3Dビューアーを読み込めませんでした。閉じて再試行してください。'],
+    sv: ['Läser in modell…', 'Modellen kunde inte visas. Stäng och försök igen.', 'Webbläsaren kunde inte initiera 3D-grafiken.', '3D-visaren kunde inte läsas in. Stäng och försök igen.']
   }[lang];
   const universityList = schools.map(school => {
     const programs = school.programs.map(({ degree, date, detail, tracks, activities }) => {
@@ -493,8 +493,8 @@ function renderPage(lang, page) {
     </section>
 
     <section class="section education-section" id="education" aria-labelledby="education-title">
+      <img class="education-background" src="${asset('education-graduation.webp')}" srcset="${asset('education-graduation-small.webp')} 720w, ${asset('education-graduation.webp')} 1440w" sizes="(max-width: 760px) 100vw, 100vw" width="1440" height="810" loading="lazy" decoding="async" alt="">
       <div class="education-title-band">
-        <img class="education-title-band__image" src="${asset('education-graduation.webp')}" srcset="${asset('education-graduation-small.webp')} 720w, ${asset('education-graduation.webp')} 1440w" sizes="(max-width: 760px) 72vw, 64vw" width="1440" height="810" loading="lazy" decoding="async" alt="">
         <div class="wrap"><h2 id="education-title"><span>02</span>${escape(page.education.title)}</h2></div>
       </div>
       <div class="wrap">
@@ -511,7 +511,7 @@ function renderPage(lang, page) {
           <img class="bus-poster" alt="" width="1224" height="688">
           <canvas aria-label="${escape(busName)}"></canvas>
           <p class="bus-loading" role="status">${escape(busStatus[0])}</p>
-          <p class="bus-error" role="status">${escape(busStatus[1])}</p>
+          <p class="bus-error" role="status" data-render-error="${escape(busStatus[1])}" data-webgl-error="${escape(busStatus[2])}" data-module-error="${escape(busStatus[3])}">${escape(busStatus[1])}</p>
         </div>
       </dialog>` : ''}
     </section>

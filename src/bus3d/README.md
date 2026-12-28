@@ -1,7 +1,7 @@
 # Hydrogen fuel-cell bus viewer
 The homepage project trigger opens a native dialog. It imports the self-hosted
 Three.js bundle and requests the exact user-provided GLB only after a click or
-keyboard activation. All rendering is local; no CDN requests. On WebGL errors
+keyboard activation. Document-relative asset URLs are normalized against document.baseURI before dynamic import, not the script directory; this works for all language routes. Module-loading, model/display, and graphics-initialization errors are distinguished. All rendering is local; no CDN requests. On WebGL errors
 the exact same user model is shown as a rendered static image.
 
 - Model supplied by the site owner: hydrogen_bus_18m_pro.glb, 2,402,356 bytes,

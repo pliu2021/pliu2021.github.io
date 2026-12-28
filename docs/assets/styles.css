@@ -728,20 +728,20 @@ html:has(.contact-dialog[open]) { overflow: hidden }
 .section-masthead h2 { margin: 0; max-width: 54%; text-wrap: balance }
 .section-masthead + .wrap { padding-top: clamp(20px, 3vw, 50px) }
 .section-masthead + .wrap .strengths { margin-top: 0 }
-/* The graduation photo is decoration inside exactly the original title band:
-   its intrinsic dimensions cannot add to the layout height. The original
-   section top padding and h2 bottom margin define the band. */
-.education-title-band {
-  position: relative; display: flow-root; isolation: isolate;
-  overflow: hidden; background: #000;
-  padding-top: clamp(100px,8.5vw,160px);
+/* A large, independent background wash: it runs behind the heading and the
+   beginning of the school content without contributing any layout height. */
+.education-section { position: relative; isolation: isolate; overflow: clip }
+.education-background {
+  position: absolute; z-index: -1; inset: 0 0 auto;
+  width: 100%; height: clamp(360px, 40vw, 520px);
+  object-fit: cover; object-position: center 43%;
+  filter: brightness(.70); opacity: .94;
+  mask-image: radial-gradient(ellipse 75% 61% at 75% 40%, #000 16%, #000c 42%, #0003 72%, transparent 100%);
+  pointer-events: none;
 }
-.education-title-band__image {
-  position: absolute; z-index: -1; inset: 0 0 0 auto;
-  width: min(64%, 840px); height: 100%; object-fit: contain;
-  object-position: 94% center;
-  filter: brightness(.75); opacity: .9;
-  mask-image: linear-gradient(90deg, transparent, #0002 19%, black 47%);
+.education-title-band {
+  position: relative; display: flow-root;
+  padding-top: clamp(100px,8.5vw,160px);
 }
 .education-title-band .wrap { position: relative }
 .education-section .school:first-child { border-top: 0 }
@@ -759,9 +759,10 @@ html:has(.contact-dialog[open]) { overflow: hidden }
   .section-masthead + .wrap { padding-top: 20px }
 
   .education-title-band { padding-top: 84px }
-  .education-title-band__image {
-    width: 72%; object-position: right center;
-    mask-image: linear-gradient(90deg, transparent, #0002 24%, black 65%);
+  .education-background {
+    height: 300px; object-position: 66% 45%;
+    filter: brightness(.57);
+    mask-image: radial-gradient(ellipse 100% 61% at 82% 38%, #000 10%, #000a 42%, #0003 72%, transparent 100%);
   }
 }
 
