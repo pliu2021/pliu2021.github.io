@@ -1,0 +1,22 @@
+# Hydrogen fuel-cell bus viewer
+The homepage project trigger opens a native dialog. It imports the self-hosted
+Three.js bundle and requests the exact user-provided GLB only after a click or
+keyboard activation. All rendering is local; no CDN requests. On WebGL errors
+the exact same user model is shown as a rendered static image.
+
+- Model supplied by the site owner: hydrogen_bus_18m_pro.glb, 2,402,356 bytes,
+  SHA256 61ed7dd59dddd04e6c7f8350a7c8b67e2cea190c06ec3971056cfeb02eca3955.
+  glTF 2.0, 68 unique meshes (70 mesh instances), 46,616 unique indexed triangles (46,688 rendered triangles), 52 materials. No external
+  buffer/texture dependencies. Geometry is unchanged. The related USDZ and
+  Sculta authoring files are unnecessary for the web and are not published.
+  The attachment contains no third-party license notice; no new model license
+  or author attribution is assumed. The owner's requested website use applies.
+- Three.js 0.183.2, MIT; license included alongside the bundle.
+- Build: from this directory, install three@0.183.2 and esbuild@0.25.12 in
+  a local development environment, then run:
+  `npx esbuild viewer.mjs --bundle --minify --format=esm --outfile=../../docs/assets/bus3d/viewer.js --legal-comments=eof`
+  Normalize trailing whitespace and spaces before tabs on generated shader lines,
+  then rerun the site build.
+- The fallback poster is a Blender render from the same GLB, using
+  `blender -b --python src/bus3d/render-poster.py` from repository root.
+  Convert the PNG into WebP (quality 88) and remove the temporary PNG.

@@ -266,3 +266,28 @@ function attachLens(pane, filter) {
   updateLens();
   reduceGlass.addEventListener('change', updateLens);
 }
+
+// No model, poster or renderer is requested until the project is activated.
+const busDialog = document.getElementById('bus-model');
+const busTrigger = document.querySelector('[data-bus-open]');
+if (busDialog && busTrigger) {
+  let loadPromise = null;
+  let viewer = null;
+  busTrigger.addEventListener('click', () => {
+    busDialog.showModal();
+    if (viewer) { viewer.resume(); return; }
+    if (!loadPromise) {
+      busDialog.dataset.state = 'loading';
+      busDialog.querySelector('.bus-poster').src = busDialog.dataset.poster;
+      loadPromise = import(busDialog.dataset.viewer)
+        .then(module => module.mountBusViewer(busDialog))
+        .then(instance => { viewer = instance; })
+        .catch(error => {
+          busDialog.dataset.state = 'error';
+          console.warn('Hydrogen bus viewer unavailable:', error);
+        });
+    }
+  });
+  busDialog.addEventListener('click', event => { if (event.target === busDialog) busDialog.close(); });
+  busDialog.addEventListener('close', () => busTrigger.focus({preventScroll:true}));
+}

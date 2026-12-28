@@ -24,7 +24,7 @@ const assets = Object.fromEntries(await Promise.all(
   [
     'mark.svg', 'styles.css', 'qualifications.css', 'language.js', 'language-menu.js', 'perception.js',
     'hero-road.mp4', 'hero-road-poster.webp', 'circuit.webp', 'circuit-small.webp', 'education-campus.webp', 'education-campus-small.webp', 'horizon.svg', 'wechat.png',
-    'moment.js', 'moment.css',
+    'moment.js', 'moment.css', 'bus3d/viewer.js', 'bus3d/hydrogen-bus.glb', 'bus3d/poster.webp',
     'resume/resume.css', 'resume/page.css', 'resume/resume.js',
     'resume/img/portrait.jpg', 'resume/img/logo-arrk.svg', 'resume/img/logo-renault.svg',
     'resume/img/logo-orange.svg', 'resume/img/logo-mercedes.webp', 'resume/img/wechat-qr.webp',
@@ -343,6 +343,18 @@ function renderPage(lang, page) {
   }).join('\n        ');
 
   const { schools, earlier } = page.education;
+  const busName = schools.flatMap(school => school.projects || []).find(([symbol]) => symbol === 'bus')?.[1];
+  const busStatus = {
+    'zh-CN': ['正在加载模型…', '此设备无法显示交互式 3D。'],
+    'zh-Hant': ['正在載入模型…', '此裝置無法顯示互動式 3D。'],
+    en: ['Loading model…', 'Interactive 3D is unavailable on this device.'],
+    fr: ['Chargement du modèle…', 'La 3D interactive est indisponible sur cet appareil.'],
+    de: ['Modell wird geladen…', 'Interaktives 3D ist auf diesem Gerät nicht verfügbar.'],
+    es: ['Cargando modelo…', 'La vista 3D interactiva no está disponible en este dispositivo.'],
+    it: ['Caricamento del modello…', 'Il 3D interattivo non è disponibile su questo dispositivo.'],
+    ja: ['モデルを読み込み中…', 'このデバイスではインタラクティブ3Dを表示できません。'],
+    sv: ['Läser in modell…', 'Interaktiv 3D är inte tillgänglig på enheten.']
+  }[lang];
   const universityList = schools.map(school => {
     const programs = school.programs.map(({ degree, date, detail, tracks, activities }) => {
       const description = tracks
@@ -357,9 +369,9 @@ function renderPage(lang, page) {
               </ul>` : ''}
             </div>`;
     }).join('\n            ');
-    const projects = school.projects?.map(([symbol, name, summary]) => `<li class="project">
+    const projects = school.projects?.map(([symbol, name, summary]) => `<li class="project${symbol === 'bus' ? ' project--interactive' : ''}">
               ${icon(symbol)}
-              <div><h5>${escape(name)}</h5><p>${escape(summary)}</p></div>
+              <div><h5>${symbol === 'bus' ? `<button type="button" class="project-trigger" data-bus-open aria-haspopup="dialog" aria-controls="bus-model">${escape(name)}${icon('right')}</button>` : escape(name)}</h5><p>${escape(summary)}</p></div>
             </li>`).join('\n            ');
     return `<article class="school${projects ? ' featured' : ''}">
           <header class="school-heading">
@@ -491,6 +503,18 @@ function renderPage(lang, page) {
           ${universityList}
         </div>${earlierEducation}
       </div>
+      ${busName ? `<dialog id="bus-model" class="bus-dialog" aria-labelledby="bus-model-title" data-viewer="${asset('bus3d/viewer.js')}" data-model="${asset('bus3d/hydrogen-bus.glb')}" data-poster="${asset('bus3d/poster.webp')}" data-state="idle">
+        <header class="bus-dialog__header">
+          <h3 id="bus-model-title">${escape(busName)}</h3>
+          <form method="dialog"><button class="dialog-close" type="submit" aria-label="${escape(contact.close)}" autofocus>${icon('close')}</button></form>
+        </header>
+        <div class="bus-stage">
+          <img class="bus-poster" alt="" width="1224" height="688">
+          <canvas aria-label="${escape(busName)}"></canvas>
+          <p class="bus-loading" role="status">${escape(busStatus[0])}</p>
+          <p class="bus-error" role="status">${escape(busStatus[1])}</p>
+        </div>
+      </dialog>` : ''}
     </section>
 
     <section class="section strengths-section" id="driving" aria-labelledby="strengths-title">
