@@ -4,20 +4,19 @@
 .guide .guide-link { color: #e4e6eb }
 .guide .guide-link .icon { transform: rotate(180deg) }
 .guide .guide-link:hover .icon { transform: translateX(-4px) rotate(180deg) }
-.guide-intro { position: relative; isolation: isolate; background: #070a0e; min-height: clamp(280px,26vw,390px); display: grid; align-items: center }
+.guide-intro { position: relative; isolation: isolate; background: #070a0e }
 .guide-intro img {
   position: absolute; z-index: -1; right: 0; top: 0;
-  width: 64%; height: 100%; object-fit: contain; object-position: right center;
-  mask-image: linear-gradient(90deg, transparent, #0008 8%, black 23%), linear-gradient(0deg,transparent,black 10%,black 90%,transparent);
-  mask-composite: intersect;
+  width: 76%; height: 100%; object-fit: cover; object-position: 63% 50%;
+  mask-image: linear-gradient(90deg, transparent, #0002 22%, black 57%);
 }
 .guide-intro .wrap { padding-block: 34px 52px }
 .guide h1 {
   font: 650 clamp(32px, 3.65vw, 58px)/1.12 "Helvetica Neue", Arial, "PingFang SC", sans-serif;
-  letter-spacing: -.035em; max-width: 46%; margin: 22px 0 16px; text-wrap: balance;
+  letter-spacing: -.035em; max-width: 54%; margin: 22px 0 16px; text-wrap: balance;
 }
 .guide h1::after { display: none }
-.guide-intro p { width: min(44%, 62ch); color: #d3d7dd; text-wrap: balance }
+.guide-intro p { width: min(48%, 62ch); color: #d3d7dd; text-wrap: balance }
 .qualification {
   border-top: 1px solid var(--line); padding-block: 36px;
   display: grid; grid-template-columns: 21% 1fr 1fr; gap: 18px 4%;
@@ -45,13 +44,10 @@
 }
 @media (max-width: 700px) {
   .guide .header-inner { height: 66px }
-  .guide-intro { min-height: 0 }
-  .guide-intro .wrap { padding-block: 14px clamp(178px,48vw,255px) }
+  .guide-intro .wrap { padding-block: 14px 135px }
   .guide-intro img {
-    width: 100%; top: auto; bottom: 0; height: clamp(185px,49vw,260px);
-    object-fit: contain; object-position: center bottom;
-    mask-image: linear-gradient(transparent 0%, #0007 12%, black 30%, black 89%, transparent);
-    mask-composite: add;
+    width: 100%; top: auto; bottom: 0; height: 190px; object-position: 60% 48%;
+    mask-image: linear-gradient(transparent 8%, #0003 29%, black 49%, black 80%, transparent);
   }
   .guide h1 { margin-top: 14px; max-width: none }
   .guide-intro p { width: 100% }

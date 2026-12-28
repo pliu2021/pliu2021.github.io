@@ -23,7 +23,7 @@ const resumeAssets = resumeLocales.flatMap(lang => [
 const assets = Object.fromEntries(await Promise.all(
   [
     'mark.svg', 'styles.css', 'qualifications.css', 'language.js', 'language-menu.js', 'perception.js',
-    'hero-road.mp4', 'hero-road-poster.webp', 'circuit.webp', 'circuit-small.webp', 'driving-training.webp', 'driving-training-small.webp', 'education-graduation.webp', 'education-graduation-small.webp', 'horizon.svg', 'wechat.png',
+    'hero-road.mp4', 'hero-road-poster.webp', 'circuit.webp', 'circuit-small.webp', 'education-graduation.webp', 'education-graduation-small.webp', 'horizon.svg', 'wechat.png',
     'moment.js', 'moment.css', 'bus3d/viewer.js', 'bus3d/hydrogen-bus.glb', 'bus3d/poster.webp',
     'resume/resume.css', 'resume/page.css', 'resume/resume.js',
     'resume/img/portrait.jpg', 'resume/img/logo-arrk.svg', 'resume/img/logo-renault.svg',
@@ -493,8 +493,8 @@ function renderPage(lang, page) {
     </section>
 
     <section class="section education-section" id="education" aria-labelledby="education-title">
-      <div class="section-masthead section-masthead--education">
-        <img class="section-masthead__image" src="${asset('education-graduation.webp')}" srcset="${asset('education-graduation-small.webp')} 720w, ${asset('education-graduation.webp')} 1440w" sizes="(max-width: 760px) 100vw, 76vw" width="1440" height="810" loading="lazy" decoding="async" alt="">
+      <div class="education-title-band">
+        <img class="education-title-band__image" src="${asset('education-graduation.webp')}" srcset="${asset('education-graduation-small.webp')} 720w, ${asset('education-graduation.webp')} 1440w" sizes="(max-width: 760px) 72vw, 64vw" width="1440" height="810" loading="lazy" decoding="async" alt="">
         <div class="wrap"><h2 id="education-title"><span>02</span>${escape(page.education.title)}</h2></div>
       </div>
       <div class="wrap">
@@ -619,7 +619,7 @@ function renderGuide(lang, page) {
   <meta property="og:title" content="${title}">
   <meta property="og:description" content="${escape(guide.intro)}">
   <meta property="og:url" content="${canonical(page, 'bmw.html')}">
-  <meta property="og:image" content="${site}assets/driving-training.webp">
+  <meta property="og:image" content="${site}assets/circuit.webp">
   <meta name="twitter:card" content="summary_large_image">
   ${searchLinks(page, 'bmw.html')}
   <link rel="icon" type="image/svg+xml" href="${asset('mark.svg')}">
@@ -636,10 +636,7 @@ function renderGuide(lang, page) {
   </header>
   <main>
     <div class="guide-intro">
-      <picture>
-        <source media="(max-width: 700px)" srcset="${asset('driving-training-small.webp')}">
-        <img src="${asset('driving-training.webp')}" width="1220" height="470" alt="">
-      </picture>
+      <img src="${asset('circuit.webp')}" srcset="${asset('circuit-small.webp')} 720w, ${asset('circuit.webp')} 1440w" alt="">
       <div class="wrap">
         ${back}
         <h1>${escape(guide.title)}</h1>
