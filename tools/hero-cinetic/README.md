@@ -38,12 +38,41 @@ Obtain the two original 4K downloads from Pexels as `19698650.mp4` and
 
 ```sh
 python tools/hero-cinetic/render_adas.py --source-dir /path/to/inputs --out /tmp/hero-output
-# Copy the reviewed hero-road.mp4 and hero-road-poster.webp to docs/assets.
+# To encode the current master, run the following from the repository root.
+out=$(mktemp -d)
+echo "$out"
+for size in full small; do
+  if [ "$size" = full ]; then
+    stem="$out/hero-road"
+    filter=null
+    level=4.0
+    refs=4
+  else
+    stem="$out/hero-road-720"
+    filter=scale=1280:720:flags=lanczos
+    level=3.1
+    refs=5
+  fi
+  ffmpeg -n -i docs/assets/hero-road.mp4 -an -vf "$filter" -pix_fmt yuv420p \
+    -c:v libsvtav1 -preset 1 -crf 35 -svtav1-params tune=1 -g 300 \
+    -movflags +faststart "$stem-av1.mp4"
+  ffmpeg -n -i docs/assets/hero-road.mp4 -an -vf "$filter" -pix_fmt yuv420p \
+    -c:v libx264 -preset placebo -crf 26 -profile:v high -level:v "$level" \
+    -refs "$refs" -threads 2 -g 300 -movflags +faststart "$stem-h264.mp4"
+done
+# Review the four files in "$out" and copy them to docs/assets before building.
 node src/build.mjs
 python tools/hero-cinetic/validate.py
 ```
 
-H.264 / Rec.709, 1920×1080, 30 fps, 300 frames (10 s), silent.
+The commands use `-n` to protect existing outputs. When changing the montage,
+review the new render and update the master and poster in `docs/assets` before
+encoding the four derivatives. The homepage only requests the derivatives.
+
+The homepage selects 720p at viewport widths up to 760 CSS pixels and 1080p
+otherwise. It tries AV1 when supported, with H.264 at the same size as a
+fallback for unsupported playback, load errors or decoding errors.
+Both formats use Rec.709, 30 fps, 300 frames (10 s), silent.
 Both 4K originals are downsampled using Lanczos. The first and last
 camera frames are temporally adjacent in the same original drive.
 The nine locale pages retain existing copy and navigation.

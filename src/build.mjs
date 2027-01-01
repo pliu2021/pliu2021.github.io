@@ -39,7 +39,8 @@ const projectModels = {
 const assets = Object.fromEntries(await Promise.all(
   [
     'mark.svg', 'styles.css', 'qualifications.css', 'glass.js', 'language.js', 'language-menu.js', 'perception.js',
-    'hero-road.mp4', 'hero-road-poster.webp', 'circuit.webp', 'circuit-small.webp', 'education-graduation.webp', 'education-graduation-small.webp', 'horizon.svg', 'wechat.png',
+    'hero-road-av1.mp4', 'hero-road-h264.mp4', 'hero-road-720-av1.mp4', 'hero-road-720-h264.mp4',
+    'hero-road-poster.webp', 'circuit.webp', 'circuit-small.webp', 'education-graduation.webp', 'education-graduation-small.webp', 'horizon.svg', 'wechat.png',
     'moment.js', 'moment.css', 'bus3d/viewer.js',
     ...Object.values(projectModels).flatMap(({ file, poster }) => [file, poster]),
     'resume/resume.css', 'resume/page.css', 'resume/resume.js',
@@ -481,7 +482,9 @@ function renderPage(lang, page) {
         <div class="frame cinematic-frame">
           <div class="film-layer">
             <img class="film-poster" fetchpriority="high" src="${asset('hero-road-poster.webp')}" width="1920" height="1080" alt="">
-            <video class="film-video" data-src="${asset('hero-road.mp4')}" width="1920" height="1080" muted loop playsinline preload="none" disablepictureinpicture tabindex="-1" aria-hidden="true"></video>
+            <video class="film-video" width="1920" height="1080" muted loop playsinline preload="none" disablepictureinpicture tabindex="-1" aria-hidden="true"
+              data-av1="${asset('hero-road-av1.mp4')}" data-h264="${asset('hero-road-h264.mp4')}"
+              data-small-av1="${asset('hero-road-720-av1.mp4')}" data-small-h264="${asset('hero-road-720-h264.mp4')}"></video>
           </div>
         </div>
       </div>

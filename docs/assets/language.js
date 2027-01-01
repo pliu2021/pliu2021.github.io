@@ -143,6 +143,21 @@ const connection = navigator.connection;
 let userPaused = false;
 let visible = hero.getBoundingClientRect().bottom > 0;
 let sequence = 0;
+// Pick once, on first playback. Rotating a phone should not start a second download.
+let filmSource;
+let filmFallback;
+function chooseFilm() {
+  const small = matchMedia('(max-width: 760px)').matches;
+  const av1 = small ? film.dataset.smallAv1 : film.dataset.av1;
+  const h264 = small ? film.dataset.smallH264 : film.dataset.h264;
+  const codec = small ? 'av01.0.05M.08' : 'av01.0.08M.08';
+  if (film.canPlayType(`video/mp4; codecs="${codec}"`)) {
+    filmSource = av1;
+    filmFallback = h264;
+  } else {
+    filmSource = h264;
+  }
+}
 function syncFilm() {
   const request = ++sequence;
   const mayPlay = visible && !document.hidden && !motion.matches &&
@@ -152,9 +167,10 @@ function syncFilm() {
     if (motion.matches || connection?.saveData) film.parentElement.classList.remove('film-ready');
     return;
   }
-  if (!film.getAttribute('src')) {
+  if (!filmSource) chooseFilm();
+  if (film.getAttribute('src') !== filmSource) {
     film.muted = true;
-    film.src = film.dataset.src;
+    film.src = filmSource;
     film.load();
   }
   film.play().then(() => {
@@ -165,7 +181,14 @@ function syncFilm() {
   });
 }
 film.addEventListener('playing', () => film.parentElement.classList.add('film-ready'));
-film.addEventListener('error', () => film.parentElement.classList.remove('film-ready'));
+film.addEventListener('error', () => {
+  film.parentElement.classList.remove('film-ready');
+  // A browser may advertise AV1 but fail to fetch or decode this particular file.
+  if (!filmFallback) return;
+  filmSource = filmFallback;
+  filmFallback = null;
+  syncFilm();
+});
 // No visible playback control: clicking/tapping the exposed video pauses
 // or resumes it; native browser video context menus remain available.
 film.addEventListener('click', () => {
